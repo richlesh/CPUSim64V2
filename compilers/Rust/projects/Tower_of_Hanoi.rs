@@ -5,17 +5,8 @@
 //! array: slot 0 is the top of a peg, 0 means no disk.
 //! Rust version of documentation/projects/Tower_of_Hanoi.asm.
 //!
-//! Input (first line of standard input): the number of disks
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Tower_of_Hanoi")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Tower_of_Hanoi <disks>
 
 struct Hanoi {
     num_discs: usize,
@@ -85,7 +76,7 @@ impl Hanoi {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 2 {
         println!("Syntax: Hanoi [disks]");
         std::process::exit(1);

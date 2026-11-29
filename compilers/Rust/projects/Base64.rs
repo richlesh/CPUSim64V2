@@ -1,98 +1,145 @@
 //! Base64.rs
 //!
-//! Base64 encoder and decoder.  The encoder writes lines of 76 characters (57
-//! input bytes); the decoder ignores characters that are not in the alphabet
-//! and stops at the padding.  Rust version of documentation/projects/Base64.asm.
+//! Base64 encoder and decoder for files.  Encoding reads the input as bytes
+//! and writes lines of 76 characters (57 input bytes); decoding ignores the
+//! characters outside the alphabet and stops at the padding character.
+//! Rust version of compilers/C11/projects/Base64.c.
 //!
-//! CPUSim64 has no command line and no files: the mode (e or d) is the first
-//! line of standard input, the data is the rest of standard input and the
-//! result goes to standard output.
+//! Usage:
+//!     Base64 <e|d> <input_file> <output_file>
+//!
+//! Author:   Richard Lesh
+//! Original: 2025/11/17
 
+use std::fs::File;
 use std::io::{Read, Write};
+use std::process::exit;
 
 const PAD_CHAR: u8 = b'=';
 const ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Base64")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
-
-/// the value of a Base64 character: 0-63, 64 for the padding, None for anything else
-fn decode_value(c: u8) -> Option<u32> {
+/// the value of a Base64 character: 0-63, 64 for the padding, -1 for anything else
+fn decode_value(c: u8) -> i32 {
     match c {
-        b'A'..=b'Z' => Some((c - b'A') as u32),
-        b'a'..=b'z' => Some((c - b'a') as u32 + 26),
-        b'0'..=b'9' => Some((c - b'0') as u32 + 52),
-        b'+' => Some(62),
-        b'/' => Some(63),
-        PAD_CHAR => Some(64),
-        _ => None,
+        b'A'..=b'Z' => (c - b'A') as i32,
+        b'a'..=b'z' => (c - b'a') as i32 + 26,
+        b'0'..=b'9' => (c - b'0') as i32 + 52,
+        b'+' => 62,
+        b'/' => 63,
+        PAD_CHAR => 64,
+        _ => -1,
     }
 }
 
-fn encode(input: &[u8]) -> Vec<u8> {
-    let mut out = Vec::new();
-    for line in input.chunks(57) {
-        for group in line.chunks(3) {
-            let b0 = group[0] as usize;
-            let b1 = if group.len() > 1 { group[1] as usize } else { 0 };
-            let b2 = if group.len() > 2 { group[2] as usize } else { 0 };
-            out.push(ALPHABET[b0 >> 2]);
-            out.push(ALPHABET[((b0 & 0x3) << 4) | (b1 >> 4)]);
-            if group.len() > 1 {
-                out.push(ALPHABET[((b1 & 0xF) << 2) | (b2 >> 6)]);
-            } else {
-                out.push(PAD_CHAR);
-            }
-            if group.len() > 2 {
-                out.push(ALPHABET[b2 & 0x3F]);
-            } else {
-                out.push(PAD_CHAR);
-            }
+fn encode(input: &[u8], out: &mut Vec<u8>) {
+    let mut index: usize = 0;
+    let mut buffer: usize = 0;
+    let mut line_remainder: usize = 0;
+    for &b in input {
+        let c = b as usize;
+        let which = index % 3;
+        if which == 0 {
+            out.push(ALPHABET[c >> 2]);
+            buffer = (c & 0x3) << 8;
+        } else if which == 1 {
+            buffer |= c;
+            out.push(ALPHABET[buffer >> 4]);
+            buffer = (buffer & 0xF) << 8;
+        } else {
+            buffer |= c;
+            out.push(ALPHABET[buffer >> 6]);
+            out.push(ALPHABET[buffer & 0x3F]);
         }
+        index += 1;
+        line_remainder = index % 57;
+        if line_remainder == 0 {
+            out.push(b'\n');
+        }
+    }
+    if index % 3 == 1 {
+        out.push(ALPHABET[buffer >> 4]);
+        out.push(PAD_CHAR);
+        out.push(PAD_CHAR);
+    } else if index % 3 == 2 {
+        out.push(ALPHABET[buffer >> 6]);
+        out.push(PAD_CHAR);
+    }
+    if line_remainder != 0 {
         out.push(b'\n');
     }
-    out
 }
 
-fn decode(input: &[u8]) -> Vec<u8> {
-    let mut out = Vec::new();
-    let mut buffer: u32 = 0;
-    let mut bits = 0;
+fn decode(input: &[u8], out: &mut Vec<u8>) {
+    let mut index: usize = 0;
+    let mut buffer: i32 = 0;
     for &c in input {
-        match decode_value(c) {
-            Some(64) => break, // the padding ends the data
-            None => continue,  // a newline or another character
-            Some(v) => {
-                buffer = ((buffer << 6) | v) & 0xFFFF;
-                bits += 6;
-                if bits >= 8 {
-                    bits -= 8;
-                    out.push(((buffer >> bits) & 0xFF) as u8);
-                }
-            }
+        let v = decode_value(c);
+        if v == 64 {
+            break; // the padding ends the data
         }
+        if v < 0 {
+            continue; // a newline or another character
+        }
+        let which = index % 4;
+        if which == 0 {
+            buffer = v;
+        } else if which == 1 {
+            buffer = (buffer << 6) | v;
+            out.push((buffer >> 4) as u8);
+            buffer &= 0xF;
+        } else if which == 2 {
+            buffer = (buffer << 6) | v;
+            out.push((buffer >> 2) as u8);
+            buffer &= 0x3;
+        } else {
+            buffer = (buffer << 6) | v;
+            out.push(buffer as u8);
+        }
+        index += 1;
     }
-    out
 }
 
 fn main() {
-    let argv = args();
-    if argv.len() < 2 {
-        println!("Syntax: Base64 <e|d>   (the data is read from standard input)");
-        std::process::exit(1);
+    let argv: Vec<String> = std::env::args().collect();
+    if argv.len() < 4 {
+        println!("Syntax: Base64 <e|d> <input_file> <output_file>");
+        exit(1);
     }
-    let mode = argv[1].chars().next().unwrap().to_ascii_lowercase();
+    let mode = match argv[1].chars().next() {
+        Some(c) => c.to_ascii_lowercase(),
+        None => ' ',
+    };
     if mode != 'e' && mode != 'd' {
         println!("Mode can only be E or D!");
-        std::process::exit(1);
+        exit(1);
     }
-    let mut input = Vec::new();
-    std::io::stdin().read_to_end(&mut input).unwrap();
-    let output = if mode == 'e' { encode(&input) } else { decode(&input) };
-    std::io::stdout().write_all(&output).unwrap();
+    let mut input = match File::open(&argv[2]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Input file open failed!");
+            exit(2);
+        }
+    };
+    let mut data = Vec::new();
+    if input.read_to_end(&mut data).is_err() {
+        println!("Input file read failed!");
+        exit(2);
+    }
+    let mut output = match File::create(&argv[3]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Output file creation failed!");
+            exit(3);
+        }
+    };
+    let mut result = Vec::new();
+    if mode == 'e' {
+        encode(&data, &mut result);
+    } else {
+        decode(&data, &mut result);
+    }
+    if output.write_all(&result).is_err() {
+        println!("Output file write failed!");
+        exit(3);
+    }
 }

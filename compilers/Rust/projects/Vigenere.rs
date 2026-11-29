@@ -1,37 +1,36 @@
 //! Vigenere.rs
 //!
-//! Vigenere cipher over the 94 printable ASCII characters ('!' to '~'): each
-//! such character is shifted by the next character of the keyword.  Spaces and
-//! other characters pass through unchanged and do not use up a key character.
-//! Rust version of documentation/projects/Vigenere.asm.
+//! Vigenere cipher: each of the 94 printable characters '!' to '~' of the
+//! input is shifted by the next character of a repeating keyword (its offset
+//! from '!'); spaces, newlines and other characters pass through unchanged
+//! and do not use a key character.
+//! Rust version of compilers/C11/projects/Vigenere.c.
 //!
-//! CPUSim64 has no command line and no files: the keyword is the first line of
-//! standard input (a keyword starting with '-' decrypts), the text to convert
-//! is the rest of standard input and the result goes to standard output.
+//! Usage:
+//!     Vigenere keyword  input_file output_file   (encrypt)
+//!     Vigenere -keyword input_file output_file   (decrypt)
+//!
+//! Author:   Richard Lesh
 
+use std::fs::File;
 use std::io::{Read, Write};
+use std::process::exit;
 
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Vigenere")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
-
-fn vigenere(keyword: &str, input: &[u8]) -> Vec<u8> {
-    let (decrypt, key) = match keyword.strip_prefix('-') {
-        Some(rest) => (true, rest.as_bytes()),
-        None => (false, keyword.as_bytes()),
-    };
-    let mut out = Vec::new();
+fn vigenere(keyword: &[u8], input: &[u8], out: &mut Vec<u8>) {
+    let mut key = keyword;
+    let mut decrypt = false;
+    if !key.is_empty() && key[0] == b'-' {
+        decrypt = true;
+        key = &key[1..];
+    }
     if key.is_empty() {
-        return out;
+        return;
     }
     let mut index = 0;
-    for &c in input {
+    for &b in input {
+        let mut c = b;
         if c > b' ' && c <= b'~' {
-            let offset = (key[index] - b'!') as i64;
+            let offset = key[index] as i64 - b'!' as i64;
             let mut v = (c - b'!') as i64 + if decrypt { -offset } else { offset };
             while v < 0 {
                 v += 94;
@@ -39,27 +38,40 @@ fn vigenere(keyword: &str, input: &[u8]) -> Vec<u8> {
             while v >= 94 {
                 v -= 94;
             }
-            out.push((v + b'!' as i64) as u8);
+            c = (v + b'!' as i64) as u8;
             index += 1;
             if index >= key.len() {
                 index = 0;
             }
-        } else {
-            out.push(c);
         }
+        out.push(c);
     }
-    out
 }
 
 fn main() {
-    let argv = args();
-    if argv.len() < 2 {
-        println!("Syntax: Vigenere [-]keyword   (the text is read from standard input)");
+    let argv: Vec<String> = std::env::args().collect();
+    if argv.len() < 4 {
+        println!("Syntax: Vigenere [-]keyword input_file output_file");
         println!("    a keyword starting with '-' decrypts");
-        std::process::exit(1);
+        exit(1);
     }
-    let mut input = Vec::new();
-    std::io::stdin().read_to_end(&mut input).unwrap();
-    let output = vigenere(&argv[1], &input);
-    std::io::stdout().write_all(&output).unwrap();
+    let mut input = match File::open(&argv[2]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Input file open failed!");
+            exit(2);
+        }
+    };
+    let mut output = match File::create(&argv[3]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Output file creation failed!");
+            exit(3);
+        }
+    };
+    let mut data = Vec::new();
+    let _ = input.read_to_end(&mut data);
+    let mut result = Vec::new();
+    vigenere(argv[1].as_bytes(), &data, &mut result);
+    let _ = output.write_all(&result);
 }

@@ -3,17 +3,8 @@
 //! Solves A*x^2 + B*x + C = 0 (real and complex roots).
 //! Rust version of documentation/projects/Quadratic.asm.
 //!
-//! Input (first line of standard input): A B C
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Quadratic")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Quadratic A B C
 
 fn solve_quadratic(a: f64, b: f64, c: f64) {
     if a == 0.0 {
@@ -35,7 +26,7 @@ fn solve_quadratic(a: f64, b: f64, c: f64) {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 4 {
         println!("Syntax: Quadratic A B C   (solves A*x^2 + B*x + C = 0)");
         std::process::exit(1);

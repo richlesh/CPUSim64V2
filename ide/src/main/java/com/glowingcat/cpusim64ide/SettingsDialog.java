@@ -12,7 +12,7 @@ public class SettingsDialog {
     /** Category names for syntax colors (same order as AppSettings.colors array) */
     public static final String[] CATEGORY_NAMES = {
         "Normal", "Keywords", "Directives", "Comments",
-        "Strings", "Numbers", "Registers", "Labels", "Conditions"
+        "Strings", "Numbers", "Registers", "Labels", "Conditions", "Punctuation"
     };
 
     public static void show(JFrame parent, RSyntaxTextArea editor, TerminalPanel console,

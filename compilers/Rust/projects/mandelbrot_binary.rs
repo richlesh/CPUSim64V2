@@ -1,28 +1,29 @@
 //! mandelbrot_binary.rs
 //!
 //! Mandelbrot set image generator.  It renders the set as a grayscale PGM image
-//! in the binary (P5) format, one byte for each pixel.  Rust version of
-//! documentation/projects/mandelbrot_binary.asm.
+//! in the binary (P5) format, one byte for each pixel.
+//! Rust version of compilers/C11/projects/mandelbrot_binary.c.
 //!
-//! CPUSim64's Rust library has no processes, threads or files: the program
-//! computes the image in one thread, and writes it to standard output.  The
-//! arguments are the first line of standard input.
+//! The C version cuts the image into bands computed by child processes made
+//! with fork() and merges their files.  The Rust library has no processes, so
+//! this version computes the whole image in one pass and writes filename.pgm
+//! itself.
 //!
-//! Input (first line of standard input):
-//!     x y radius escape_limit image_size
+//! Usage:
+//!     mandelbrot_binary x y radius escape_limit image_size filename
+//!
+//!     x, y         - the center of the view (floats)
+//!     radius       - half the width and height of the view (float)
+//!     escape_limit - the iterations after which a point counts as in the set
+//!     image_size   - the width and height of the image in pixels
+//!     filename     - the image is written to filename.pgm
 //!
 //! Example (the image of the documentation):
-//!     -0.748127681290498 0.09408613781852182 1e-6 10000 128
+//!     > mandelbrot_binary -0.748127681290498 0.09408613781852182 1e-6 10000 128 mandelbrot_binary
 
+use std::fs::File;
 use std::io::Write;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("mandelbrot_binary")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+use std::process::exit;
 
 struct View {
     x_min: f64,
@@ -70,18 +71,30 @@ impl View {
 }
 
 fn main() {
-    let argv = args();
-    if argv.len() != 6 {
-        println!("Syntax: mandelbrot_binary x y radius escape_limit image_size");
-        std::process::exit(1);
+    let argv: Vec<String> = std::env::args().collect();
+    if argv.len() != 7 {
+        println!("Syntax: mandelbrot_binary x y radius escape_limit image_size filename");
+        exit(1);
     }
     let x: f64 = argv[1].parse().unwrap_or(0.0);
     let y: f64 = argv[2].parse().unwrap_or(0.0);
     let radius: f64 = argv[3].parse().unwrap_or(0.0);
     let max_iteration: i64 = argv[4].parse().unwrap_or(0);
     let size: i64 = argv[5].parse().unwrap_or(0);
+    let filename = &argv[6];
+    println!("Image: {:.6}, {:.6}, {:.6}", x, y, radius);
     let view = View { x_min: x - radius, x_max: x + radius, y_min: y - radius, y_max: y + radius, max_iteration };
-    let mut out = format!("P5\n{} {}\n255\n", size, size).into_bytes();
-    out.extend(view.render(size));
-    std::io::stdout().write_all(&out).unwrap();
+    println!("Image Bounds: {:.6}, {:.6}, {:.6}, {:.6}", view.x_min, view.x_max, view.y_min, view.y_max);
+    let mut out = match File::create(format!("{}.pgm", filename)) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Can't open {}.pgm...", filename);
+            return;
+        }
+    };
+    let mut image = format!("P5\n{} {}\n{}\n", size, size, 255).into_bytes();
+    image.extend(view.render(size));
+    if out.write_all(&image).is_err() {
+        println!("Can't write {}.pgm...", filename);
+    }
 }

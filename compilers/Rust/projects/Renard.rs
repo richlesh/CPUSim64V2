@@ -4,20 +4,11 @@
 //! the powers of the 10th root-of-ten ratio rounded to two decimals.
 //! Rust version of documentation/projects/Renard.asm.
 //!
-//! Input (first line of standard input): the series value
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Renard")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Renard <series>
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 2 {
         println!("You must supply a series value 5, 10, 20 or 40");
         std::process::exit(1);

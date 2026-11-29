@@ -4,19 +4,10 @@
 //! progress line every 1000 numbers.  Rust version of
 //! documentation/projects/Hailstone3.asm.
 //!
-//! The limit is the first line of standard input (CPUSim64 has no command line).
-
-use std::io::BufRead;
+//! Usage:
+//!     Hailstone3 <limit>
 
 const CACHE_SIZE: usize = 3000000; // number of memoized entries
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Hailstone3")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
 
 struct Hailstone {
     cache: Vec<i64>, // cache[n] = length for n, 0 = not computed yet
@@ -47,7 +38,7 @@ impl Hailstone {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() < 2 {
         println!("You must supply a positive integer argument.");
         std::process::exit(1);

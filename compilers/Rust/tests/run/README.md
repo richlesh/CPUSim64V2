@@ -37,7 +37,8 @@ must pass the front end: `obj/rustc-native --types tests/run/NAME.rs > /dev/null
 | `x_*` | Process exit and stdin: `std::process::exit(3)` (`.exit`), reading lines with `read_line` (`.stdin`) |
 | `s5_core_*` | The Stage 5 `core.rs` additions: `String`/`Vec`/slice methods, iterator adapters, ASCII and number methods, `f64` math, `io::Read`/`BufRead`/`Write`, `write!` to a `String` |
 | `s5_col_*` | `lib/collections.rs`: `HashMap` (entry API), `HashSet`, `BTreeMap`/`BTreeSet`, `VecDeque`, `BinaryHeap`, `derive(Hash)` (output never depends on hash order) |
-| `s5_rc_*` | `lib/rc.rs`: `Rc`/`Weak`, `Cell`, `RefCell`, trees and graphs, single-threaded `Arc`/`Mutex` |
+| `s5_rc_*` | `lib/rc.rs`: `Rc`/`Weak`, `Cell`, `RefCell`, trees and graphs, `Arc`/`Mutex` in one thread |
+| `s6_*` | Threads and system: `std::thread` (`spawn`, `join`, `current().id()`), `Arc`/`Weak`/`Mutex` across threads, `std::sync::atomic`, `std::fs::File`, `std::env::var`, `thread::sleep`, `Stdout::flush` (output never depends on thread order) |
 | `fe_*` | Front-end features: unsizing coercion in constructor arguments, fn item to fn pointer in tuples, const-generic arrays, integer-range `match` |
 | `it_*` | `impl Trait` in argument and return position: closures, iterator chains, `Display`, methods, generic fns, nested types |
 

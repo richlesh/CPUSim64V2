@@ -902,7 +902,7 @@ const char *cg_str_literal(const char *bytes, long len) {
 
 /* ================================================================== instances */
 
-enum { INST_FN = 1, INST_CLO, INST_DROP, INST_SHIM, INST_VT };
+enum { INST_FN = 1, INST_CLO, INST_DROP, INST_SHIM, INST_VT, INST_CLO_ONCE };
 
 typedef struct Inst {
     int kind;
@@ -1197,7 +1197,8 @@ Sym *cg_resolve_fn_type(Type *fnty, Type ***out_args, int *out_n, Type **out_sig
 
 /* ---------------------------------------------------------------- closures */
 
-const char *cg_closure_fn(Type *t) {
+/* kind INST_CLO: the body function; INST_CLO_ONCE: the body of a call by value */
+static const char *cgt_closure_inst(Type *t, int kind) {
     Inst *in;
     TInfo *ti;
     Type **params;
@@ -1206,19 +1207,22 @@ const char *cg_closure_fn(Type *t) {
     t = ty_resolve(t);
     if (!t || t->kind != TY_CLOSURE) cgt_fail("not a closure type", t);
     if (t->len == 0) t = cgt_tag(t);
-    in = cgt_inst_find(INST_CLO, 0, 0, 0, 0, t);
+    in = cgt_inst_find(kind, 0, 0, 0, 0, t);
     if (in) return in->name;
-    in = cgt_inst_new(INST_CLO, 0, 0, 0, 0, t, "F");
+    in = cgt_inst_new(kind, 0, 0, 0, 0, t, "F");
     in->node = t->node;
     ti = tinfo(t);
     in->sub = *cgt_clo_ctx(ti);
     np = t->nparams;
     params = t->params;
     for (i = 0; i < np; i++) params[i] = cgt_zonk(params[i]);
-    cgt_emit_proto(t->ret, in->name, "long env", params, np, "closure");
+    cgt_emit_proto(t->ret, in->name, "long env", params, np, kind == INST_CLO ? "closure" : "closure (FnOnce)");
     cgt_enqueue(in);
     return in->name;
 }
+
+const char *cg_closure_fn(Type *t) { return cgt_closure_inst(t, INST_CLO); }
+const char *cg_closure_once_fn(Type *t) { return cgt_closure_inst(t, INST_CLO_ONCE); }
 
 const char *cg_closure_instance(Node *closure) {
     return cg_closure_fn(cg_mono((Type *)closure->ty));
@@ -1637,7 +1641,13 @@ static void cgt_run(Inst *in) {
         cg_subst = &in->sub;
         cg_cur_fn = 0;
         collect_set_env(0);
-        cg_closure_body(in->node, in->name);
+        cg_closure_body(in->node, in->name, 0);
+        break;
+    case INST_CLO_ONCE:
+        cg_subst = &in->sub;
+        cg_cur_fn = 0;
+        collect_set_env(0);
+        cg_closure_body(in->node, in->name, 1);
         break;
     case INST_DROP:
         cg_subst = 0;

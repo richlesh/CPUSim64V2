@@ -1,13 +1,22 @@
 //! md5.rs
 //!
-//! Computes the MD5 digest of the data.  Rust version of
-//! documentation/projects/md5.asm.
+//! Computes the MD5 message digest (RFC 1321) of a file or of STDIN and
+//! prints it as 32 hex digits (upper case, as the assembly version).  The
+//! input is read as bytes in 64-byte blocks; the last block is padded with a
+//! 1 bit, zeros and the length in bits.
+//! Rust version of compilers/C11/projects/md5.c.
 //!
-//! CPUSim64 has no command line and no files: the first line of standard input
-//! is the file name that is printed after the digest, the data is the rest of
-//! standard input.
+//! Usage:
+//!     md5 [<filename>]
+//!
+//! Output (after an empty line):
+//!     "<32 hex digits> <filename>"
+//!
+//! Author:   Richard Lesh
 
+use std::fs::File;
 use std::io::Read;
+use std::process::exit;
 
 const SHIFT: [u32; 64] = [
     7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, //
@@ -27,14 +36,6 @@ const K: [u32; 64] = [
     0xF4292244, 0x432AFF97, 0xAB9423A7, 0xFC93A039, 0x655B59C3, 0x8F0CCC92, 0xFFEFF47D, 0x85845DD1, //
     0x6FA87E4F, 0xFE2CE6E0, 0xA3014314, 0x4E0811A1, 0xF7537E82, 0xBD3AF235, 0x2AD7D2BB, 0xEB86D391,
 ];
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("md5")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
 
 struct Md5 {
     h: [u32; 4],
@@ -79,20 +80,35 @@ impl Md5 {
         self.h[3] = self.h[3].wrapping_add(d);
     }
 
-    fn update(&mut self, data: &[u8]) {
-        // the padding: 0x80, zeros up to 56 bytes mod 64, the length in bits (little endian)
-        let mut msg = data.to_vec();
-        msg.push(0x80);
-        while msg.len() % 64 != 56 {
-            msg.push(0);
+    /// reads f in 64-byte blocks, then pads the last block: 0x80, zeros up to
+    /// 56 bytes mod 64, the length in bits (little endian)
+    fn update<R: Read>(&mut self, f: &mut R) {
+        let mut blk = [0u8; 64];
+        let mut len: u64 = 0;
+        let mut n = read_block(f, &mut blk);
+        while n == 64 {
+            self.block(&blk);
+            len += 64;
+            n = read_block(f, &mut blk);
         }
-        let bits = (data.len() as u64) * 8;
+        len += n as u64;
+        blk[n] = 0x80;
+        n += 1;
+        if n > 56 {
+            for i in n..64 {
+                blk[i] = 0;
+            }
+            self.block(&blk);
+            n = 0;
+        }
+        for i in n..56 {
+            blk[i] = 0;
+        }
+        let bits = len.wrapping_mul(8);
         for i in 0..8 {
-            msg.push(((bits >> (8 * i)) & 0xFF) as u8);
+            blk[56 + i] = ((bits >> (8 * i)) & 0xFF) as u8;
         }
-        for blk in msg.chunks(64) {
-            self.block(blk);
-        }
+        self.block(&blk);
     }
 
     /// the digest: the bytes of each word, lowest first
@@ -107,16 +123,36 @@ impl Md5 {
     }
 }
 
-fn main() {
-    let argv = args();
-    let mut data = Vec::new();
-    std::io::stdin().read_to_end(&mut data).unwrap();
-    let mut md5 = Md5::new();
-    md5.update(&data);
-    println!();
-    if argv.len() < 2 {
-        println!("{}", md5.digest());
-    } else {
-        println!("{} {}", md5.digest(), argv[1]);
+/// fills blk as far as possible, like fread; returns the number of bytes read
+fn read_block<R: Read>(f: &mut R, blk: &mut [u8; 64]) -> usize {
+    let mut n = 0;
+    while n < 64 {
+        match f.read(&mut blk[n..]) {
+            Ok(0) => break,
+            Ok(k) => n += k,
+            Err(_) => break,
+        }
     }
+    n
+}
+
+fn main() {
+    let argv: Vec<String> = std::env::args().collect();
+    let mut md5 = Md5::new();
+    if argv.len() < 2 {
+        md5.update(&mut std::io::stdin());
+        println!();
+        println!("{}", md5.digest());
+        exit(0);
+    }
+    let mut f = match File::open(&argv[1]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("File open failed!");
+            exit(1);
+        }
+    };
+    md5.update(&mut f);
+    println!();
+    println!("{} {}", md5.digest(), argv[1]);
 }

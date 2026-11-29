@@ -1,0 +1,20 @@
+cores >= 1: true
+sum 60 pushed [0, 1, 2, 3]
+counter 2000 hits 2000 flag true
+total 6
+strong 1 (the clones were dropped with the threads)
+Ok(2000) Err(1) 1
+4294967295 1
+1 7
+9 3
+true false true
+Ok(5)
+the thread prints a whole line
+joined 5
+ids differ true
+upgrade true weak 1
+after drop true
+Ok("only")
+try_lock while locked: true
+try_lock when free: true
+Ok(1)

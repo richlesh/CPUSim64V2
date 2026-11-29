@@ -4,17 +4,8 @@
 //! conditional on the Birch and Swinnerton-Dyer conjecture).
 //! Rust version of documentation/projects/Congruent.asm.
 //!
-//! Input (first line of standard input): n
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Congruent")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Congruent <n>
 
 /// n with every square factor divided out
 fn squarefree_kernel(n: i64) -> i64 {
@@ -68,7 +59,7 @@ fn count_solutions(target: i64, a: i64, b: i64, c: i64) -> i64 {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() < 2 {
         println!("Usage: Congruent <n>");
         std::process::exit(1);

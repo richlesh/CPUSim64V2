@@ -5,8 +5,7 @@
 % with 6 digits, sorted in place with a stable bubble sort, and printed
 % again.  The array (count in [0]) is at Data_Segment+#400.
 %
-% Options: lib/std.mms lib/args.mms lib/rand.mms
-% Options: lib/fmt.mms lib/farray.mms
+% Options: lib/std.mms lib/args.mms lib/rand.mms lib/fmt.mms lib/farray.mms
 Array   IS    Data_Segment+#400
         GREG  Array
         LOC   Data_Segment

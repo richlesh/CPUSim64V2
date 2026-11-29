@@ -39,6 +39,10 @@ RS_ATTR static void __stb(long a, long v) {
 #else
 #define RS_ATTR
 #define RS_W(a) (*(long *)(a))
+/* the thread routines of the assembly runtime (thread_create, thread_join,
+   sleep_ms, get_pid, get_num_cores, atomic_cas); the C11 compiler only adds
+   the library functions that a program uses */
+#include <_Thread.h>
 #endif
 
 /* ------------------------------------------------------------------- exit */
@@ -233,6 +237,187 @@ RS_ATTR static long rs_read_byte(long port) {
     rs_rd_buf[1] = 0x80 | ((cp >> 12) & 63); rs_rd_buf[2] = 0x80 | ((cp >> 6) & 63);
     rs_rd_buf[3] = 0x80 | (cp & 63); rs_rd_n = 4;
     return 0xF0 | (cp >> 18);
+}
+
+/* ------------------------------------------------------------------ files */
+/* std::fs::File: the handle is a FILE * (0 when the open failed).  Files are
+   opened in binary mode, so the bytes are read and written unchanged. */
+#define RS_PATH_MAX 1024
+static char rs_path_buf[RS_PATH_MAX];
+/* a Rust string (byte address, byte length of UTF-8) as a C string in
+   rs_path_buf; 0 when it is too long */
+RS_ATTR static char *rs_cstr(long base, long len) {
+    long i = 0, k = 0, b, n, cp, j;
+    while (i < len && k < RS_PATH_MAX - 1) {
+        b = __ldb(base + i++);
+#ifdef RS_HOST
+        (void)n; (void)cp; (void)j;
+        rs_path_buf[k++] = (char)b;
+#else
+        /* on CPUSim64 a char holds a whole codepoint */
+        if (b < 0x80) { n = 0; cp = b; }
+        else if (b >= 0xC0 && b <= 0xDF) { n = 1; cp = b & 0x1F; }
+        else if (b >= 0xE0 && b <= 0xEF) { n = 2; cp = b & 0x0F; }
+        else if (b >= 0xF0 && b <= 0xF7) { n = 3; cp = b & 7; }
+        else { n = 0; cp = 0xFFFD; }
+        for (j = 0; j < n && i < len; j++) cp = (cp << 6) | (__ldb(base + i++) & 0x3F);
+        rs_path_buf[k++] = (char)cp;
+#endif
+    }
+    if (i < len) return 0;
+    rs_path_buf[k] = 0;
+    return rs_path_buf;
+}
+/* write != 0 creates the file */
+RS_ATTR static long rs_file_open(long base, long len, long write) {
+    char *path = rs_cstr(base, len);
+    if (!path) return 0;
+    return (long)fopen(path, write ? "wb" : "rb");
+}
+RS_ATTR static void rs_file_close(long h) { if (h) fclose((FILE *)h); }
+/* the next byte, -1 at end of file */
+RS_ATTR static long rs_file_getb(long h) {
+    long c = (long)fgetc((FILE *)h);
+    return c < 0 ? -1 : (c & 255);
+}
+/* writes len bytes from byte address base; returns 0 on an error */
+RS_ATTR static long rs_file_write(long h, long base, long len) {
+    long i;
+    for (i = 0; i < len; i++)
+        if (fputc((int)__ldb(base + i), (FILE *)h) < 0) return 0;
+    return 1;
+}
+
+/* ------------------------------------------------- flush, sleep, environment */
+RS_ATTR static void rs_flush(long port) { fflush(port == 2 ? stderr : stdout); }
+RS_ATTR static void rs_sleep_ms(long ms) {
+#ifdef RS_HOST
+    (void)ms;               /* the host build is only for unit tests */
+#else
+    if (ms > 0) sleep_ms(ms);
+#endif
+}
+/* the value of the environment variable (name as a Rust string), 0 when unset */
+RS_ATTR static const char *rs_getenv(long base, long len) {
+    char *name = rs_cstr(base, len);
+    return name ? getenv(name) : 0;
+}
+/* its length in chars (bytes on the host), -1 when it is not set */
+RS_ATTR static long rs_env_len(long base, long len) {
+    const char *v = rs_getenv(base, len);
+    long n = 0;
+    if (!v) return -1;
+    while (v[n]) n++;
+    return n;
+}
+RS_ATTR static long rs_env_char(long base, long len, long j) {
+    const char *v = rs_getenv(base, len);
+    long k;
+    if (!v || j < 0) return -1;
+    for (k = 0; k < j; k++) if (!v[k]) return -1;
+    if (!v[j]) return -1;
+#ifdef RS_HOST
+    return (long)(unsigned char)v[j];
+#else
+    return (long)v[j];      /* a whole codepoint */
+#endif
+}
+
+/* ---------------------------------------------------------------- threads */
+/* std::thread, std::sync.  A thread runs a Rust `fn(usize)` (a C function
+   `long F(long)`) with its argument.  On the host (unit tests only) a thread
+   runs at once in the caller and the atomics are plain loads and stores. */
+#ifndef RS_HOST
+static void rs_thread_main(void *p) {
+    long *r = (long *)p;
+    long fn = r[0], arg = r[1];
+    free(r);
+    ((long (*)(long))fn)(arg);
+}
+#endif
+/* the thread id, -1 when the thread could not be started */
+RS_ATTR static long rs_thread_spawn(long fn, long arg) {
+#ifdef RS_HOST
+    ((long (*)(long))fn)(arg);
+    return 1;
+#else
+    long *r = (long *)malloc(2), tid;
+    if (!r) return -1;
+    r[0] = fn;
+    r[1] = arg;
+    tid = thread_create(rs_thread_main, r);
+    if (tid < 0) free(r);
+    return tid;
+#endif
+}
+RS_ATTR static void rs_thread_join(long tid) {
+#ifdef RS_HOST
+    (void)tid;
+#else
+    thread_join(tid);
+#endif
+}
+RS_ATTR static long rs_thread_id(void) {
+#ifdef RS_HOST
+    return 1;
+#else
+    return get_pid();
+#endif
+}
+RS_ATTR static long rs_num_cores(void) {
+#ifdef RS_HOST
+    return 1;
+#else
+    long n = get_num_cores();
+    return n < 1 ? 1 : n;
+#endif
+}
+/* atomic operations on the word at word address p (sequentially consistent) */
+RS_ATTR static long rs_atomic_load(long p) { return ((volatile long *)&RS_W(p))[0]; }
+RS_ATTR static void rs_atomic_store(long p, long v) { ((volatile long *)&RS_W(p))[0] = v; }
+/* 1 if the word was expected and is now desired */
+RS_ATTR static long rs_atomic_cas(long p, long expected, long desired) {
+#ifdef RS_HOST
+    if (RS_W(p) != expected) return 0;
+    RS_W(p) = desired;
+    return 1;
+#else
+    return atomic_cas((volatile long *)p, expected, desired) != 0;
+#endif
+}
+/* a lock that is a word: 0 free, 1 taken (std::sync::Mutex); a waiting thread
+   sleeps with pauses growing to 16 ms, as the C library's mutex_t */
+RS_ATTR static void rs_lock(long p) {
+    long wait = 1;
+    while (!rs_atomic_cas(p, 0, 1)) {
+#ifndef RS_HOST
+        sleep_ms(wait);
+#endif
+        if (wait < 16) wait = wait * 2;
+    }
+}
+RS_ATTR static long rs_trylock(long p) { return rs_atomic_cas(p, 0, 1); }
+RS_ATTR static void rs_unlock(long p) { rs_atomic_store(p, 0); }
+/* the print lock: println! and friends hold it while they write, so the lines
+   of different threads are not mixed (std's stdout lock).  It is recursive: a
+   Display impl may print while its caller holds it. */
+static long rs_plk_owner = 0, rs_plk_count = 0;
+RS_ATTR static void rs_print_lock(void) {
+#ifndef RS_HOST
+    long me = get_pid(), wait = 1;
+    if (rs_plk_owner == me) { rs_plk_count++; return; }
+    while (!atomic_cas((volatile long *)&rs_plk_owner, 0, me)) {
+        sleep_ms(wait);
+        if (wait < 16) wait = wait * 2;
+    }
+    rs_plk_count = 1;
+#endif
+}
+RS_ATTR static void rs_print_unlock(void) {
+#ifndef RS_HOST
+    if (rs_plk_owner != get_pid()) return;
+    if (--rs_plk_count == 0) rs_plk_owner = 0;
+#endif
 }
 
 /* ----------------------------------------------------------- command line */

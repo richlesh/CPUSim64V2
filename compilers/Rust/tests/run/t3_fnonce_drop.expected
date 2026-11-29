@@ -1,0 +1,13 @@
+drop b
+got a
+not called 1
+drop c
+drop e
+v 7
+n 4
+2
+count 1
+drop in option
+mapped Some(9)
+end
+drop a

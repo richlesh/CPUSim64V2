@@ -4,17 +4,8 @@
 //!     pi = sum over k of 1/16^k * (4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6))
 //! Rust version of documentation/projects/Pi.asm.
 //!
-//! Input (first line of standard input): the number of series terms, 1-11.
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Pi")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Pi <terms>      the number of series terms, 1-11
 
 fn compute_pi(terms: i64) -> f64 {
     (0..terms)
@@ -27,7 +18,7 @@ fn compute_pi(terms: i64) -> f64 {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 2 {
         println!("You must supply the number of terms 1-11");
         std::process::exit(1);

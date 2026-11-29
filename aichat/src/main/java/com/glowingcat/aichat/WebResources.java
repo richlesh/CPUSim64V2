@@ -25,9 +25,12 @@ public class WebResources {
 
     // Bundled JS/CSS loaded from classpath resources (avoids CDN dependency)
     private static final String MERMAID_JS = loadResourceAsString("/mermaid.min.js");
-    private static final String HIGHLIGHT_JS = loadResourceAsString("/highlight.min.js");
-    private static final String HLJS_GITHUB_CSS = loadResourceAsString("/hljs-github.min.css");
-    private static final String HLJS_GITHUB_DARK_CSS = loadResourceAsString("/hljs-github-dark.min.css");
+    // Extra highlight.js language definitions (Codegen, CPUSim64) are appended so hljs knows them
+    private static final String HLJS_EXTRA_LANGUAGES_JS =
+        loadResourceAsString("/hljs-codegen.js") + "\n" + loadResourceAsString("/hljs-cpusim64.js");
+    private static final String HIGHLIGHT_JS = loadResourceAsString("/highlight.min.js") + "\n" + HLJS_EXTRA_LANGUAGES_JS;
+    private static final String HLJS_GLOWINGCAT_CSS = loadResourceAsString("/hljs-glowingcat.min.css");
+    private static final String HLJS_GLOWINGCAT_DARK_CSS = loadResourceAsString("/hljs-glowingcat-dark.min.css");
     private static final String TEX_SVG_JS = loadResourceAsString("/tex-svg.js");
     private static final String LIGHTBOX_CSS = loadResourceAsString("/lightbox.css");
     private static final String LIGHTBOX_JS = loadResourceAsString("/lightbox.js");
@@ -48,9 +51,14 @@ public class WebResources {
         return HIGHLIGHT_JS;
     }
 
+    /** Returns the extra language definitions (Codegen, CPUSim64) for pages that load highlight.js from a CDN */
+    public static String highlightExtraLanguagesJs() {
+        return HLJS_EXTRA_LANGUAGES_JS;
+    }
+
     /** Returns the file:// URI for the highlight.js CSS theme */
     public static String highlightCss(boolean dark) {
-        return dark ? HLJS_GITHUB_DARK_CSS : HLJS_GITHUB_CSS;
+        return dark ? HLJS_GLOWINGCAT_DARK_CSS : HLJS_GLOWINGCAT_CSS;
     }
 
     /** Returns the file:// URI for mermaid.min.js */

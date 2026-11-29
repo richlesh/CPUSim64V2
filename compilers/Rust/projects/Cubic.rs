@@ -4,20 +4,12 @@
 //! a complex pair, three real roots through the trigonometric form).
 //! Rust version of documentation/projects/Cubic.asm.
 //!
-//! Input (first line of standard input): A B C D
+//! Usage:
+//!     Cubic A B C D
 
 use std::f64::consts::PI;
-use std::io::BufRead;
 
 const EPSILON: f64 = 0.000000001;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Cubic")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
 
 fn real_cbrt(x: f64) -> f64 {
     let r = x.abs().powf(1.0 / 3.0);
@@ -61,7 +53,7 @@ fn solve_cubic(a: f64, mut b: f64, mut c: f64, mut d: f64) {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 5 {
         println!("Syntax: Cubic A B C D   (solves A*x^3 + B*x^2 + C*x + D = 0)");
         std::process::exit(1);

@@ -5,27 +5,10 @@
 //! (n = 1 is the first digit after the point).  The fractions are 192-bit fixed
 //! point numbers.  Rust version of documentation/projects/BBP_hex_digits.asm.
 //!
-//! Input (first line of standard input): n
-
-use std::io::BufRead;
-use std::io::Write;
+//! Usage:
+//!     BBP_hex_digits <n>      (n = 1 is the first hex digit after the point)
 
 const MAX_POSITION: i64 = 10000000;
-
-fn args() -> Vec<String> {
-    let v: Vec<String> = std::env::args().collect();
-    if v.len() > 1 {
-        return v; // real command-line arguments (host rustc)
-    }
-    // CPUSim64: no arguments, so read them from the first line of stdin
-    print!("n? ");
-    let _ = std::io::stdout().flush();
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("BBP_hex_digits")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
 
 /// a fraction in [0, 1): hi holds the first 64 bits
 #[derive(Clone, Copy)]
@@ -131,7 +114,7 @@ fn series(j: u64, d: u64) -> U192 {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 2 {
         println!("Usage: BBP_hex_digits <n>   (n = 1 is the first hex digit after the point)");
         std::process::exit(1);

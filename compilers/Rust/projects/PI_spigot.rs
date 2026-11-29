@@ -12,19 +12,10 @@
 //! digits are computed past the requested ones.
 //! Rust version of documentation/projects/PI_spigot.asm.
 //!
-//! Input (first line of standard input): n
-
-use std::io::BufRead;
+//! Usage:
+//!     PI_spigot <n>
 
 const GUARD_DIGITS: i64 = 10;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("PI_spigot")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
 
 /// collects the digits of pi that are printed
 struct Emitter {
@@ -52,7 +43,7 @@ impl Emitter {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() != 2 {
         println!("Usage: PI_spigot <n>   (n = number of digits after the decimal point)");
         std::process::exit(1);

@@ -175,6 +175,22 @@ length); `&mut [T]` like `&[T]`.
 |---|---|
 | `write_bytes(port: i64, base: usize, len: usize)` | Writes `len` bytes from byte address `base` to the port: 1 is standard output, 2 is standard error. One `OUT` of size BYTE per byte (or 8 bytes at a time when aligned). |
 | `read_byte(port: i64) -> i32` | Reads one byte from the port (0 is standard input), `-1` at end of input. |
+| `file_open(base: usize, len: usize, write: bool) -> i64` | Opens the file named by the UTF-8 bytes in binary mode (`write`: created or truncated); the handle (a `FILE *`), 0 on failure. `std::fs::File`. |
+| `file_close(h: i64)` | Closes the file (`Drop` of `File`). |
+| `file_getb(h: i64) -> i32` | The next byte of the file, `-1` at end of file. |
+| `file_write(h: i64, base: usize, len: usize) -> bool` | Writes `len` bytes from byte address `base`; false on an error. |
+| `flush(port: i64)` | Flushes standard output (1) or standard error (2): `Write::flush` of `Stdout` and `Stderr`. |
+| `sleep_ms(ms: u64)` | Pauses for `ms` milliseconds (`usleep`, the simulator's `iSLEEP`): `std::thread::sleep`. |
+| `env_len(base: usize, len: usize) -> i64` | The length in chars of the environment variable named by the UTF-8 bytes, `-1` when it is not set: `std::env::var`. |
+| `env_char(base: usize, len: usize, j: usize) -> i32` | Codepoint `j` of the variable's value, `-1` past its end. |
+| `thread_spawn(f: fn(usize), arg: usize) -> i64` | Starts a thread that runs `f(arg)` (the runtime's `thread_create`); its id, `-1` on failure. `std::thread::spawn` passes a heap block with the closure and the address of the result slot. |
+| `thread_join(tid: i64)` | Waits until the thread has ended. |
+| `thread_id() -> u64` | The id of the current thread (`get_pid`): `thread::current().id()`. |
+| `num_cores() -> usize` | The number of processor cores of the host: `thread::available_parallelism()`. |
+| `atomic_load(p: usize) -> i64`, `atomic_store(p: usize, v: i64)` | Reads / writes the word at word address `p`. |
+| `atomic_cas(p: usize, expected: i64, desired: i64) -> bool` | Compare-and-swap on the word at `p` (the simulator's CAS); every other atomic operation of `std::sync::atomic` is a CAS loop. |
+| `lock(p: usize)`, `try_lock(p: usize) -> bool`, `unlock(p: usize)` | A lock word at `p` (0 free, 1 taken): `std::sync::Mutex`. A waiting thread sleeps in pauses growing to 16 ms. |
+| `print_lock()`, `print_unlock()` | The recursive lock that `RawOut` (the target of `print!` and friends) holds from its first write until it is dropped, so that the output of one `println!` is not mixed with that of other threads. |
 | `exit(code: i32) -> !` | Ends the program with the exit status. |
 | `abort() -> !` | Ends the program abnormally (status 134). |
 

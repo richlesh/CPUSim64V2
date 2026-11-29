@@ -3065,7 +3065,9 @@ static Type *ck_field(Node *e) {
                 e->a->adj |= steps[i].nderef;
                 return u->args[idx];
             }
-            if (u->kind == TY_ADT && u->def->kind == SYM_STRUCT && (f = find_field(u->def, 0, idx)) != 0) {
+            /* `.0` names a field of a tuple struct only (unnamed fields); a struct with
+               named fields is dereferenced further (a MutexGuard<(A, B)>) */
+            if (u->kind == TY_ADT && u->def->kind == SYM_STRUCT && (f = find_field(u->def, 0, idx)) != 0 && !f->name) {
                 check_field_vis(e, f, u);
                 e->sym = f;
                 e->a->adj |= steps[i].nderef;

@@ -378,6 +378,8 @@ public class IDEApp {
         scheme.getStyle(Token.VARIABLE).foreground = settings.colors[7]; // Labels
         scheme.getStyle(Token.VARIABLE).font = font.deriveFont(Font.BOLD);
         scheme.getStyle(Token.DATA_TYPE).foreground = settings.colors[8]; // Conditions
+        scheme.getStyle(Token.OPERATOR).foreground = settings.colors[9]; // Punctuation/operators
+        scheme.getStyle(Token.SEPARATOR).foreground = settings.colors[9];
         scheme.getStyle(Token.PREPROCESSOR).foreground = settings.colors[2]; // PP directives same as directives
         scheme.getStyle(Token.PREPROCESSOR).font = font.deriveFont(Font.BOLD);
         t.area.setSyntaxScheme(scheme);

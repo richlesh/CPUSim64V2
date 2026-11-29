@@ -39,9 +39,9 @@
 
 SCRIPT_PATH="$(realpath "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
-COMPILERS_DIR="$SCRIPT_DIR/compilers"
+COMPILERS_DIR="$SCRIPT_DIR/../compilers"
 # the jar (not a copy such as "cpusim64-2.12.0 2.jar" that iCloud or Finder makes)
-for j in "$SCRIPT_DIR"/lib/cpusim64-*.jar; do case "${j##*/}" in *" "*) ;; *) CLASSPATH="$j" ;; esac; done
+for j in "$SCRIPT_DIR"/cpusim64-*.jar; do case "${j##*/}" in *" "*) ;; *) CLASSPATH="$j" ;; esac; done
 NATIVE="$SCRIPT_DIR/bin/cpusim64_native"
 
 usage() {

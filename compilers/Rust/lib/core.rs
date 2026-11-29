@@ -511,6 +511,33 @@ pub mod intrinsics {
         // I/O and process
         pub fn write_bytes(port: i64, base: usize, len: usize);
         pub fn read_byte(port: i64) -> i32;
+        // files (std::fs::File): a handle, 0 when the open failed; the path is UTF-8
+        pub fn file_open(base: usize, len: usize, write: bool) -> i64;
+        pub fn file_close(h: i64);
+        pub fn file_getb(h: i64) -> i32;   // -1 at end of file
+        pub fn file_write(h: i64, base: usize, len: usize) -> bool;
+        pub fn flush(port: i64);            // 1 standard output, 2 standard error
+        pub fn sleep_ms(ms: u64);
+        // environment variable (name as UTF-8): its length in chars, -1 when it is not set,
+        // and codepoint j of its value
+        pub fn env_len(base: usize, len: usize) -> i64;
+        pub fn env_char(base: usize, len: usize, j: usize) -> i32;
+        // threads (std::thread): start f(arg) in a new thread, its id (-1 on failure)
+        pub fn thread_spawn(f: fn(usize), arg: usize) -> i64;
+        pub fn thread_join(tid: i64);
+        pub fn thread_id() -> u64;
+        pub fn num_cores() -> usize;
+        // atomic operations on the word at address p (std::sync::atomic)
+        pub fn atomic_load(p: usize) -> i64;
+        pub fn atomic_store(p: usize, v: i64);
+        pub fn atomic_cas(p: usize, expected: i64, desired: i64) -> bool;
+        // a lock word: 0 free, 1 taken (std::sync::Mutex)
+        pub fn lock(p: usize);
+        pub fn try_lock(p: usize) -> bool;
+        pub fn unlock(p: usize);
+        // the recursive lock that keeps the output of one print! together
+        pub fn print_lock();
+        pub fn print_unlock();
         // command line: the number of arguments (the first is the program), and
         // codepoint j of argument i (-1 past its end)
         pub fn arg_count() -> usize;
@@ -1559,15 +1586,26 @@ pub mod io {
     use ::core::fmt;
     use ::core::string::String;
 
-    pub struct RawOut { port: i64 }
+    // the target of print! and friends.  lock: 0 never locks (Stdout, Stderr),
+    // 1 takes the print lock at the first write, 2 holds it until the drop, so
+    // the output of one print! is not mixed with that of other threads (the
+    // arguments are evaluated before the first write)
+    pub struct RawOut { port: i64, lock: u8 }
     impl fmt::Write for RawOut {
         fn write_str(&mut self, s: &str) -> fmt::Result {
+            if self.lock == 1 {
+                ::core::intrinsics::print_lock();
+                self.lock = 2;
+            }
             ::core::intrinsics::write_bytes(self.port, ::core::intrinsics::str_base(s), ::core::intrinsics::str_len(s));
             ::core::result::Result::Ok(())
         }
     }
-    pub fn stdout_raw() -> RawOut { RawOut { port: 1 } }
-    pub fn stderr_raw() -> RawOut { RawOut { port: 2 } }
+    impl ::core::ops::Drop for RawOut {
+        fn drop(&mut self) { if self.lock == 2 { ::core::intrinsics::print_unlock(); } }
+    }
+    pub fn stdout_raw() -> RawOut { RawOut { port: 1, lock: 1 } }
+    pub fn stderr_raw() -> RawOut { RawOut { port: 2, lock: 1 } }
 
     pub struct Error { kind: u8 }
     impl fmt::Debug for Error {
@@ -1689,8 +1727,8 @@ pub mod io {
     }
     pub struct Stdout { raw: RawOut }
     pub struct Stderr { raw: RawOut }
-    pub fn stdout() -> Stdout { Stdout { raw: RawOut { port: 1 } } }
-    pub fn stderr() -> Stderr { Stderr { raw: RawOut { port: 2 } } }
+    pub fn stdout() -> Stdout { Stdout { raw: RawOut { port: 1, lock: 0 } } }
+    pub fn stderr() -> Stderr { Stderr { raw: RawOut { port: 2, lock: 0 } } }
     impl Stdout { pub fn lock(&self) -> Stdout { stdout() } }
     impl Stderr { pub fn lock(&self) -> Stderr { stderr() } }
     // write!(w, ..) expands to `&mut *(w)`; these Derefs let it accept an owned handle
@@ -1715,14 +1753,14 @@ pub mod io {
             ::core::intrinsics::write_bytes(1, ::core::intrinsics::slice_base::<u8>(buf), buf.len());
             ::core::result::Result::Ok(buf.len())
         }
-        fn flush(&mut self) -> Result<()> { ::core::result::Result::Ok(()) }
+        fn flush(&mut self) -> Result<()> { ::core::intrinsics::flush(1); ::core::result::Result::Ok(()) }
     }
     impl Write for Stderr {
         fn write(&mut self, buf: &[u8]) -> Result<usize> {
             ::core::intrinsics::write_bytes(2, ::core::intrinsics::slice_base::<u8>(buf), buf.len());
             ::core::result::Result::Ok(buf.len())
         }
-        fn flush(&mut self) -> Result<()> { ::core::result::Result::Ok(()) }
+        fn flush(&mut self) -> Result<()> { ::core::intrinsics::flush(2); ::core::result::Result::Ok(()) }
     }
 
     pub struct Stdin;
@@ -1774,6 +1812,138 @@ pub mod io {
     }
 }
 
+pub mod fs {
+    use ::core::io;
+    // a file opened in binary mode: the bytes are read and written unchanged
+    pub struct File { h: i64 }
+    impl File {
+        fn open_raw(path: &str, write: bool) -> io::Result<File> {
+            let h = ::core::intrinsics::file_open(::core::intrinsics::str_base(path), ::core::intrinsics::str_len(path), write);
+            if h == 0 { return ::core::result::Result::Err(io::Error { kind: 4 }); }
+            ::core::result::Result::Ok(File { h: h })
+        }
+        pub fn open<P: ::core::convert::AsRef<str>>(path: P) -> io::Result<File> { File::open_raw(path.as_ref(), false) }
+        pub fn create<P: ::core::convert::AsRef<str>>(path: P) -> io::Result<File> { File::open_raw(path.as_ref(), true) }
+    }
+    impl io::Read for File {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            let n = buf.len();
+            let mut i = 0usize;
+            while i < n {
+                let b = ::core::intrinsics::file_getb(self.h);
+                if b < 0 { break; }
+                buf[i] = b as u8;
+                i += 1;
+            }
+            ::core::result::Result::Ok(i)
+        }
+    }
+    impl io::Write for File {
+        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+            if !::core::intrinsics::file_write(self.h, ::core::intrinsics::slice_base::<u8>(buf), buf.len()) {
+                return ::core::result::Result::Err(io::Error { kind: 5 });
+            }
+            ::core::result::Result::Ok(buf.len())
+        }
+        fn flush(&mut self) -> io::Result<()> { ::core::result::Result::Ok(()) }
+    }
+    impl ::core::ops::Drop for File {
+        fn drop(&mut self) { ::core::intrinsics::file_close(self.h); }
+    }
+}
+
+pub mod time {
+    // a span of time, kept in whole milliseconds (the resolution of the sleep)
+    pub struct Duration { ms: u64 }
+    impl Duration {
+        pub fn from_secs(s: u64) -> Duration { Duration { ms: s * 1000 } }
+        pub fn from_millis(ms: u64) -> Duration { Duration { ms: ms } }
+        pub fn from_micros(us: u64) -> Duration { Duration { ms: us / 1000 } }
+        pub fn as_secs(&self) -> u64 { self.ms / 1000 }
+        pub fn as_millis(&self) -> u64 { self.ms }
+    }
+    impl ::core::clone::Clone for Duration { fn clone(&self) -> Duration { Duration { ms: self.ms } } }
+    impl ::core::marker::Copy for Duration {}
+}
+
+pub mod thread {
+    use ::core::intrinsics::{elem_alloc, elem_free, elem_read, elem_write};
+    use ::core::marker::PhantomData;
+    use ::core::option::Option::{self, Some, None};
+
+    pub fn sleep(d: ::core::time::Duration) { ::core::intrinsics::sleep_ms(d.as_millis()); }
+    pub fn yield_now() { ::core::intrinsics::sleep_ms(0); }
+
+    // the closure of a new thread and the address of the slot for its result
+    struct Packet<F> { f: F, result: usize }
+
+    // the start of a thread: runs the closure and stores its result
+    fn start<F: FnOnce() -> T, T>(p: usize) {
+        let Packet { f, result } = elem_read::<Packet<F>>(p, 0);
+        elem_free::<Packet<F>>(p);
+        let v = f();
+        elem_write::<Option<T>>(result, 0, Some(v));
+    }
+
+    // join() fails only when the thread could not be started: a panic ends the whole program
+    pub struct JoinError;
+    impl ::core::fmt::Debug for JoinError {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { f.write_str("Any { .. }") }
+    }
+    pub type Result<T> = ::core::result::Result<T, JoinError>;
+
+    pub struct JoinHandle<T> { tid: i64, result: usize, _m: PhantomData<T> }
+    impl<T> JoinHandle<T> {
+        pub fn join(self) -> Result<T> {
+            if self.tid < 0 { return ::core::result::Result::Err(JoinError); }
+            ::core::intrinsics::thread_join(self.tid);
+            let v = elem_read::<Option<T>>(self.result, 0);
+            elem_free::<Option<T>>(self.result);
+            match v {
+                Some(v) => ::core::result::Result::Ok(v),
+                None => ::core::result::Result::Err(JoinError),
+            }
+        }
+        pub fn thread(&self) -> Thread { Thread { id: ThreadId { id: self.tid as u64 } } }
+        pub fn is_finished(&self) -> bool { false }
+    }
+
+    pub fn spawn<F, T>(f: F) -> JoinHandle<T>
+    where F: FnOnce() -> T + Send + 'static, T: Send + 'static {
+        let result = elem_alloc::<Option<T>>(1);
+        elem_write::<Option<T>>(result, 0, None);
+        let p = elem_alloc::<Packet<F>>(1);
+        elem_write::<Packet<F>>(p, 0, Packet { f: f, result: result });
+        let entry: fn(usize) = start::<F, T>;
+        let tid = ::core::intrinsics::thread_spawn(entry, p);
+        JoinHandle { tid: tid, result: result, _m: PhantomData }
+    }
+
+    // the id of a thread: the simulator's thread id
+    pub struct ThreadId { id: u64 }
+    impl ::core::clone::Clone for ThreadId { fn clone(&self) -> ThreadId { ThreadId { id: self.id } } }
+    impl ::core::marker::Copy for ThreadId {}
+    impl ::core::cmp::PartialEq for ThreadId { fn eq(&self, o: &ThreadId) -> bool { self.id == o.id } }
+    impl ::core::cmp::Eq for ThreadId {}
+    impl ::core::fmt::Debug for ThreadId {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+            f.write_str("ThreadId(")?;
+            ::core::fmt::Display::fmt(&self.id, f)?;
+            f.write_str(")")
+        }
+    }
+    pub struct Thread { id: ThreadId }
+    impl Thread {
+        pub fn id(&self) -> ThreadId { self.id }
+    }
+    pub fn current() -> Thread { Thread { id: ThreadId { id: ::core::intrinsics::thread_id() } } }
+
+    // the number of processor cores of the host
+    pub fn available_parallelism() -> ::core::io::Result<::core::num::NonZeroUsize> {
+        ::core::result::Result::Ok(::core::num::NonZeroUsize { n: ::core::intrinsics::num_cores() })
+    }
+}
+
 pub mod env {
     use ::core::string::String;
     // the command line: the program (the .o64 file the simulator runs), then its arguments
@@ -1789,6 +1959,29 @@ pub mod env {
             j += 1;
         }
         s
+    }
+    // the value of an environment variable; Err(VarError) when it is not set
+    pub struct VarError;
+    impl ::core::fmt::Debug for VarError {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { f.write_str("NotPresent") }
+    }
+    impl ::core::fmt::Display for VarError {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { f.write_str("environment variable not found") }
+    }
+    pub fn var<K: ::core::convert::AsRef<str>>(key: K) -> ::core::result::Result<String, VarError> {
+        let k: &str = key.as_ref();
+        let base = ::core::intrinsics::str_base(k);
+        let len = ::core::intrinsics::str_len(k);
+        let n = ::core::intrinsics::env_len(base, len);
+        if n < 0 { return ::core::result::Result::Err(VarError); }
+        let mut s = String::new();
+        let mut j = 0usize;
+        while (j as i64) < n {
+            let c = ::core::intrinsics::env_char(base, len, j);
+            s.push(::core::char::from_u32(c as u32).unwrap_or('\u{FFFD}'));
+            j += 1;
+        }
+        ::core::result::Result::Ok(s)
     }
     impl Args {
         // ExactSizeIterator::len in std
@@ -1911,6 +2104,25 @@ pub mod panicking {
 // ---------------------------------------------------------------- num
 
 pub mod num {
+    // only what available_parallelism() needs
+    pub struct NonZeroUsize { n: usize }
+    impl NonZeroUsize {
+        pub fn new(n: usize) -> ::core::option::Option<NonZeroUsize> {
+            if n == 0 { ::core::option::Option::None } else { ::core::option::Option::Some(NonZeroUsize { n: n }) }
+        }
+        pub fn get(self) -> usize { self.n }
+    }
+    impl ::core::clone::Clone for NonZeroUsize { fn clone(&self) -> NonZeroUsize { NonZeroUsize { n: self.n } } }
+    impl ::core::marker::Copy for NonZeroUsize {}
+    impl ::core::fmt::Display for NonZeroUsize {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { ::core::fmt::Display::fmt(&self.n, f) }
+    }
+    impl ::core::fmt::Debug for NonZeroUsize {
+        fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result { ::core::fmt::Display::fmt(&self.n, f) }
+    }
+    impl ::core::convert::From<NonZeroUsize> for usize {
+        fn from(n: NonZeroUsize) -> usize { n.n }
+    }
     use ::core::fmt;
     use ::core::option::Option::{self, Some, None};
     use ::core::result::Result::{self, Ok, Err};
@@ -4320,6 +4532,16 @@ pub mod vec {
         pub fn resize(&mut self, n: usize, v: T) where T: ::core::clone::Clone {
             if n < self.len { self.truncate(n); }
             else { while self.len < n { self.push(v.clone()); } }
+        }
+        pub fn resize_with<F: FnMut() -> T>(&mut self, n: usize, mut f: F) {
+            if n < self.len { self.truncate(n); return; }
+            self.reserve(n - self.len);
+            let mut i = self.len;
+            while i < n {
+                elem_write::<T>(self.ptr, i, f());
+                i += 1;
+                self.len = i;
+            }
         }
         pub fn dedup(&mut self) where T: ::core::cmp::PartialEq {
             if self.len < 2 { return; }

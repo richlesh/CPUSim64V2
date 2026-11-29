@@ -3,17 +3,8 @@
 //! Finds the number up to a limit with the longest hailstone sequence.
 //! Rust version of documentation/projects/Hailstone2.asm.
 //!
-//! The limit is the first line of standard input (CPUSim64 has no command line).
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Hailstone2")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Hailstone2 <limit>
 
 fn compute_hailstone(n: i64) -> i64 {
     if n <= 1 {
@@ -26,7 +17,7 @@ fn compute_hailstone(n: i64) -> i64 {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() < 2 {
         println!("You must supply a positive integer argument.");
         std::process::exit(1);

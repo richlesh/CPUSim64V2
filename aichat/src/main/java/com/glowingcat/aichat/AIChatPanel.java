@@ -43,6 +43,8 @@ public class AIChatPanel extends JPanel {
     private ChatColors chatColors;
     private final List<Map<String, String>> messages = new ArrayList<>();
     private final List<ChatMessage> chatMessages = new ArrayList<>();
+    /** Show/Hide state of code blocks, keyed by "message:block", so it survives re-rendering the chat. */
+    private final java.util.Map<String, Boolean> codeBlockExpanded = new java.util.HashMap<>();
     private final String systemPrompt;
     private final Parser mdParser;
     private final HtmlRenderer mdRenderer;
@@ -298,6 +300,7 @@ public class AIChatPanel extends JPanel {
         clearBtn.addActionListener(e -> {
             messages.clear();
             chatMessages.clear();
+            codeBlockExpanded.clear();
             pulsing = false;
             if (llmClient instanceof GenericClient gc) {
                 GenericVendorConfig cfg = gc.getConfig();
@@ -319,12 +322,52 @@ public class AIChatPanel extends JPanel {
             webViewHelper = helper;
             java.awt.Component fxPanel = (java.awt.Component) helperClass.getField("fxPanel").get(helper);
             add(fxPanel, BorderLayout.CENTER);
+            // Move Swing keyboard focus here on click so Edit > Copy targets the chat selection.
+            fxPanel.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mousePressed(java.awt.event.MouseEvent e) {
+                    fxPanel.requestFocusInWindow();
+                }
+            });
             useWebView = true;
         } catch (Throwable t) {
+            // Without JavaFX WebView the chat can't run scripts, so code blocks get no
+            // syntax highlighting, copy buttons or Show/Hide. Say why on the console.
+            Throwable cause = (t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null) ? t.getCause() : t;
+            System.err.println("AI Chat: JavaFX WebView is not available, using the basic renderer: " + cause);
             webViewHelper = null;
             useWebView = false;
             initFallback();
         }
+    }
+
+    /** Returns true if keyboard focus is currently inside this panel. */
+    public boolean isChatFocusOwner() {
+        java.awt.Component owner = java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+        return owner != null && SwingUtilities.isDescendingFrom(owner, this);
+    }
+
+    /**
+     * Copies the selection from whichever part of the chat panel has focus: the input box
+     * (or any text component in the fallback view), or the WebView conversation as rich text.
+     *
+     * @return true if something was copied
+     */
+    public boolean copySelection() {
+        java.awt.Component owner = java.awt.KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+        if (owner instanceof javax.swing.text.JTextComponent tc) {
+            if (tc.getSelectedText() == null) return false;
+            tc.copy();
+            return true;
+        }
+        if (useWebView && webViewHelper != null) {
+            try {
+                return (boolean) webViewHelper.getClass().getMethod("copySelectionToClipboard").invoke(webViewHelper);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                return false;
+            }
+        }
+        return false;
     }
 
     private void initFallback() {
@@ -572,6 +615,12 @@ public class AIChatPanel extends JPanel {
             SwingUtilities.invokeLater(() -> setClipboard(text));
         }
 
+        /** Called when the user clicks Show or Hide on a fenced code block. */
+        public void setCodeBlockExpanded(String key, boolean expanded) {
+            if (key == null || !key.matches("\\d+:\\d+")) return;
+            codeBlockExpanded.put(key, expanded);
+        }
+
         /**
          * Writes text to the system clipboard defensively. The system
          * clipboard can be briefly owned by another process (notably on
@@ -814,7 +863,10 @@ public class AIChatPanel extends JPanel {
         currentThread = new Thread(() -> {
             try {
                 String response = client.chat(outboundMessages, systemPrompt);
-                messages.add(Map.of("role", "assistant", "content", response));
+                // Keep the history clean too, so the model doesn't copy a doubled fence later
+                String historyText = (!"text".equals(contentType) && !"markdown".equals(contentType))
+                    ? unwrapNestedCodeFences(response.replace("\r\n", "\n").replace("\r", "\n")) : response;
+                messages.add(Map.of("role", "assistant", "content", historyText));
                 // In developer mode, write the AI response to a file for inspection
                 if (isDeveloperMode()) {
                     writeDevFile(".glowingcat-ai-response.md", response);
@@ -862,6 +914,14 @@ public class AIChatPanel extends JPanel {
     private void processResponse(String response) {
         // Normalize line endings
         String normalized = response.replace("\r\n", "\n").replace("\r", "\n");
+        // Remove a markdown fence that only wraps a code block, e.g. ````markdown around ```codegen
+        if (!"text".equals(contentType) && !"markdown".equals(contentType)) {
+            String unwrapped = unwrapNestedCodeFences(normalized);
+            if (!unwrapped.equals(normalized)) {
+                normalized = unwrapped;
+                response = unwrapped;
+            }
+        }
 
         // Check for ```fulltext block — full source replacement applied immediately (no Accept/Reject)
         // Support 3 or more backticks as the fence (LLMs sometimes use 4+)
@@ -931,6 +991,20 @@ public class AIChatPanel extends JPanel {
         ChatMessage aiMsg = new ChatMessage("assistant", response);
         chatMessages.add(aiMsg);
         renderChat();
+    }
+
+    /**
+     * LLMs sometimes show code as the Markdown that would display it: a ````markdown
+     * (or ````md, or unlabeled 4+ backtick) fence whose only content is a ```lang block.
+     * That renders as Markdown source instead of highlighted code, so drop the outer fence.
+     * Only an outer fence that contains exactly one inner code block is removed.
+     */
+    static String unwrapNestedCodeFences(String text) {
+        java.util.regex.Pattern p = java.util.regex.Pattern.compile(
+            "(?m)^(`{4,}|~{3,})[ \\t]*(?:markdown|md)?[ \\t]*\\n"   // outer opening fence
+            + "(```[^`\\n]*\\n(?:(?!```)[^\\n]*\\n)*```)[ \\t]*\\n"  // one inner code block
+            + "\\1[ \\t]*$");                                            // matching outer close
+        return p.matcher(text).replaceAll(m -> java.util.regex.Matcher.quoteReplacement(m.group(2)));
     }
 
     /** Find the last closing ``` fence after a block start position. */
@@ -1125,6 +1199,11 @@ public class AIChatPanel extends JPanel {
         html.append("<script>if(window.mermaid){mermaid.initialize({startOnLoad: false, theme: '").append(darkMode ? "dark" : "default").append("'});}</script>");
         html.append("<script>").append(WebResources.mathjaxJs()).append("</script>");
         html.append("<script>");
+        html.append("var codeBlockState = ").append(codeBlockStateJson()).append(";");
+        html.append("var CODE_SHOW = ").append(jsQuote(AIChatMessages.get("aichat.code.show"))).append(";");
+        html.append("var CODE_HIDE = ").append(jsQuote(AIChatMessages.get("aichat.code.hide"))).append(";");
+        html.append("var CODE_LINES = ").append(jsQuote(AIChatMessages.get("aichat.code.lines"))).append(";");
+        html.append("var CODE_COLLAPSE_OVER = 15;");
         html.append("document.addEventListener('click', function(e) {");
         html.append("  var a = e.target.closest('a');");
         html.append("  if(a && a.href && (a.href.startsWith('http://') || a.href.startsWith('https://'))) {");
@@ -1151,14 +1230,46 @@ public class AIChatPanel extends JPanel {
         html.append("  btn.innerHTML = '<svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 8.5L6.5 12L13 4\"/></svg>';");
         html.append("  setTimeout(function(){ btn.innerHTML = '<svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"/><path d=\"M3 11V2.5A1.5 1.5 0 0 1 4.5 1H11\"/></svg>'; }, 1200);");
         html.append("}");
-        // Wrap every code block in a positioned container and add a copy button.
+        // Show or hide one code block and remember the choice in Java so it survives re-rendering.
+        html.append("function toggleCode(btn) {");
+        html.append("  var wrap = btn.closest('.code-block');");
+        html.append("  if(!wrap) return;");
+        html.append("  var collapsed = wrap.classList.toggle('collapsed');");
+        html.append("  btn.textContent = collapsed ? CODE_SHOW : CODE_HIDE;");
+        html.append("  if(window.chatBridge) window.chatBridge.setCodeBlockExpanded(wrap.getAttribute('data-key'), !collapsed);");
+        html.append("}");
+        // Identify a code block by its message and its position inside that message.
+        html.append("function codeBlockKey(pre) {");
+        html.append("  var row = pre.closest('.bubble-row');");
+        html.append("  var r = Array.prototype.indexOf.call(document.querySelectorAll('.bubble-row'), row);");
+        html.append("  var b = row ? Array.prototype.indexOf.call(row.querySelectorAll('pre'), pre) : 0;");
+        html.append("  return r + ':' + b;");
+        html.append("}");
+        // Wrap every code block in a positioned container with Show/Hide and copy buttons.
+        // Blocks longer than CODE_COLLAPSE_OVER lines start hidden.
         html.append("function addCodeCopyButtons() {");
         html.append("  document.querySelectorAll('pre').forEach(function(pre) {");
         html.append("    if(pre.classList.contains('change-preview-block')) return;");
         html.append("    if(pre.parentElement && pre.parentElement.classList.contains('code-block')) return;");
+        html.append("    var key = codeBlockKey(pre);");
+        html.append("    var lines = (pre.textContent || '').replace(/\\n$/, '').split('\\n').length;");
+        html.append("    var expanded = (key in codeBlockState) ? codeBlockState[key] : lines <= CODE_COLLAPSE_OVER;");
         html.append("    var wrap = document.createElement('div');");
-        html.append("    wrap.className = 'code-block';");
+        html.append("    wrap.className = 'code-block' + (expanded ? '' : ' collapsed');");
+        html.append("    wrap.setAttribute('data-key', key);");
         html.append("    pre.parentNode.insertBefore(wrap, pre);");
+        html.append("    var bar = document.createElement('div');");
+        html.append("    bar.className = 'code-toolbar';");
+        html.append("    var toggle = document.createElement('button');");
+        html.append("    toggle.className = 'code-toggle-btn';");
+        html.append("    toggle.setAttribute('onclick', 'toggleCode(this)');");
+        html.append("    toggle.textContent = expanded ? CODE_HIDE : CODE_SHOW;");
+        html.append("    var count = document.createElement('span');");
+        html.append("    count.className = 'code-line-count';");
+        html.append("    count.textContent = lines + ' ' + CODE_LINES;");
+        html.append("    bar.appendChild(toggle);");
+        html.append("    bar.appendChild(count);");
+        html.append("    wrap.appendChild(bar);");
         html.append("    wrap.appendChild(pre);");
         html.append("    var btn = document.createElement('button');");
         html.append("    btn.className = 'code-copy-btn';");
@@ -1256,6 +1367,23 @@ public class AIChatPanel extends JPanel {
 
         html.append("</body></html>");
         return html.toString();
+    }
+
+    /** The Show/Hide state of code blocks as a JavaScript object literal, such as {"3:0":true}. */
+    private String codeBlockStateJson() {
+        StringBuilder sb = new StringBuilder("{");
+        boolean first = true;
+        for (java.util.Map.Entry<String, Boolean> e : codeBlockExpanded.entrySet()) {
+            if (!first) sb.append(',');
+            first = false;
+            sb.append('"').append(e.getKey().replaceAll("[^0-9:]", "")).append("\":").append(e.getValue());
+        }
+        return sb.append('}').toString();
+    }
+
+    /** Quotes text as a single-quoted JavaScript string literal. */
+    private static String jsQuote(String text) {
+        return "'" + text.replace("\\", "\\\\").replace("'", "\\'").replace("\n", "\\n") + "'";
     }
 
     private String renderMarkdownToHtml(String markdown) {

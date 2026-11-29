@@ -407,6 +407,23 @@ Namespace System
     End Module
 End Namespace
 
+Namespace System
+    ' Shared members of Char written in VB: the compiler adds them to the
+    ' built-in members of Char (a class <Type>_Members of System extends the
+    ' built-in type <Type>).  A Char is a Unicode codepoint here, so a
+    ' codepoint above U+FFFF is a single character of the result.
+    Friend NotInheritable Class Char_Members
+        ' Char.ConvertFromUtf32(utf32): the string of the one character with
+        ' the codepoint utf32 (0 to &H10FFFF, but not a surrogate &HD800 to &HDFFF)
+        Public Shared Function ConvertFromUtf32(utf32 As Integer) As String
+            If utf32 < 0 OrElse utf32 > &H10FFFF OrElse (utf32 >= &HD800 AndAlso utf32 <= &HDFFF) Then
+                Throw New ArgumentOutOfRangeException("utf32", "A valid UTF32 value is between 0x000000 and 0x10ffff, inclusive, and should not include surrogate codepoint values (0x00d800 ~ 0x00dfff).")
+            End If
+            Return Microsoft.VisualBasic.CompilerServices.Utils.CodepointToChar(utf32).ToString()
+        End Function
+    End Class
+End Namespace
+
 Namespace System.Collections
     Public Interface IEnumerator
         Function MoveNext() As Boolean

@@ -437,6 +437,7 @@ static const Builtin builtins[] = {
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "FilePeek", BK_SHARED_METHOD, 0, "i|f:l", "file_peek" },
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "FileWrite", BK_SHARED_METHOD, 0, "v|f:l|s:s", "file_write" },
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "FileClose", BK_SHARED_METHOD, 0, "v|f:l", "file_close" },
+    { "Microsoft.VisualBasic.CompilerServices", "Utils", "CodepointToChar", BK_SHARED_METHOD, 0, "c|code:i", "@id" },
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "CloneObject", BK_SHARED_METHOD, 0, "o|obj:o", "clone" },
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "TickSeed", BK_SHARED_METHOD, 0, "i", "tick_seed" },
     { "Microsoft.VisualBasic.CompilerServices", "Utils", "CompareObjects", BK_SHARED_METHOD, 0, "i|a:o|b:o", "obj_compare" },

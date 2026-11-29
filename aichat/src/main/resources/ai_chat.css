@@ -319,6 +319,37 @@ mjx-container svg {
     background: #e6e6e6;
 }
 
+/* Show/Hide toggle for code blocks */
+.code-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 0.85em;
+}
+
+.code-toggle-btn {
+    background: rgba(255, 255, 255, 0.75);
+    color: #333333;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    padding: 1px 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+.code-toggle-btn:hover {
+    background: #ffffff;
+}
+
+.code-line-count {
+    opacity: 0.65;
+}
+
+.code-block.collapsed pre {
+    display: none;
+}
+
 /* AI change preview (diff-update suggestions) */
 .change-preview {
     margin-top: 10px;

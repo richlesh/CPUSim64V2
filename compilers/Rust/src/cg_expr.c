@@ -34,6 +34,7 @@ static char ge_lbuf[GE_LINEBUF];
 static int ge_gen = 0;            /* generation counter: invalidates the Local table */
 
 const char *cg_closure_fn(Type *closure_ty);   /* cg_types.c: the body function of a closure type */
+const char *cg_closure_once_fn(Type *closure_ty);  /* cg_types.c: the same for a call by value (FnOnce) */
 
 typedef struct Local Local;
 typedef struct Place Place;
@@ -670,7 +671,8 @@ static const char *ge_addr(Place p) {
 static Place ge_local_place(Local *l) {
     Place p;
     if (l->kind == LK_VAR) return ge_pl_make(PK_LV, l->name, l->ty, l);
-    if (l->kind == LK_CAPVAL) return ge_pl_make(PK_LV, S("(*(%s *)env).%s", ge_envtype, l->field), l->ty, 0);
+    /* a capture by move has a drop flag only in the body of a call by value */
+    if (l->kind == LK_CAPVAL) return ge_pl_make(PK_LV, S("(*(%s *)env).%s", ge_envtype, l->field), l->ty, l->flag ? l : 0);
     p = ge_deref_ref(S("(*(%s *)env).%s", ge_envtype, l->field), l->ty, 0);
     if (p.kind == PK_LV && !ge_is_name(p.addr)) {
         /* keep the env access as the address: it is pure */
@@ -1179,6 +1181,43 @@ static const char *ge_intrinsic(Node *at, const char *name, Type **targs, int nt
         return "0";
     }
     if (!strcmp(name, "read_byte")) return ge_snap(ty_int(IK_USIZE), S("rs_read_byte(%s)", a[0]));
+    if (!strcmp(name, "file_open")) return ge_snap(ty_int(IK_USIZE), S("rs_file_open(%s, %s, %s)", a[0], a[1], a[2]));
+    if (!strcmp(name, "file_close")) {
+        E("rs_file_close(%s);\n", a[0]);
+        return "0";
+    }
+    if (!strcmp(name, "file_getb")) return ge_snap(ty_int(IK_USIZE), S("rs_file_getb(%s)", a[0]));
+    if (!strcmp(name, "file_write")) return ge_snap(ty_int(IK_USIZE), S("rs_file_write(%s, %s, %s)", a[0], a[1], a[2]));
+    if (!strcmp(name, "flush")) {
+        E("rs_flush(%s);\n", a[0]);
+        return "0";
+    }
+    if (!strcmp(name, "sleep_ms")) {
+        E("rs_sleep_ms(%s);\n", a[0]);
+        return "0";
+    }
+    if (!strcmp(name, "env_len")) return ge_snap(ty_int(IK_USIZE), S("rs_env_len(%s, %s)", a[0], a[1]));
+    if (!strcmp(name, "env_char")) return ge_snap(ty_int(IK_USIZE), S("rs_env_char(%s, %s, %s)", a[0], a[1], a[2]));
+    /* threads and atomics (std::thread, std::sync) */
+    if (!strcmp(name, "thread_spawn")) return ge_snap(ty_int(IK_USIZE), S("rs_thread_spawn((long)%s, %s)", a[0], a[1]));
+    if (!strcmp(name, "thread_id")) return ge_snap(ty_int(IK_USIZE), S("rs_thread_id()"));
+    if (!strcmp(name, "num_cores")) return ge_snap(ty_int(IK_USIZE), S("rs_num_cores()"));
+    if (!strcmp(name, "atomic_load")) return ge_snap(ty_int(IK_USIZE), S("rs_atomic_load(%s)", a[0]));
+    if (!strcmp(name, "atomic_cas")) return ge_snap(ty_int(IK_USIZE), S("rs_atomic_cas(%s, %s, %s)", a[0], a[1], a[2]));
+    if (!strcmp(name, "try_lock")) return ge_snap(ty_int(IK_USIZE), S("rs_trylock(%s)", a[0]));
+    {
+        static const char *const stmts[][2] = {
+            { "thread_join", "rs_thread_join(%s);\n" }, { "atomic_store", "rs_atomic_store(%s, %s);\n" },
+            { "lock", "rs_lock(%s);\n" }, { "unlock", "rs_unlock(%s);\n" },
+            { "print_lock", "rs_print_lock();\n" }, { "print_unlock", "rs_print_unlock();\n" },
+        };
+        int k;
+        for (k = 0; k < (int)(sizeof stmts / sizeof stmts[0]); k++)
+            if (!strcmp(name, stmts[k][0])) {
+                E(stmts[k][1], argc > 0 ? a[0] : "", argc > 1 ? a[1] : "");
+                return "0";
+            }
+    }
     if (!strcmp(name, "arg_count")) return ge_snap(ty_int(IK_USIZE), S("rs_argc"));
     if (!strcmp(name, "arg_char")) return ge_snap(ty_int(IK_USIZE), S("rs_arg_char(%s, %s)", a[0], a[1]));
     if (!strcmp(name, "exit")) {
@@ -1200,7 +1239,8 @@ static const char *ge_call_callable(Node *at, Type *u, Place fp, int by_value, c
     if (u->kind == TY_CLOSURE) {
         const char *env, **av = (const char **)xalloc(sizeof(char *) * (size_t)(argc + 1));
         int i;
-        const char *body = cg_closure_fn(u);
+        /* called by value (FnOnce), the body drops the captures it does not move out */
+        const char *body = by_value ? cg_closure_once_fn(u) : cg_closure_fn(u);
         env = ge_addr(fp);
         av[0] = env;
         for (i = 0; i < argc; i++) av[i + 1] = argv[i];
@@ -3025,13 +3065,32 @@ void cg_fn_body(Sym *fn, const char *cname) {
     ge_end();
 }
 
-void cg_closure_body(Node *closure, const char *cname) {
+/* once: the body of a call by value (FnOnce::call_once).  The closure is consumed,
+   so the captures by move that need dropping get drop flags like parameters and
+   the ones the body does not move out are dropped at its end.  Without such
+   captures it is a wrapper of the ordinary body. */
+void cg_closure_body(Node *closure, const char *cname, int once) {
     Type *ct = gm((Type *)closure->ty), *ret;
     Capture *caps = 0;
     int ncaps = closure_captures(closure, &caps), i;
     StrBuf hdr;
     const char *v;
     ret = gm(ct->ret);
+    if (once) {
+        int owned = 0;
+        for (i = 0; i < ncaps; i++)
+            if (caps[i].mode == CAP_MOVE && cg_needs_drop(gm((Type *)caps[i].local->ty))) owned = 1;
+        if (!owned) {
+            const char *plain = cg_closure_fn(ct);
+            StrBuf *out = &cg_sect[CG_FUNCS];
+            sb_puts(out, S("static %s %s(long env", ge_ct(ret), cname));
+            for (i = 0; i < closure->list.n; i++) sb_puts(out, S(", %s a%d", ge_ct(gm(ct->params[i])), i));
+            sb_puts(out, S(") {\n    return %s(env", plain));
+            for (i = 0; i < closure->list.n; i++) sb_puts(out, S(", a%d", i));
+            sb_puts(out, ");\n}\n\n");
+            return;
+        }
+    }
     ge_begin(ret, closure);
     ge_envtype = ge_ct(ct);
     sb_init(&hdr);
@@ -3043,6 +3102,11 @@ void cg_closure_body(Node *closure, const char *cname) {
     for (i = 0; i < ncaps; i++) {
         Local *l = ge_local_new(caps[i].local, gm((Type *)caps[i].local->ty), caps[i].mode == CAP_MOVE ? LK_CAPVAL : LK_CAPREF);
         l->field = S("c%d", i);
+        if (once && l->kind == LK_CAPVAL && cg_needs_drop(l->ty)) {
+            l->flag = ge_new_flag();
+            ge_scope_add(0, S("(*(%s *)env).%s", ge_envtype, l->field), l->ty, l->flag);
+            E("%s = 1;\n", l->flag);
+        }
     }
     for (i = 0; i < closure->list.n; i++) {
         Node *pn = closure->list.v[i];
@@ -3086,5 +3150,10 @@ void cg_static_init(Sym *s, const char *gname) {
  *   rs_f64_to_bits, rs_f64_from_bits, rs_sqrt, rs_floor, rs_ceil, rs_alloc,
  *   rs_realloc, rs_free, rs_alloc_bytes, rs_realloc_bytes, rs_free_bytes,
  *   rs_cmp_bytes, rs_fmt_f64, rs_parse_f64, rs_write_bytes, rs_read_byte,
+ *   rs_file_open, rs_file_close, rs_file_getb, rs_file_write,
+ *   rs_flush, rs_sleep_ms, rs_env_len, rs_env_char,
+ *   rs_thread_spawn, rs_thread_join, rs_thread_id, rs_num_cores, rs_atomic_load,
+ *   rs_atomic_store, rs_atomic_cas, rs_lock, rs_trylock, rs_unlock, rs_print_lock,
+ *   rs_print_unlock,
  *   rs_arg_char (and the variables rs_argc, rs_argv), rs_exit, rs_abort
  */

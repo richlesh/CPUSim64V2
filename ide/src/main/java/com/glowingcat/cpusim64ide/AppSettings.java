@@ -20,14 +20,15 @@ public class AppSettings {
     public Color consoleBg = new Color(0, 0, 0);
     public Color[] colors = {
         Color.BLACK,              // normal
-        new Color(0, 0, 180),     // keyword
-        new Color(128, 0, 128),   // directive
-        new Color(0x99, 0x99, 0x99),   // comment
-        new Color(163, 21, 21),   // string
-        new Color(180, 100, 0),   // number
-        new Color(200, 0, 100),   // register
-        new Color(0, 100, 100),   // label
-        new Color(100, 0, 150)    // condition
+        new Color(0, 0, 255),     // keyword
+        new Color(255, 0, 255),   // directive
+        new Color(128, 128, 128),   // comment
+        new Color(255, 0, 0),   // string
+        new Color(0xff, 0x94, 0),   // number
+        new Color(0, 0xe5, 0xbe),   // register
+        new Color(0, 255, 0),   // label
+        new Color(128, 0, 255),   // condition
+        new Color(139, 69, 19)    // punctuation/operators (brown)
     };
     public int debugMainDivider = -1;
     public int debugRegStackDivider = -1;

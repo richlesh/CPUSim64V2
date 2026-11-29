@@ -116,7 +116,7 @@ const char *cg_static(Sym *s);
  * `static R name(params) {`, the body, `}`.  cg_subst is already set. */
 void cg_fn_body(Sym *fn, const char *cname);
 /* the same for a closure: `static R name(long env, args..)` */
-void cg_closure_body(Node *closure, const char *cname);
+void cg_closure_body(Node *closure, const char *cname, int once);
 /* lowers a static's initializer into the C main's init section (CG_MAIN) as
  * `G7 = <value>;`; the code generator writes it into the current buffer */
 void cg_static_init(Sym *s, const char *gname);

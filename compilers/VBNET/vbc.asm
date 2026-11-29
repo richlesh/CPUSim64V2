@@ -36682,9 +36682,9 @@ __L3724:
 
 // code_type
 __F326_code_type:
-.source "src/sema_sym.c", 477
+.source "src/sema_sym.c", 478
     add     sp, -1
-.source "src/sema_sym.c", 479
+.source "src/sema_sym.c", 480
     load    r0, sf[3]
     load    r1, r0[0]
     add     r2, r1, 1
@@ -36720,11 +36720,11 @@ __F326_code_type:
     cmp     r0, 115
     jump    eq, __L3743
     jump    __L3744
-.source "src/sema_sym.c", 480
+.source "src/sema_sym.c", 481
 __L3730:
     move    r0, 0
     return
-.source "src/sema_sym.c", 481
+.source "src/sema_sym.c", 482
 __L3731:
     move    r0, __G40_ty+1
     move    r1, 1
@@ -36732,7 +36732,7 @@ __L3731:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 482
+.source "src/sema_sym.c", 483
 __L3732:
     move    r0, __G40_ty+1
     move    r1, 2
@@ -36740,7 +36740,7 @@ __L3732:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 483
+.source "src/sema_sym.c", 484
 __L3733:
     move    r0, __G40_ty+1
     move    r1, 3
@@ -36748,7 +36748,7 @@ __L3733:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 484
+.source "src/sema_sym.c", 485
 __L3734:
     move    r0, __G40_ty+1
     move    r1, 4
@@ -36756,7 +36756,7 @@ __L3734:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 485
+.source "src/sema_sym.c", 486
 __L3735:
     move    r0, __G40_ty+1
     move    r1, 5
@@ -36764,7 +36764,7 @@ __L3735:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 486
+.source "src/sema_sym.c", 487
 __L3736:
     move    r0, __G40_ty+1
     move    r1, 6
@@ -36772,7 +36772,7 @@ __L3736:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 487
+.source "src/sema_sym.c", 488
 __L3737:
     move    r0, __G40_ty+1
     move    r1, 7
@@ -36780,7 +36780,7 @@ __L3737:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 488
+.source "src/sema_sym.c", 489
 __L3738:
     move    r0, __G40_ty+1
     move    r1, 8
@@ -36788,7 +36788,7 @@ __L3738:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 489
+.source "src/sema_sym.c", 490
 __L3739:
     move    r0, __G40_ty+1
     move    r1, 9
@@ -36796,7 +36796,7 @@ __L3739:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 490
+.source "src/sema_sym.c", 491
 __L3740:
     move    r0, __G40_ty+1
     move    r1, 11
@@ -36804,7 +36804,7 @@ __L3740:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 491
+.source "src/sema_sym.c", 492
 __L3741:
     move    r0, __G40_ty+1
     move    r1, 12
@@ -36812,7 +36812,7 @@ __L3741:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 492
+.source "src/sema_sym.c", 493
 __L3742:
     move    r0, __G40_ty+1
     move    r1, 14
@@ -36820,7 +36820,7 @@ __L3742:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 493
+.source "src/sema_sym.c", 494
 __L3743:
     move    r0, __G40_ty+1
     move    r1, 15
@@ -36828,7 +36828,7 @@ __L3743:
     load    r0, r0[0]
     store   r0, sf[0]
     jump    __L3729
-.source "src/sema_sym.c", 494
+.source "src/sema_sym.c", 495
 __L3744:
     move    r0, __G40_ty+1
     move    r1, 16
@@ -36837,7 +36837,7 @@ __L3744:
     store   r0, sf[0]
     jump    __L3729
 __L3729:
-.source "src/sema_sym.c", 496
+.source "src/sema_sym.c", 497
 __L3745:
     load    r0, sf[3]
     load    r0, r0[0]
@@ -36847,13 +36847,13 @@ __L3745:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3747
-.source "src/sema_sym.c", 497
+.source "src/sema_sym.c", 498
     load    r0, sf[3]
     load    r1, r0[0]
     add     r2, r1, 1
     store   r2, r0[0]
     move    r0, r1
-.source "src/sema_sym.c", 498
+.source "src/sema_sym.c", 499
     move    r0, 1
     push    r0
     load    r0, sf[0]
@@ -36864,7 +36864,7 @@ __L3745:
 __L3746:
     jump    __L3745
 __L3747:
-.source "src/sema_sym.c", 500
+.source "src/sema_sym.c", 501
     load    r0, sf[0]
     return
     move    r0, 0
@@ -36873,21 +36873,21 @@ __L3747:
 
 // builtin_type
 __F327_builtin_type:
-.source "src/sema_sym.c", 504
-    add     sp, -4
 .source "src/sema_sym.c", 505
+    add     sp, -4
+.source "src/sema_sym.c", 506
     load    r0, sf[3]
     push    r0
     call    __F323_ns_path
     add     sp, 1
     store   r0, sf[0]
-.source "src/sema_sym.c", 506
+.source "src/sema_sym.c", 507
     load    r0, sf[4]
     push    r0
     call    __F22_intern_word
     add     sp, 1
     store   r0, sf[-2]
-.source "src/sema_sym.c", 508
+.source "src/sema_sym.c", 509
     load    r0, sf[-2]
     push    r0
     load    r0, sf[0]
@@ -36897,19 +36897,19 @@ __F327_builtin_type:
     call    __F319_scope_find
     add     sp, 2
     store   r0, sf[-1]
-.source "src/sema_sym.c", 509
+.source "src/sema_sym.c", 510
     load    r0, sf[-1]
     test    r0
     jump    z, __L3748
     load    r0, sf[-1]
     return
 __L3748:
-.source "src/sema_sym.c", 511
+.source "src/sema_sym.c", 512
     load    r0, sf[4]
     push    r0
     load    r0, sf[-2]
     push    r0
-    move    r0, __W3086+1
+    move    r0, __W3091+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -36920,7 +36920,7 @@ __L3748:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3752
-    move    r0, __W3087+1
+    move    r0, __W3092+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -36947,14 +36947,14 @@ __L3751:
     call    __F317_new_sym
     add     sp, 3
     store   r0, sf[-1]
-.source "src/sema_sym.c", 512
+.source "src/sema_sym.c", 513
     load    r0, sf[-1]
     add     r0, 5
     push    r0
     load    r0, sf[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 513
+.source "src/sema_sym.c", 514
     load    r0, sf[-1]
     add     r0, 8
     push    r0
@@ -36968,7 +36968,7 @@ __L3751:
     add     sp, 3
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 514
+.source "src/sema_sym.c", 515
     move    r0, 1
     store   r0, sf[-3]
 __L3754:
@@ -36983,7 +36983,7 @@ __L3757:
 __L3758:
     test    r0
     jump    z, __L3756
-.source "src/sema_sym.c", 515
+.source "src/sema_sym.c", 516
     load    r0, sf[4]
     push    r0
     move    r0, __G40_ty+1
@@ -37013,7 +37013,7 @@ __L3761:
 __L3762:
     test    r0
     jump    z, __L3759
-.source "src/sema_sym.c", 516
+.source "src/sema_sym.c", 517
     load    r0, sf[-1]
     add     r0, 3
     push    r0
@@ -37023,7 +37023,7 @@ __L3762:
     load    r0, r0[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 517
+.source "src/sema_sym.c", 518
     move    r0, __G40_ty+1
     load    r1, sf[-3]
     add     r0, r1
@@ -37035,14 +37035,14 @@ __L3762:
     store   r0, r1[0]
 __L3759:
 __L3755:
-.source "src/sema_sym.c", 514
+.source "src/sema_sym.c", 515
     load    r1, sf[-3]
     add     r2, r1, 1
     store   r2, sf[-3]
     move    r0, r1
     jump    __L3754
 __L3756:
-.source "src/sema_sym.c", 519
+.source "src/sema_sym.c", 520
     load    r0, sf[-1]
     push    r0
     load    r0, sf[0]
@@ -37051,7 +37051,7 @@ __L3756:
     push    r0
     call    __F320_scope_add
     add     sp, 2
-.source "src/sema_sym.c", 520
+.source "src/sema_sym.c", 521
     load    r0, sf[-1]
     return
     move    r0, 0
@@ -37060,9 +37060,9 @@ __L3756:
 
 // add_builtin
 __F329_add_builtin:
-.source "src/sema_sym.c", 525
-    add     sp, -75
 .source "src/sema_sym.c", 526
+    add     sp, -75
+.source "src/sema_sym.c", 527
     load    r0, sf[3]
     add     r0, 1
     load    r0, r0[0]
@@ -37073,7 +37073,7 @@ __F329_add_builtin:
     call    __F327_builtin_type
     add     sp, 2
     store   r0, sf[0]
-.source "src/sema_sym.c", 527
+.source "src/sema_sym.c", 528
     load    r0, sf[3]
     add     r0, 2
     load    r0, r0[0]
@@ -37081,12 +37081,12 @@ __F329_add_builtin:
     call    __F22_intern_word
     add     sp, 1
     store   r0, sf[-3]
-.source "src/sema_sym.c", 528
+.source "src/sema_sym.c", 529
     load    r0, sf[3]
     add     r0, 5
     load    r0, r0[0]
     store   r0, sf[-4]
-.source "src/sema_sym.c", 529
+.source "src/sema_sym.c", 530
     load    r0, sf[-3]
     push    r0
     load    r0, sf[0]
@@ -37096,7 +37096,7 @@ __F329_add_builtin:
     call    __F319_scope_find
     add     sp, 2
     store   r0, sf[-2]
-.source "src/sema_sym.c", 530
+.source "src/sema_sym.c", 531
     load    r0, sf[3]
     add     r0, 2
     load    r0, r0[0]
@@ -37120,14 +37120,14 @@ __L3764:
     call    __F317_new_sym
     add     sp, 3
     store   r0, sf[-1]
-.source "src/sema_sym.c", 531
+.source "src/sema_sym.c", 532
     load    r0, sf[-1]
     add     r0, 5
     push    r0
     load    r0, sf[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 532
+.source "src/sema_sym.c", 533
     load    r0, sf[-1]
     add     r0, 11
     push    r0
@@ -37136,7 +37136,7 @@ __L3764:
     load    r0, r0[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 533
+.source "src/sema_sym.c", 534
     load    r0, sf[-1]
     add     r0, 12
     push    r0
@@ -37145,7 +37145,7 @@ __L3764:
     load    r0, r0[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 534
+.source "src/sema_sym.c", 535
     load    r0, sf[-1]
     add     r0, 9
     push    r0
@@ -37188,7 +37188,7 @@ __L3766:
     or      r0, r1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 535
+.source "src/sema_sym.c", 536
     load    r0, sf[3]
     add     r0, 3
     load    r0, r0[0]
@@ -37209,7 +37209,7 @@ __L3766:
     store   r2, r0[0]
     move    r0, r2
 __L3769:
-.source "src/sema_sym.c", 536
+.source "src/sema_sym.c", 537
     load    r0, sf[-1]
     add     r0, 3
     push    r0
@@ -37219,7 +37219,7 @@ __L3769:
     add     sp, 1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 537
+.source "src/sema_sym.c", 538
     load    r0, sf[3]
     add     r0, 3
     load    r0, r0[0]
@@ -37253,7 +37253,7 @@ __L3774:
     store   r2, r0[0]
     move    r0, r2
 __L3771:
-.source "src/sema_sym.c", 538
+.source "src/sema_sym.c", 539
     load    r0, sf[3]
     add     r0, 3
     load    r0, r0[0]
@@ -37262,7 +37262,7 @@ __L3771:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3775
-.source "src/sema_sym.c", 541
+.source "src/sema_sym.c", 542
     move    r0, 26
     push    r0
     move    r0, 0
@@ -37271,12 +37271,12 @@ __L3771:
     push    r0
     call    __crt_memset
     add     sp, 3
-.source "src/sema_sym.c", 542
+.source "src/sema_sym.c", 543
     load    r1, sf[-4]
     add     r2, r1, 1
     store   r2, sf[-4]
     move    r0, r1
-.source "src/sema_sym.c", 543
+.source "src/sema_sym.c", 544
     load    r0, sf[-1]
     add     r0, 3
     load    r0, r0[0]
@@ -37286,7 +37286,7 @@ __L3771:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3777
-.source "src/sema_sym.c", 544
+.source "src/sema_sym.c", 545
     add     r0, sf, -30
     push    r0
     load    r0, sf[-1]
@@ -37298,7 +37298,7 @@ __L3771:
     call    __F328_lit_node
     add     sp, 3
     store   r0, sf[-31]
-.source "src/sema_sym.c", 545
+.source "src/sema_sym.c", 546
     load    r0, sf[-31]
     add     r0, 8
     push    r0
@@ -37307,7 +37307,7 @@ __L3771:
     store   r0, r1[0]
     jump    __L3778
 __L3777:
-.source "src/sema_sym.c", 546
+.source "src/sema_sym.c", 547
     load    r0, sf[-1]
     add     r0, 3
     load    r0, r0[0]
@@ -37316,7 +37316,7 @@ __L3777:
     add     sp, 1
     test    r0
     jump    z, __L3779
-.source "src/sema_sym.c", 547
+.source "src/sema_sym.c", 548
     add     r0, sf, -30
     push    r0
     load    r0, sf[-1]
@@ -37328,7 +37328,7 @@ __L3777:
     call    __F328_lit_node
     add     sp, 3
     store   r0, sf[-31]
-.source "src/sema_sym.c", 548
+.source "src/sema_sym.c", 549
     load    r0, sf[-31]
     add     r0, 11
     push    r0
@@ -37342,7 +37342,7 @@ __L3777:
     store   f0, r1[0]
     jump    __L3780
 __L3779:
-.source "src/sema_sym.c", 549
+.source "src/sema_sym.c", 550
     load    r0, sf[-1]
     add     r0, 3
     load    r0, r0[0]
@@ -37352,7 +37352,7 @@ __L3779:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3781
-.source "src/sema_sym.c", 550
+.source "src/sema_sym.c", 551
     add     r0, sf, -30
     push    r0
     load    r0, sf[-1]
@@ -37364,7 +37364,7 @@ __L3779:
     call    __F328_lit_node
     add     sp, 3
     store   r0, sf[-31]
-.source "src/sema_sym.c", 551
+.source "src/sema_sym.c", 552
     load    r0, sf[-31]
     add     r0, 10
     push    r0
@@ -37380,7 +37380,7 @@ __L3779:
     store   r0, r1[0]
     jump    __L3782
 __L3781:
-.source "src/sema_sym.c", 553
+.source "src/sema_sym.c", 554
     add     r0, sf, -30
     push    r0
     load    r0, sf[-1]
@@ -37392,7 +37392,7 @@ __L3781:
     call    __F328_lit_node
     add     sp, 3
     store   r0, sf[-31]
-.source "src/sema_sym.c", 554
+.source "src/sema_sym.c", 555
     load    r0, sf[-31]
     add     r0, 10
     push    r0
@@ -37427,14 +37427,14 @@ __L3784:
 __L3782:
 __L3780:
 __L3778:
-.source "src/sema_sym.c", 556
+.source "src/sema_sym.c", 557
     load    r0, sf[-1]
     add     r0, 14
     push    r0
     load    r0, sf[-31]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 557
+.source "src/sema_sym.c", 558
     load    r0, sf[-1]
     add     r0, 13
     push    r0
@@ -37443,7 +37443,7 @@ __L3778:
     store   r0, r1[0]
     jump    __L3776
 __L3775:
-.source "src/sema_sym.c", 559
+.source "src/sema_sym.c", 560
 __L3785:
     load    r0, sf[-4]
     load    r0, r0[0]
@@ -37452,19 +37452,19 @@ __L3785:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3787
-.source "src/sema_sym.c", 562
+.source "src/sema_sym.c", 563
     move    r0, 0
     store   r0, sf[-73]
     move    r0, 1
     move    r1, 25
     lshift  r0, r1
     store   r0, sf[-74]
-.source "src/sema_sym.c", 563
+.source "src/sema_sym.c", 564
     load    r1, sf[-4]
     add     r2, r1, 1
     store   r2, sf[-4]
     move    r0, r1
-.source "src/sema_sym.c", 564
+.source "src/sema_sym.c", 565
     load    r0, sf[-4]
     load    r0, r0[0]
     move    r1, 42
@@ -37472,7 +37472,7 @@ __L3785:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3788
-.source "src/sema_sym.c", 565
+.source "src/sema_sym.c", 566
     move    r0, 1
     move    r1, 28
     lshift  r0, r1
@@ -37483,13 +37483,13 @@ __L3785:
     or      r2, r1
     store   r2, r0[0]
     move    r0, r2
-.source "src/sema_sym.c", 566
+.source "src/sema_sym.c", 567
     load    r1, sf[-4]
     add     r2, r1, 1
     store   r2, sf[-4]
     move    r0, r1
 __L3788:
-.source "src/sema_sym.c", 568
+.source "src/sema_sym.c", 569
     load    r0, sf[-4]
     load    r0, r0[0]
     move    r1, 38
@@ -37497,18 +37497,18 @@ __L3788:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3790
-.source "src/sema_sym.c", 569
+.source "src/sema_sym.c", 570
     move    r0, 1
     move    r1, 26
     lshift  r0, r1
     store   r0, sf[-74]
-.source "src/sema_sym.c", 570
+.source "src/sema_sym.c", 571
     load    r1, sf[-4]
     add     r2, r1, 1
     store   r2, sf[-4]
     move    r0, r1
 __L3790:
-.source "src/sema_sym.c", 572
+.source "src/sema_sym.c", 573
 __L3792:
     load    r0, sf[-4]
     load    r0, r0[0]
@@ -37537,7 +37537,7 @@ __L3792:
 __L3793:
     jump    __L3792
 __L3794:
-.source "src/sema_sym.c", 573
+.source "src/sema_sym.c", 574
     add     r0, sf, -72
     load    r1, sf[-73]
     add     r0, r1
@@ -37545,12 +37545,12 @@ __L3794:
     move    r0, 0
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 574
+.source "src/sema_sym.c", 575
     load    r1, sf[-4]
     add     r2, r1, 1
     store   r2, sf[-4]
     move    r0, r1
-.source "src/sema_sym.c", 575
+.source "src/sema_sym.c", 576
     add     r0, sf, -72
     push    r0
     call    __F5_xstrdup
@@ -37566,14 +37566,14 @@ __L3794:
     call    __F317_new_sym
     add     sp, 3
     store   r0, sf[-32]
-.source "src/sema_sym.c", 576
+.source "src/sema_sym.c", 577
     load    r0, sf[-32]
     add     r0, 9
     push    r0
     load    r0, sf[-74]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 577
+.source "src/sema_sym.c", 578
     load    r0, sf[-32]
     add     r0, 3
     push    r0
@@ -37583,7 +37583,7 @@ __L3794:
     add     sp, 1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 578
+.source "src/sema_sym.c", 579
     load    r0, sf[-32]
     add     r0, 10
     push    r0
@@ -37593,14 +37593,14 @@ __L3794:
     load    r0, r0[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 579
+.source "src/sema_sym.c", 580
     load    r0, sf[-32]
     add     r0, 5
     push    r0
     load    r0, sf[-1]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 580
+.source "src/sema_sym.c", 581
     load    r0, sf[-32]
     push    r0
     load    r0, sf[-1]
@@ -37612,11 +37612,11 @@ __L3786:
     jump    __L3785
 __L3787:
 __L3776:
-.source "src/sema_sym.c", 583
+.source "src/sema_sym.c", 584
     load    r0, sf[-2]
     test    r0
     jump    z, __L3795
-.source "src/sema_sym.c", 584
+.source "src/sema_sym.c", 585
 __L3797:
     load    r0, sf[-2]
     add     r0, 7
@@ -37630,7 +37630,7 @@ __L3797:
 __L3798:
     jump    __L3797
 __L3799:
-.source "src/sema_sym.c", 585
+.source "src/sema_sym.c", 586
     load    r0, sf[-2]
     add     r0, 7
     push    r0
@@ -37639,7 +37639,7 @@ __L3799:
     store   r0, r1[0]
     jump    __L3796
 __L3795:
-.source "src/sema_sym.c", 586
+.source "src/sema_sym.c", 587
     load    r0, sf[-1]
     push    r0
     load    r0, sf[0]
@@ -37655,9 +37655,9 @@ __L3796:
 
 // builtins_init
 __F330_builtins_init:
-.source "src/sema_sym.c", 589
+.source "src/sema_sym.c", 590
     add     sp, -25
-.source "src/sema_sym.c", 595
+.source "src/sema_sym.c", 596
     move    r0, 0
     store   r0, sf[0]
 __L3800:
@@ -37672,7 +37672,7 @@ __L3800:
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3102+1
+    move    r0, __W3107+1
     push    r0
     call    __F327_builtin_type
     add     sp, 2
@@ -37683,7 +37683,7 @@ __L3801:
     move    r0, r1
     jump    __L3800
 __L3802:
-.source "src/sema_sym.c", 596
+.source "src/sema_sym.c", 597
     move    r0, 0
     store   r0, sf[0]
 __L3803:
@@ -37716,7 +37716,7 @@ __L3804:
     move    r0, r1
     jump    __L3803
 __L3805:
-.source "src/sema_sym.c", 598
+.source "src/sema_sym.c", 599
     move    r0, 0
     store   r0, sf[0]
 __L3806:
@@ -37726,7 +37726,7 @@ __L3806:
     load    r0, r0[0]
     test    r0
     jump    z, __L3808
-.source "src/sema_sym.c", 600
+.source "src/sema_sym.c", 601
     move    r0, 7
     push    r0
     move    r0, 0
@@ -37735,13 +37735,13 @@ __L3806:
     push    r0
     call    __crt_memset
     add     sp, 3
-.source "src/sema_sym.c", 601
+.source "src/sema_sym.c", 602
     add     r0, sf, -7
     push    r0
-    move    r0, __W3103+1
+    move    r0, __W3108+1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 602
+.source "src/sema_sym.c", 603
     add     r0, sf, -7
     add     r0, 1
     push    r0
@@ -37751,41 +37751,41 @@ __L3806:
     load    r0, r0[0]
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 603
+.source "src/sema_sym.c", 604
     add     r0, sf, -7
     add     r0, 2
     push    r0
-    move    r0, __W3104+1
+    move    r0, __W3109+1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 604
+.source "src/sema_sym.c", 605
     add     r0, sf, -7
     add     r0, 3
     push    r0
     move    r0, 2
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 605
+.source "src/sema_sym.c", 606
     add     r0, sf, -7
     add     r0, 5
     push    r0
-    move    r0, __W3105+1
-    pop     r1
-    store   r0, r1[0]
-.source "src/sema_sym.c", 606
-    add     r0, sf, -7
-    add     r0, 6
-    push    r0
-    move    r0, __W3106+1
+    move    r0, __W3110+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_sym.c", 607
     add     r0, sf, -7
+    add     r0, 6
+    push    r0
+    move    r0, __W3111+1
+    pop     r1
+    store   r0, r1[0]
+.source "src/sema_sym.c", 608
+    add     r0, sf, -7
     push    r0
     call    __F329_add_builtin
     add     sp, 1
-.source "src/sema_sym.c", 608
-    move    r0, __W3107+1
+.source "src/sema_sym.c", 609
+    move    r0, __W3112+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37796,7 +37796,7 @@ __L3806:
     add     sp, 2
     test    r0
     jump    z, __L3815
-    move    r0, __W3108+1
+    move    r0, __W3113+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37814,7 +37814,7 @@ __L3815:
 __L3816:
     test    r0
     jump    z, __L3813
-    move    r0, __W3109+1
+    move    r0, __W3114+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37832,7 +37832,7 @@ __L3813:
 __L3814:
     test    r0
     jump    z, __L3811
-    move    r0, __W3110+1
+    move    r0, __W3115+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37850,28 +37850,28 @@ __L3811:
 __L3812:
     test    r0
     jump    z, __L3809
-.source "src/sema_sym.c", 609
+.source "src/sema_sym.c", 610
     add     r0, sf, -7
     add     r0, 5
     push    r0
-    move    r0, __W3111+1
-    pop     r1
-    store   r0, r1[0]
-.source "src/sema_sym.c", 610
-    add     r0, sf, -7
-    add     r0, 6
-    push    r0
-    move    r0, __W3112+1
+    move    r0, __W3116+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_sym.c", 611
+    add     r0, sf, -7
+    add     r0, 6
+    push    r0
+    move    r0, __W3117+1
+    pop     r1
+    store   r0, r1[0]
+.source "src/sema_sym.c", 612
     add     r0, sf, -7
     push    r0
     call    __F329_add_builtin
     add     sp, 1
 __L3809:
-.source "src/sema_sym.c", 613
-    move    r0, __W3113+1
+.source "src/sema_sym.c", 614
+    move    r0, __W3118+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37882,7 +37882,7 @@ __L3809:
     add     sp, 2
     test    r0
     jump    z, __L3819
-    move    r0, __W3114+1
+    move    r0, __W3119+1
     push    r0
     move    r0, __S331_prims+1
     load    r1, sf[0]
@@ -37900,7 +37900,7 @@ __L3819:
 __L3820:
     test    r0
     jump    z, __L3817
-.source "src/sema_sym.c", 620
+.source "src/sema_sym.c", 621
     move    r0, 0
     store   r0, sf[-24]
 __L3821:
@@ -37938,7 +37938,7 @@ __L3822:
     move    r0, r1
     jump    __L3821
 __L3823:
-.source "src/sema_sym.c", 621
+.source "src/sema_sym.c", 622
     move    r0, __S333_names2+1
     load    r1, sf[-24]
     add     r0, r1
@@ -37949,26 +37949,26 @@ __L3823:
     jump    z, __L3826
     jump    __L3807
 __L3826:
-.source "src/sema_sym.c", 622
+.source "src/sema_sym.c", 623
     add     r0, sf, -7
     add     r0, 2
     push    r0
-    move    r0, __W3128+1
+    move    r0, __W3133+1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 623
+.source "src/sema_sym.c", 624
     load    r0, __S332_codes+1
     load    r1, sf[-24]
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3129+1
+    move    r0, __W3134+1
     push    r0
     add     r0, sf, -23
     push    r0
     call    __crt_sprintf
     add     sp, 3
-.source "src/sema_sym.c", 624
+.source "src/sema_sym.c", 625
     add     r0, sf, -7
     add     r0, 5
     push    r0
@@ -37978,7 +37978,7 @@ __L3826:
     add     sp, 1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 625
+.source "src/sema_sym.c", 626
     add     r0, sf, -7
     add     r0, 6
     push    r0
@@ -38007,7 +38007,7 @@ __L3830:
 __L3831:
     test    r0
     jump    z, __L3828
-    move    r0, __W3130+1
+    move    r0, __W3135+1
     jump    __L3829
 __L3828:
     load    r0, __S332_codes+1
@@ -38019,39 +38019,39 @@ __L3828:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L3832
-    move    r0, __W3131+1
+    move    r0, __W3136+1
     jump    __L3833
 __L3832:
-    move    r0, __W3132+1
+    move    r0, __W3137+1
 __L3833:
 __L3829:
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 626
+.source "src/sema_sym.c", 627
     add     r0, sf, -7
     push    r0
     call    __F329_add_builtin
     add     sp, 1
-.source "src/sema_sym.c", 627
+.source "src/sema_sym.c", 628
     add     r0, sf, -7
     add     r0, 2
     push    r0
-    move    r0, __W3133+1
+    move    r0, __W3138+1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 628
+.source "src/sema_sym.c", 629
     load    r0, __S332_codes+1
     load    r1, sf[-24]
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3134+1
+    move    r0, __W3139+1
     push    r0
     add     r0, sf, -23
     push    r0
     call    __crt_sprintf
     add     sp, 3
-.source "src/sema_sym.c", 629
+.source "src/sema_sym.c", 630
     add     r0, sf, -7
     add     r0, 5
     push    r0
@@ -38061,7 +38061,7 @@ __L3829:
     add     sp, 1
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 630
+.source "src/sema_sym.c", 631
     add     r0, sf, -7
     add     r0, 6
     push    r0
@@ -38090,59 +38090,59 @@ __L3836:
 __L3837:
     test    r0
     jump    z, __L3834
-    move    r0, __W3135+1
+    move    r0, __W3140+1
     jump    __L3835
 __L3834:
-    move    r0, __W3136+1
+    move    r0, __W3141+1
 __L3835:
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 631
+.source "src/sema_sym.c", 632
     add     r0, sf, -7
     push    r0
     call    __F329_add_builtin
     add     sp, 1
 __L3817:
 __L3807:
-.source "src/sema_sym.c", 598
+.source "src/sema_sym.c", 599
     load    r1, sf[0]
     add     r2, r1, 1
     store   r2, sf[0]
     move    r0, r1
     jump    __L3806
 __L3808:
-.source "src/sema_sym.c", 634
-    move    r0, __W3137+1
-    push    r0
-    call    __F323_ns_path
-    add     sp, 1
 .source "src/sema_sym.c", 635
-    move    r0, __W3138+1
-    push    r0
-    call    __F323_ns_path
-    add     sp, 1
-.source "src/sema_sym.c", 636
-    move    r0, __W3139+1
-    push    r0
-    call    __F323_ns_path
-    add     sp, 1
-.source "src/sema_sym.c", 637
-    move    r0, __W3140+1
-    push    r0
-    call    __F323_ns_path
-    add     sp, 1
-.source "src/sema_sym.c", 638
-    move    r0, __W3141+1
-    push    r0
-    call    __F323_ns_path
-    add     sp, 1
-.source "src/sema_sym.c", 639
     move    r0, __W3142+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
-.source "src/sema_sym.c", 640
+.source "src/sema_sym.c", 636
     move    r0, __W3143+1
+    push    r0
+    call    __F323_ns_path
+    add     sp, 1
+.source "src/sema_sym.c", 637
+    move    r0, __W3144+1
+    push    r0
+    call    __F323_ns_path
+    add     sp, 1
+.source "src/sema_sym.c", 638
+    move    r0, __W3145+1
+    push    r0
+    call    __F323_ns_path
+    add     sp, 1
+.source "src/sema_sym.c", 639
+    move    r0, __W3146+1
+    push    r0
+    call    __F323_ns_path
+    add     sp, 1
+.source "src/sema_sym.c", 640
+    move    r0, __W3147+1
+    push    r0
+    call    __F323_ns_path
+    add     sp, 1
+.source "src/sema_sym.c", 641
+    move    r0, __W3148+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -38152,11 +38152,11 @@ __L3808:
 
 // sema_init
 __F58_sema_init:
-.source "src/sema_sym.c", 643
 .source "src/sema_sym.c", 644
-    call    __F41_types_init
 .source "src/sema_sym.c", 645
-    move    r0, __W3144+1
+    call    __F41_types_init
+.source "src/sema_sym.c", 646
+    move    r0, __W3149+1
     push    r0
     move    r0, 0
     push    r0
@@ -38165,7 +38165,7 @@ __F58_sema_init:
     call    __F317_new_sym
     add     sp, 3
     store   r0, __G321_ns_global+1
-.source "src/sema_sym.c", 646
+.source "src/sema_sym.c", 647
     load    r0, __G321_ns_global+1
     add     r0, 8
     push    r0
@@ -38179,7 +38179,7 @@ __F58_sema_init:
     add     sp, 3
     pop     r1
     store   r0, r1[0]
-.source "src/sema_sym.c", 647
+.source "src/sema_sym.c", 648
     call    __F330_builtins_init
     move    r0, 0
     return
@@ -38894,7 +38894,7 @@ __F343_not_representable:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3145+1
+    move    r0, __W3150+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -38968,10 +38968,10 @@ __L3909:
     load    r0, r0[0]
     test    r0
     jump    z, __L3913
-    move    r0, __W3146+1
+    move    r0, __W3151+1
     jump    __L3914
 __L3913:
-    move    r0, __W3147+1
+    move    r0, __W3152+1
 __L3914:
     push    r0
     add     r0, sf, -2
@@ -40200,7 +40200,7 @@ __L4047:
 __L4048:
     test    r0
     jump    z, __L4045
-    move    r0, __W3148+1
+    move    r0, __W3153+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40264,7 +40264,7 @@ __L4057:
 __L4058:
     test    r0
     jump    z, __L4055
-    move    r0, __W3149+1
+    move    r0, __W3154+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40628,7 +40628,7 @@ __F351_op_undefined2:
     call    __F350_op_spelling
     add     sp, 1
     push    r0
-    move    r0, __W3150+1
+    move    r0, __W3155+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40652,7 +40652,7 @@ __F352_op_undefined1:
     call    __F350_op_spelling
     add     sp, 1
     push    r0
-    move    r0, __W3151+1
+    move    r0, __W3156+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40671,7 +40671,7 @@ __F353_late_bound:
     call    __F350_op_spelling
     add     sp, 1
     push    r0
-    move    r0, __W3152+1
+    move    r0, __W3157+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40702,7 +40702,7 @@ __L4103:
 __L4104:
     test    r0
     jump    z, __L4101
-    move    r0, __W3153+1
+    move    r0, __W3158+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40727,7 +40727,7 @@ __L4107:
 __L4108:
     test    r0
     jump    z, __L4105
-    move    r0, __W3154+1
+    move    r0, __W3159+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -40813,7 +40813,7 @@ __L4113:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3155+1
+    move    r0, __W3160+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -41561,7 +41561,7 @@ __L4143:
     load    r0, r0[0]
     test    r0
     jump    z, __L4230
-    move    r0, __W3156+1
+    move    r0, __W3161+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -42106,7 +42106,7 @@ __L4305:
     call    __F350_op_spelling
     add     sp, 1
     push    r0
-    move    r0, __W3157+1
+    move    r0, __W3162+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -42413,13 +42413,13 @@ __L4334:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L4340
-    move    r0, __W3159+1
+    move    r0, __W3164+1
     jump    __L4341
 __L4340:
-    move    r0, __W3160+1
+    move    r0, __W3165+1
 __L4341:
     push    r0
-    move    r0, __W3158+1
+    move    r0, __W3163+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -42846,7 +42846,7 @@ __L4397:
 __F360_div_zero:
 .source "src/sema_ops.c", 229
 .source "src/sema_ops.c", 230
-    move    r0, __W3161+1
+    move    r0, __W3166+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -43376,7 +43376,7 @@ __F362_str_compare:
     load    r0, sf[4]
     jump    __L4464
 __L4463:
-    move    r0, __W3163+1
+    move    r0, __W3168+1
 __L4464:
     push    r0
     load    r0, sf[3]
@@ -43385,7 +43385,7 @@ __L4464:
     load    r0, sf[3]
     jump    __L4466
 __L4465:
-    move    r0, __W3162+1
+    move    r0, __W3167+1
 __L4466:
     push    r0
     call    __crt_strcmp
@@ -44198,7 +44198,7 @@ __L4571:
     load    r0, r0[0]
     jump    __L4576
 __L4575:
-    move    r0, __W3164+1
+    move    r0, __W3169+1
 __L4576:
     push    r0
     add     r0, sf, -12
@@ -44216,7 +44216,7 @@ __L4576:
     load    r0, r0[0]
     jump    __L4578
 __L4577:
-    move    r0, __W3165+1
+    move    r0, __W3170+1
 __L4578:
     push    r0
     add     r0, sf, -12
@@ -44943,17 +44943,17 @@ __F379_check_access:
     and     r0, r1
     test    r0
     jump    z, __L4655
-    move    r0, __W3167+1
+    move    r0, __W3172+1
     jump    __L4656
 __L4655:
-    move    r0, __W3168+1
+    move    r0, __W3173+1
 __L4656:
     push    r0
     load    r0, sf[3]
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3166+1
+    move    r0, __W3171+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -45086,7 +45086,7 @@ __L4666:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3169+1
+    move    r0, __W3174+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -45408,7 +45408,7 @@ __L4707:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3170+1
+    move    r0, __W3175+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -46118,7 +46118,7 @@ __L4798:
     add     r0, sf, -6
     load    r0, r0[0]
     push    r0
-    move    r0, __W3171+1
+    move    r0, __W3176+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46156,7 +46156,7 @@ __L4803:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3172+1
+    move    r0, __W3177+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -46187,12 +46187,12 @@ __F391_nullable_of:
 .source "src/sema_names.c", 203
     add     sp, -1
 .source "src/sema_names.c", 204
-    move    r0, __W3174+1
+    move    r0, __W3179+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3173+1
+    move    r0, __W3178+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -46222,7 +46222,7 @@ __L4809:
 __L4810:
     test    r0
     jump    z, __L4807
-    move    r0, __W3175+1
+    move    r0, __W3180+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -46263,7 +46263,7 @@ __L4813:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L4816
-    move    r0, __W3176+1
+    move    r0, __W3181+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -46297,7 +46297,7 @@ __L4821:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3177+1
+    move    r0, __W3182+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -46378,7 +46378,7 @@ __L4833:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3178+1
+    move    r0, __W3183+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -46401,7 +46401,7 @@ __L4831:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3179+1
+    move    r0, __W3184+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -46598,7 +46598,7 @@ __L4853:
     jump    __L4839
 .source "src/sema_names.c", 240
 __L4854:
-    move    r0, __W3180+1
+    move    r0, __W3185+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46608,7 +46608,7 @@ __L4854:
     return
 .source "src/sema_names.c", 241
 __L4855:
-    move    r0, __W3181+1
+    move    r0, __W3186+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46676,7 +46676,7 @@ __L4838:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W3182+1
+    move    r0, __W3187+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46695,7 +46695,7 @@ __L4856:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3183+1
+    move    r0, __W3188+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46715,7 +46715,7 @@ __L4858:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W3184+1
+    move    r0, __W3189+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46806,7 +46806,7 @@ __L4867:
     return
 .source "src/sema_names.c", 271
 __L4868:
-    move    r0, __W3185+1
+    move    r0, __W3190+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -46973,7 +46973,7 @@ __L4879:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3186+1
+    move    r0, __W3191+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -46991,7 +46991,7 @@ __L4883:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3187+1
+    move    r0, __W3192+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -47410,7 +47410,7 @@ __L4924:
     return
 __L4917:
 .source "src/sema_names.c", 368
-    move    r0, __W3188+1
+    move    r0, __W3193+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -47449,7 +47449,7 @@ __L4917:
     test    r0
     jump    z, __L4925
 .source "src/sema_names.c", 372
-    move    r0, __W3189+1
+    move    r0, __W3194+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -47607,7 +47607,7 @@ __L4932:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3190+1
+    move    r0, __W3195+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -47625,7 +47625,7 @@ __L4929:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3191+1
+    move    r0, __W3196+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -47640,12 +47640,12 @@ __F409_array_wrap:
 .source "src/sema_names.c", 393
     add     sp, -8
 .source "src/sema_names.c", 394
-    move    r0, __W3192+1
+    move    r0, __W3197+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
     store   r0, sf[0]
-    move    r0, __W3193+1
+    move    r0, __W3198+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -47673,7 +47673,7 @@ __F409_array_wrap:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L4935
-    move    r0, __W3194+1
+    move    r0, __W3199+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -47935,7 +47935,7 @@ __L4956:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3195+1
+    move    r0, __W3200+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -48500,7 +48500,7 @@ __F413_method_sig:
     and     r0, r1
     test    r0
     jump    z, __L5026
-    move    r0, __W3196+1
+    move    r0, __W3201+1
     jump    __L5027
 __L5026:
     load    r0, sf[3]
@@ -48515,10 +48515,10 @@ __L5026:
     and     r0, r1
     test    r0
     jump    z, __L5028
-    move    r0, __W3197+1
+    move    r0, __W3202+1
     jump    __L5029
 __L5028:
-    move    r0, __W3198+1
+    move    r0, __W3203+1
 __L5029:
 __L5027:
     push    r0
@@ -48567,7 +48567,7 @@ __L5032:
 __L5033:
     test    r0
     jump    z, __L5030
-    move    r0, __W3199+1
+    move    r0, __W3204+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48580,10 +48580,10 @@ __L5030:
     load    r0, r0[0]
     test    r0
     jump    z, __L5036
-    move    r0, __W3200+1
+    move    r0, __W3205+1
     jump    __L5037
 __L5036:
-    move    r0, __W3201+1
+    move    r0, __W3206+1
 __L5037:
     push    r0
     add     r0, sf, -2
@@ -48639,7 +48639,7 @@ __L5042:
     load    r0, sf[-3]
     test    r0
     jump    z, __L5043
-    move    r0, __W3202+1
+    move    r0, __W3207+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48659,7 +48659,7 @@ __L5043:
     and     r0, r1
     test    r0
     jump    z, __L5045
-    move    r0, __W3203+1
+    move    r0, __W3208+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48679,7 +48679,7 @@ __L5045:
     and     r0, r1
     test    r0
     jump    z, __L5047
-    move    r0, __W3204+1
+    move    r0, __W3209+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48699,7 +48699,7 @@ __L5047:
     and     r0, r1
     test    r0
     jump    z, __L5049
-    move    r0, __W3205+1
+    move    r0, __W3210+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48718,7 +48718,7 @@ __L5049:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3206+1
+    move    r0, __W3211+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -48752,7 +48752,7 @@ __L5040:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3207+1
+    move    r0, __W3212+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -50098,7 +50098,7 @@ __F419_report_mismatch:
 __L5199:
     load    r0, sf[0]
     push    r0
-    move    r0, __W3208+1
+    move    r0, __W3213+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -50122,7 +50122,7 @@ __L5201:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3209+1
+    move    r0, __W3214+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -50130,7 +50130,7 @@ __L5201:
     add     sp, 4
 __L5206:
 .source "src/sema_call.c", 161
-    move    r0, __W3210+1
+    move    r0, __W3215+1
     push    r0
     load    r0, sf[3]
     add     r0, 3
@@ -50157,7 +50157,7 @@ __L5202:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3211+1
+    move    r0, __W3216+1
     push    r0
     load    r0, sf[3]
     add     r0, 3
@@ -50173,7 +50173,7 @@ __L5203:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3212+1
+    move    r0, __W3217+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -50234,7 +50234,7 @@ __L5211:
     add     sp, 2
 __L5198:
 .source "src/sema_call.c", 169
-    move    r0, __W3213+1
+    move    r0, __W3218+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -51011,7 +51011,7 @@ __L5256:
 __L5257:
     test    r0
     jump    z, __L5254
-    move    r0, __W3214+1
+    move    r0, __W3219+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -51189,7 +51189,7 @@ __L5274:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3215+1
+    move    r0, __W3220+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -51214,7 +51214,7 @@ __L5269:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3216+1
+    move    r0, __W3221+1
     push    r0
     move    r0, 80
     push    r0
@@ -51228,7 +51228,7 @@ __L5269:
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3217+1
+    move    r0, __W3222+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -52027,7 +52027,7 @@ __L5331:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3218+1
+    move    r0, __W3223+1
     push    r0
     load    r0, sf[7]
     push    r0
@@ -52166,7 +52166,7 @@ __L5369:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3219+1
+    move    r0, __W3224+1
     push    r0
     load    r0, sf[7]
     push    r0
@@ -52178,7 +52178,7 @@ __L5373:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3220+1
+    move    r0, __W3225+1
     push    r0
     load    r0, sf[7]
     push    r0
@@ -52502,7 +52502,7 @@ __L5418:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3221+1
+    move    r0, __W3226+1
     push    r0
     load    r0, sf[7]
     push    r0
@@ -52880,7 +52880,7 @@ __L5446:
     call    __F7_sb_init
     add     sp, 1
 .source "src/sema_call.c", 409
-    move    r0, __W3222+1
+    move    r0, __W3227+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -53079,7 +53079,7 @@ __F396_user_conversion:
 .source "src/sema_call.c", 433
     add     sp, -9
 .source "src/sema_call.c", 435
-    move    r0, __W3223+1
+    move    r0, __W3228+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -54961,7 +54961,7 @@ __L5623:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3224+1
+    move    r0, __W3229+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55021,7 +55021,7 @@ __L5632:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3225+1
+    move    r0, __W3230+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55117,7 +55117,7 @@ __L5644:
     test    r0
     jump    z, __L5641
 .source "src/sema_expr.c", 146
-    move    r0, __W3226+1
+    move    r0, __W3231+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55263,7 +55263,7 @@ __L5657:
     add     r0, 9
     load    r0, r0[0]
     push    r0
-    move    r0, __W3227+1
+    move    r0, __W3232+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55313,7 +55313,7 @@ __L5662:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3228+1
+    move    r0, __W3233+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55337,7 +55337,7 @@ __L5663:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3229+1
+    move    r0, __W3234+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55396,7 +55396,7 @@ __L5664:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L5670
-    move    r0, __W3230+1
+    move    r0, __W3235+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55437,7 +55437,7 @@ __L5675:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3231+1
+    move    r0, __W3236+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55465,7 +55465,7 @@ __L5676:
     add     sp, 1
 __L5677:
     push    r0
-    move    r0, __W3232+1
+    move    r0, __W3237+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55481,7 +55481,7 @@ __L5666:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W3233+1
+    move    r0, __W3238+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55490,7 +55490,7 @@ __L5666:
 .source "src/sema_expr.c", 182
 __L5667:
 .source "src/sema_expr.c", 183
-    move    r0, __W3234+1
+    move    r0, __W3239+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -55694,7 +55694,7 @@ __F451_instance_member:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3235+1
+    move    r0, __W3240+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -55711,9 +55711,9 @@ __F451_instance_member:
     test    r0
     jump    z, __L5692
 .source "src/sema_expr.c", 223
-    move    r0, __W3237+1
+    move    r0, __W3242+1
     push    r0
-    move    r0, __W3236+1
+    move    r0, __W3241+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -55955,7 +55955,7 @@ __L5706:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3238+1
+    move    r0, __W3243+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -56005,7 +56005,7 @@ __L5716:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3239+1
+    move    r0, __W3244+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -56250,13 +56250,13 @@ __L5741:
     load    r0, sf[0]
     test    r0
     jump    z, __L5744
-    move    r0, __W3241+1
+    move    r0, __W3246+1
     jump    __L5745
 __L5744:
-    move    r0, __W3242+1
+    move    r0, __W3247+1
 __L5745:
     push    r0
-    move    r0, __W3240+1
+    move    r0, __W3245+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -56302,7 +56302,7 @@ __L5747:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3243+1
+    move    r0, __W3248+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -56431,14 +56431,14 @@ __L5756:
     load    r0, r0[0]
     jump    __L5761
 __L5760:
-    move    r0, __W3245+1
+    move    r0, __W3250+1
 __L5761:
     push    r0
     load    r0, sf[3]
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3244+1
+    move    r0, __W3249+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -56626,7 +56626,7 @@ __L5781:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3246+1
+    move    r0, __W3251+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -56789,7 +56789,7 @@ __L5791:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3247+1
+    move    r0, __W3252+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -56867,7 +56867,7 @@ __L5799:
     test    r0
     jump    z, __L5796
 .source "src/sema_expr.c", 315
-    move    r0, __W3248+1
+    move    r0, __W3253+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -56955,7 +56955,7 @@ __L5808:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L5809
-    move    r0, __W3249+1
+    move    r0, __W3254+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -56968,7 +56968,7 @@ __L5809:
     load    r0, r0[0]
     test    r0
     jump    z, __L5811
-    move    r0, __W3250+1
+    move    r0, __W3255+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -56985,7 +56985,7 @@ __L5811:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L5813
-    move    r0, __W3251+1
+    move    r0, __W3256+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -57019,7 +57019,7 @@ __L5806:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L5817
-    move    r0, __W3252+1
+    move    r0, __W3257+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -57094,7 +57094,7 @@ __L5815:
     test    r0
     jump    z, __L5819
 .source "src/sema_expr.c", 344
-    move    r0, __W3253+1
+    move    r0, __W3258+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -57122,7 +57122,7 @@ __L5823:
 __L5824:
     test    r0
     jump    z, __L5821
-    move    r0, __W3254+1
+    move    r0, __W3259+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -57150,7 +57150,7 @@ __L5827:
 __L5828:
     test    r0
     jump    z, __L5825
-    move    r0, __W3255+1
+    move    r0, __W3260+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -57656,7 +57656,7 @@ __L5874:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L5877
-    move    r0, __W3257+1
+    move    r0, __W3262+1
     jump    __L5878
 __L5877:
     load    r0, sf[0]
@@ -57668,14 +57668,14 @@ __L5877:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L5879
-    move    r0, __W3258+1
+    move    r0, __W3263+1
     jump    __L5880
 __L5879:
-    move    r0, __W3259+1
+    move    r0, __W3264+1
 __L5880:
 __L5878:
     push    r0
-    move    r0, __W3256+1
+    move    r0, __W3261+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -57911,7 +57911,7 @@ __F459_nullable_text:
 .source "src/sema_expr.c", 439
     add     sp, -1
 .source "src/sema_expr.c", 440
-    move    r0, __W3260+1
+    move    r0, __W3265+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -58141,7 +58141,7 @@ __L5914:
     call    __F25_tok_spelling_of
     add     sp, 1
     push    r0
-    move    r0, __W3261+1
+    move    r0, __W3266+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -58155,7 +58155,7 @@ __L5911:
     push    r0
     load    r0, sf[-5]
     push    r0
-    move    r0, __W3262+1
+    move    r0, __W3267+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -58367,7 +58367,7 @@ __L5936:
     test    r0
     jump    z, __L5933
 .source "src/sema_expr.c", 476
-    move    r0, __W3263+1
+    move    r0, __W3268+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -58990,7 +58990,7 @@ __L5997:
     return
 .source "src/sema_expr.c", 535
 __L5998:
-    move    r0, __W3264+1
+    move    r0, __W3269+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -58998,7 +58998,7 @@ __L5998:
     add     sp, 2
 __L5983:
 .source "src/sema_expr.c", 537
-    move    r0, __W3265+1
+    move    r0, __W3270+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -59142,7 +59142,7 @@ __L6010:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3266+1
+    move    r0, __W3271+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -59544,7 +59544,7 @@ __L6044:
     test    r0
     jump    z, __L6041
 .source "src/sema_expr.c", 578
-    move    r0, __W3267+1
+    move    r0, __W3272+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -59682,7 +59682,7 @@ __L6056:
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3268+1
+    move    r0, __W3273+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -59704,7 +59704,7 @@ __L6056:
 .source "src/sema_expr.c", 591
     load    r0, sf[-6]
 .source "src/sema_expr.c", 592
-    move    r0, __W3269+1
+    move    r0, __W3274+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -59725,7 +59725,7 @@ __L6053:
     add     sp, 3
     store   r0, sf[-8]
 .source "src/sema_expr.c", 597
-    move    r0, __W3270+1
+    move    r0, __W3275+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -59787,7 +59787,7 @@ __L6051:
     test    r0
     jump    z, __L6057
 .source "src/sema_expr.c", 604
-    move    r0, __W3271+1
+    move    r0, __W3276+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -59808,7 +59808,7 @@ __L6057:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6059
-    move    r0, __W3272+1
+    move    r0, __W3277+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -60007,7 +60007,7 @@ __L6078:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6079
-    move    r0, __W3273+1
+    move    r0, __W3278+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -60230,7 +60230,7 @@ __L6096:
     pop     r0
     sub     r0, r1
     push    r0
-    move    r0, __W3274+1
+    move    r0, __W3279+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -60275,7 +60275,7 @@ __L6100:
     pop     r0
     sub     r0, r1
     push    r0
-    move    r0, __W3275+1
+    move    r0, __W3280+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -60670,7 +60670,7 @@ __L6143:
     test    r0
     jump    z, __L6148
 .source "src/sema_expr.c", 690
-    move    r0, __W3276+1
+    move    r0, __W3281+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -60919,7 +60919,7 @@ __L6171:
     test    r0
     jump    z, __L6168
 .source "src/sema_expr.c", 714
-    move    r0, __W3277+1
+    move    r0, __W3282+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -61114,7 +61114,7 @@ __L6196:
     load    r1, sf[-7]
     sub     r0, r1
     push    r0
-    move    r0, __W3278+1
+    move    r0, __W3283+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -61139,7 +61139,7 @@ __L6200:
     load    r1, sf[-8]
     sub     r0, r1
     push    r0
-    move    r0, __W3279+1
+    move    r0, __W3284+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -61154,7 +61154,7 @@ __L6191:
     load    r0, sf[-7]
     test    r0
     jump    z, __L6201
-    move    r0, __W3280+1
+    move    r0, __W3285+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -61312,7 +61312,7 @@ __L6212:
     load    r0, r0[0]
     test    r0
     jump    z, __L6217
-    move    r0, __W3281+1
+    move    r0, __W3286+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -61346,7 +61346,7 @@ __L6209:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3282+1
+    move    r0, __W3287+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -61420,7 +61420,7 @@ __L6224:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3283+1
+    move    r0, __W3288+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -61455,7 +61455,7 @@ __L6219:
     and     r0, r1
     test    r0
     jump    z, __L6227
-    move    r0, __W3284+1
+    move    r0, __W3289+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -61490,7 +61490,7 @@ __L6232:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6233
-    move    r0, __W3285+1
+    move    r0, __W3290+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -61773,7 +61773,7 @@ __L6245:
     load    r0, sf[-8]
     add     r0, 7
     push    r0
-    move    r0, __W3286+1
+    move    r0, __W3291+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -61783,7 +61783,7 @@ __L6245:
     load    r0, sf[-8]
     add     r0, 8
     push    r0
-    move    r0, __W3287+1
+    move    r0, __W3292+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_expr.c", 805
@@ -61863,7 +61863,7 @@ __L6260:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3288+1
+    move    r0, __W3293+1
     push    r0
     load    r0, sf[-4]
     push    r0
@@ -62035,7 +62035,7 @@ __L6271:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3289+1
+    move    r0, __W3294+1
     push    r0
     load    r0, sf[-16]
     push    r0
@@ -62100,7 +62100,7 @@ __L6283:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3290+1
+    move    r0, __W3295+1
     push    r0
     load    r0, sf[-16]
     push    r0
@@ -62335,7 +62335,7 @@ __F472_bind_qcond:
     test    r0
     jump    z, __L6299
 .source "src/sema_expr.c", 862
-    move    r0, __W3291+1
+    move    r0, __W3296+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -62402,7 +62402,7 @@ __L6299:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3292+1
+    move    r0, __W3297+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -62741,7 +62741,7 @@ __L6325:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6358
-    move    r0, __W3293+1
+    move    r0, __W3298+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63038,7 +63038,7 @@ __L6341:
     load    r0, sf[-4]
     add     r0, 8
     push    r0
-    move    r0, __W3294+1
+    move    r0, __W3299+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_expr.c", 941
@@ -63080,7 +63080,7 @@ __L6368:
 __L6369:
     test    r0
     jump    z, __L6366
-    move    r0, __W3295+1
+    move    r0, __W3300+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -63280,7 +63280,7 @@ __L6377:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6383
-    move    r0, __W3296+1
+    move    r0, __W3301+1
     push    r0
     load    r0, sf[-8]
     add     r0, 17
@@ -63320,7 +63320,7 @@ __L6372:
     return
 .source "src/sema_expr.c", 973
 __L6344:
-    move    r0, __W3297+1
+    move    r0, __W3302+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63382,7 +63382,7 @@ __L6349:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6385
-    move    r0, __W3298+1
+    move    r0, __W3303+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -63445,7 +63445,7 @@ __L6350:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3299+1
+    move    r0, __W3304+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -63501,7 +63501,7 @@ __L6392:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3300+1
+    move    r0, __W3305+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63537,7 +63537,7 @@ __L6389:
     return
 .source "src/sema_expr.c", 1000
 __L6351:
-    move    r0, __W3301+1
+    move    r0, __W3306+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63580,7 +63580,7 @@ __L6396:
     test    r0
     jump    z, __L6393
 .source "src/sema_expr.c", 1003
-    move    r0, __W3302+1
+    move    r0, __W3307+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63596,7 +63596,7 @@ __L6393:
 .source "src/sema_expr.c", 1005
 __L6353:
 __L6354:
-    move    r0, __W3303+1
+    move    r0, __W3308+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63604,7 +63604,7 @@ __L6354:
     add     sp, 2
 .source "src/sema_expr.c", 1006
 __L6355:
-    move    r0, __W3304+1
+    move    r0, __W3309+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63621,7 +63621,7 @@ __L6323:
     return
 __L6399:
 .source "src/sema_expr.c", 1009
-    move    r0, __W3305+1
+    move    r0, __W3310+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -63644,7 +63644,7 @@ __F475_ctl_push:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6401
-    move    r0, __W3306+1
+    move    r0, __W3311+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -63707,7 +63707,7 @@ __L6403:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W3307+1
+    move    r0, __W3312+1
     push    r0
     move    r0, 32
     push    r0
@@ -64052,7 +64052,7 @@ __L6427:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3308+1
+    move    r0, __W3313+1
     push    r0
     load    r0, sf[-3]
     load    r0, r0[0]
@@ -64128,7 +64128,7 @@ __L6442:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6445
-    move    r0, __W3309+1
+    move    r0, __W3314+1
     jump    __L6446
 __L6445:
     load    r0, sf[-5]
@@ -64138,7 +64138,7 @@ __L6445:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6447
-    move    r0, __W3310+1
+    move    r0, __W3315+1
     jump    __L6448
 __L6447:
     load    r0, sf[-5]
@@ -64148,7 +64148,7 @@ __L6447:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6449
-    move    r0, __W3311+1
+    move    r0, __W3316+1
     jump    __L6450
 __L6449:
     load    r0, sf[-5]
@@ -64158,10 +64158,10 @@ __L6449:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6451
-    move    r0, __W3312+1
+    move    r0, __W3317+1
     jump    __L6452
 __L6451:
-    move    r0, __W3313+1
+    move    r0, __W3318+1
 __L6452:
 __L6450:
 __L6448:
@@ -64180,7 +64180,7 @@ __L6446:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3314+1
+    move    r0, __W3319+1
     push    r0
     load    r0, sf[-3]
     load    r0, r0[0]
@@ -64250,7 +64250,7 @@ __L6453:
     jump    z, __L6458
     load    r0, sf[4]
     push    r0
-    move    r0, __W3315+1
+    move    r0, __W3320+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -64265,7 +64265,7 @@ __L6458:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6460
-    move    r0, __W3316+1
+    move    r0, __W3321+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -64281,7 +64281,7 @@ __L6460:
     jump    z, __L6462
     load    r0, sf[4]
     push    r0
-    move    r0, __W3317+1
+    move    r0, __W3322+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -64291,7 +64291,7 @@ __L6462:
 .source "src/sema_stmt.c", 91
     load    r0, sf[4]
     push    r0
-    move    r0, __W3318+1
+    move    r0, __W3323+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -64514,7 +64514,7 @@ __F488_var_type:
     add     r0, 9
     load    r0, r0[0]
     push    r0
-    move    r0, __W3319+1
+    move    r0, __W3324+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -64713,7 +64713,7 @@ __L6499:
 __L6500:
     test    r0
     jump    z, __L6497
-    move    r0, __W3320+1
+    move    r0, __W3325+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -64768,7 +64768,7 @@ __F490_const_value:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6503
-    move    r0, __W3321+1
+    move    r0, __W3326+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -64803,7 +64803,7 @@ __L6507:
 __L6508:
     test    r0
     jump    z, __L6505
-    move    r0, __W3322+1
+    move    r0, __W3327+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -64876,7 +64876,7 @@ __L6516:
     test    r0
     jump    z, __L6513
 .source "src/sema_stmt.c", 164
-    move    r0, __W3323+1
+    move    r0, __W3328+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -64900,7 +64900,7 @@ __L6513:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6519
-    move    r0, __W3324+1
+    move    r0, __W3329+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -65050,7 +65050,7 @@ __L6533:
     test    r0
     jump    z, __L6530
 .source "src/sema_stmt.c", 184
-    move    r0, __W3325+1
+    move    r0, __W3330+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -65119,7 +65119,7 @@ __L6543:
 __L6544:
     test    r0
     jump    z, __L6541
-    move    r0, __W3326+1
+    move    r0, __W3331+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65142,7 +65142,7 @@ __L6547:
 __L6548:
     test    r0
     jump    z, __L6545
-    move    r0, __W3327+1
+    move    r0, __W3332+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65281,7 +65281,7 @@ __L6549:
     load    r0, r0[0]
     test    r0
     jump    z, __L6556
-    move    r0, __W3328+1
+    move    r0, __W3333+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65320,7 +65320,7 @@ __L6561:
     test    r0
     jump    z, __L6558
 .source "src/sema_stmt.c", 211
-    move    r0, __W3329+1
+    move    r0, __W3334+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65493,7 +65493,7 @@ __L6576:
     load    r0, r0[0]
     test    r0
     jump    z, __L6580
-    move    r0, __W3330+1
+    move    r0, __W3335+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65529,7 +65529,7 @@ __L6564:
     load    r0, r0[0]
     test    r0
     jump    z, __L6584
-    move    r0, __W3331+1
+    move    r0, __W3336+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -65810,7 +65810,7 @@ __L6602:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3332+1
+    move    r0, __W3337+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -65893,7 +65893,7 @@ __L6611:
     test    r0
     jump    z, __L6608
 .source "src/sema_stmt.c", 278
-    move    r0, __W3333+1
+    move    r0, __W3338+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -65937,7 +65937,7 @@ __L6621:
     test    r0
     jump    z, __L6618
 .source "src/sema_stmt.c", 280
-    move    r0, __W3334+1
+    move    r0, __W3339+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66035,7 +66035,7 @@ __L6635:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3335+1
+    move    r0, __W3340+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66057,7 +66057,7 @@ __L6632:
     add     sp, 1
 __L6636:
 .source "src/sema_stmt.c", 285
-    move    r0, __W3336+1
+    move    r0, __W3341+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66100,7 +66100,7 @@ __L6641:
     test    r0
     jump    z, __L6638
 .source "src/sema_stmt.c", 288
-    move    r0, __W3337+1
+    move    r0, __W3342+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66155,7 +66155,7 @@ __L6647:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3338+1
+    move    r0, __W3343+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66163,7 +66163,7 @@ __L6647:
     add     sp, 3
 __L6644:
 .source "src/sema_stmt.c", 291
-    move    r0, __W3339+1
+    move    r0, __W3344+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66775,7 +66775,7 @@ __L6682:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6683
-    move    r0, __W3340+1
+    move    r0, __W3345+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66832,7 +66832,7 @@ __L6689:
 __L6690:
     test    r0
     jump    z, __L6687
-    move    r0, __W3341+1
+    move    r0, __W3346+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -66863,7 +66863,7 @@ __L6694:
     test    r0
     jump    z, __L6691
 .source "src/sema_stmt.c", 371
-    move    r0, __W3342+1
+    move    r0, __W3347+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -67651,10 +67651,10 @@ __L6754:
     load    r0, r0[0]
     jump    __L6760
 __L6759:
-    move    r0, __W3344+1
+    move    r0, __W3349+1
 __L6760:
     push    r0
-    move    r0, __W3343+1
+    move    r0, __W3348+1
     push    r0
     load    r0, sf[3]
     add     r0, 21
@@ -67821,7 +67821,7 @@ __L6763:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3345+1
+    move    r0, __W3350+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -67840,7 +67840,7 @@ __L6765:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6767
-    move    r0, __W3346+1
+    move    r0, __W3351+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -67956,7 +67956,7 @@ __F508_hidden_local:
     store   r2, __G507_nhidden+1
     move    r0, r2
     push    r0
-    move    r0, __W3347+1
+    move    r0, __W3352+1
     push    r0
     move    r0, 32
     push    r0
@@ -68112,12 +68112,12 @@ __F511_idisposable_sym:
 .source "src/sema_stmt.c", 517
     add     sp, -1
 .source "src/sema_stmt.c", 518
-    move    r0, __W3349+1
+    move    r0, __W3354+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3348+1
+    move    r0, __W3353+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -68147,7 +68147,7 @@ __L6773:
 __L6774:
     test    r0
     jump    z, __L6771
-    move    r0, __W3350+1
+    move    r0, __W3355+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -68171,7 +68171,7 @@ __F512_dispose_stmt:
     call    __F511_idisposable_sym
     add     sp, 1
     store   r0, sf[0]
-    move    r0, __W3351+1
+    move    r0, __W3356+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -68779,7 +68779,7 @@ __F516_bind_foreach_enum:
 .source "src/sema_stmt.c", 593
     load    r0, sf[3]
     push    r0
-    move    r0, __W3352+1
+    move    r0, __W3357+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -68787,12 +68787,12 @@ __F516_bind_foreach_enum:
     add     sp, 3
     store   r0, sf[0]
 .source "src/sema_stmt.c", 594
-    move    r0, __W3354+1
+    move    r0, __W3359+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3353+1
+    move    r0, __W3358+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -68875,7 +68875,7 @@ __L6802:
 .source "src/sema_stmt.c", 597
     load    r0, sf[3]
     push    r0
-    move    r0, __W3355+1
+    move    r0, __W3360+1
     push    r0
     load    r0, sf[-8]
     add     r0, 3
@@ -68935,7 +68935,7 @@ __L6812:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3356+1
+    move    r0, __W3361+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -68967,7 +68967,7 @@ __L6809:
 .source "src/sema_stmt.c", 603
     load    r0, sf[3]
     push    r0
-    move    r0, __W3357+1
+    move    r0, __W3362+1
     push    r0
     move    r0, 0
     push    r0
@@ -68984,7 +68984,7 @@ __L6809:
 .source "src/sema_stmt.c", 604
     load    r0, sf[3]
     push    r0
-    move    r0, __W3358+1
+    move    r0, __W3363+1
     push    r0
     move    r0, 0
     push    r0
@@ -69059,7 +69059,7 @@ __L6818:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3359+1
+    move    r0, __W3364+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -69428,7 +69428,7 @@ __L6832:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3360+1
+    move    r0, __W3365+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -69574,10 +69574,10 @@ __F519_bind_exit:
     load    r0, sf[4]
     test    r0
     jump    z, __L6836
-    move    r0, __W3361+1
+    move    r0, __W3366+1
     jump    __L6837
 __L6836:
-    move    r0, __W3362+1
+    move    r0, __W3367+1
 __L6837:
     store   r0, sf[-3]
 .source "src/sema_stmt.c", 672
@@ -69629,7 +69629,7 @@ __L6843:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6845
-    move    r0, __W3363+1
+    move    r0, __W3368+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69745,7 +69745,7 @@ __L6863:
 __L6864:
     test    r0
     jump    z, __L6861
-    move    r0, __W3364+1
+    move    r0, __W3369+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69772,7 +69772,7 @@ __L6867:
 __L6868:
     test    r0
     jump    z, __L6865
-    move    r0, __W3365+1
+    move    r0, __W3370+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69799,7 +69799,7 @@ __L6871:
 __L6872:
     test    r0
     jump    z, __L6869
-    move    r0, __W3366+1
+    move    r0, __W3371+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69875,7 +69875,7 @@ __L6875:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6880
-    move    r0, __W3367+1
+    move    r0, __W3372+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69895,7 +69895,7 @@ __L6880:
     push    r0
     load    r0, sf[-3]
     push    r0
-    move    r0, __W3368+1
+    move    r0, __W3373+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69916,7 +69916,7 @@ __F521_bind_return:
     call    __F520_finally_open
     test    r0
     jump    z, __L6882
-    move    r0, __W3369+1
+    move    r0, __W3374+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69937,7 +69937,7 @@ __L6882:
     load    r0, r0[0]
     test    r0
     jump    z, __L6886
-    move    r0, __W3370+1
+    move    r0, __W3375+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -69955,7 +69955,7 @@ __L6884:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6888
-    move    r0, __W3371+1
+    move    r0, __W3376+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -70094,7 +70094,7 @@ __L6898:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6899
-    move    r0, __W3372+1
+    move    r0, __W3377+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -70119,7 +70119,7 @@ __L6899:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6901
-    move    r0, __W3373+1
+    move    r0, __W3378+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -70209,7 +70209,7 @@ __L6907:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L6908
-    move    r0, __W3374+1
+    move    r0, __W3379+1
     push    r0
     load    r0, sf[3]
     add     r0, 20
@@ -70250,12 +70250,12 @@ __F525_exception_sym:
 .source "src/sema_stmt.c", 741
     add     sp, -2
 .source "src/sema_stmt.c", 742
-    move    r0, __W3375+1
+    move    r0, __W3380+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
     store   r0, sf[0]
-    move    r0, __W3376+1
+    move    r0, __W3381+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -70287,7 +70287,7 @@ __L6912:
 __L6913:
     test    r0
     jump    z, __L6910
-    move    r0, __W3377+1
+    move    r0, __W3382+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -70471,7 +70471,7 @@ __L6931:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3378+1
+    move    r0, __W3383+1
     push    r0
     load    r0, sf[-2]
     add     r0, 16
@@ -70590,7 +70590,7 @@ __L6941:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3379+1
+    move    r0, __W3384+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -70723,7 +70723,7 @@ __F527_bind_throw:
     test    r0
     jump    z, __L6950
 .source "src/sema_stmt.c", 798
-    move    r0, __W3380+1
+    move    r0, __W3385+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -70818,7 +70818,7 @@ __L6957:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3381+1
+    move    r0, __W3386+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -70840,7 +70840,7 @@ __F439_with_object:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L6958
-    move    r0, __W3382+1
+    move    r0, __W3387+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -71010,7 +71010,7 @@ __L6964:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L6968
-    move    r0, __W3383+1
+    move    r0, __W3388+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -71115,12 +71115,12 @@ __F532_monitor_call:
 .source "src/sema_stmt.c", 846
     add     sp, -4
 .source "src/sema_stmt.c", 847
-    move    r0, __W3385+1
+    move    r0, __W3390+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3384+1
+    move    r0, __W3389+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -71171,7 +71171,7 @@ __L6971:
     jump    z, __L6972
     load    r0, sf[3]
     push    r0
-    move    r0, __W3386+1
+    move    r0, __W3391+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -71288,7 +71288,7 @@ __L6977:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3387+1
+    move    r0, __W3392+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -71396,7 +71396,7 @@ __L6974:
     push    r0
     load    r0, sf[-2]
     push    r0
-    move    r0, __W3388+1
+    move    r0, __W3393+1
     push    r0
     call    __F532_monitor_call
     add     sp, 3
@@ -71424,7 +71424,7 @@ __L6974:
     push    r0
     load    r0, sf[-2]
     push    r0
-    move    r0, __W3389+1
+    move    r0, __W3394+1
     push    r0
     call    __F532_monitor_call
     add     sp, 3
@@ -71501,7 +71501,7 @@ __L6981:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3390+1
+    move    r0, __W3395+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -71664,7 +71664,7 @@ __L6992:
     test    r0
     jump    z, __L6989
 .source "src/sema_stmt.c", 909
-    move    r0, __W3391+1
+    move    r0, __W3396+1
     push    r0
     load    r0, sf[3]
     add     r0, 20
@@ -72111,12 +72111,12 @@ __F537_bind_handler:
     add     sp, 2
     store   r0, sf[0]
 .source "src/sema_stmt.c", 974
-    move    r0, __W3393+1
+    move    r0, __W3398+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3392+1
+    move    r0, __W3397+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -72139,7 +72139,7 @@ __F537_bind_handler:
     test    r0
     jump    z, __L7008
 .source "src/sema_stmt.c", 978
-    move    r0, __W3394+1
+    move    r0, __W3399+1
     push    r0
     load    r0, sf[3]
     add     r0, 16
@@ -72179,10 +72179,10 @@ __L7008:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7010
-    move    r0, __W3395+1
+    move    r0, __W3400+1
     jump    __L7011
 __L7010:
-    move    r0, __W3396+1
+    move    r0, __W3401+1
 __L7011:
     push    r0
     call    __F22_intern_word
@@ -72391,7 +72391,7 @@ __L7014:
     load    r0, r0[0]
     jump    __L7017
 __L7016:
-    move    r0, __W3398+1
+    move    r0, __W3403+1
 __L7017:
 __L7015:
     push    r0
@@ -72399,7 +72399,7 @@ __L7015:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3397+1
+    move    r0, __W3402+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -73324,7 +73324,7 @@ __L7076:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3399+1
+    move    r0, __W3404+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -73431,7 +73431,7 @@ __L7060:
     return
 __L7033:
 .source "src/sema_stmt.c", 1119
-    move    r0, __W3400+1
+    move    r0, __W3405+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -73627,17 +73627,17 @@ __L7094:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7099
-    move    r0, __W3402+1
+    move    r0, __W3407+1
     jump    __L7100
 __L7099:
-    move    r0, __W3403+1
+    move    r0, __W3408+1
 __L7100:
     push    r0
     load    r0, sf[3]
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3401+1
+    move    r0, __W3406+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -73691,7 +73691,7 @@ __L7088:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7106
-    move    r0, __W3407+1
+    move    r0, __W3412+1
     jump    __L7107
 __L7106:
     load    r0, sf[4]
@@ -73701,10 +73701,10 @@ __L7106:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7108
-    move    r0, __W3408+1
+    move    r0, __W3413+1
     jump    __L7109
 __L7108:
-    move    r0, __W3409+1
+    move    r0, __W3414+1
 __L7109:
 __L7107:
     push    r0
@@ -73715,17 +73715,17 @@ __L7107:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7110
-    move    r0, __W3405+1
+    move    r0, __W3410+1
     jump    __L7111
 __L7110:
-    move    r0, __W3406+1
+    move    r0, __W3411+1
 __L7111:
     push    r0
     load    r0, sf[3]
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3404+1
+    move    r0, __W3409+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -73948,7 +73948,7 @@ __L7120:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3410+1
+    move    r0, __W3415+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -74049,27 +74049,27 @@ __F546_member_kind_text:
     jump    __L7123
 .source "src/sema_decl.c", 68
 __L7124:
-    move    r0, __W3411+1
+    move    r0, __W3416+1
     return
 .source "src/sema_decl.c", 69
 __L7125:
-    move    r0, __W3412+1
+    move    r0, __W3417+1
     return
 .source "src/sema_decl.c", 70
 __L7126:
-    move    r0, __W3413+1
+    move    r0, __W3418+1
     return
 .source "src/sema_decl.c", 71
 __L7127:
-    move    r0, __W3414+1
+    move    r0, __W3419+1
     return
 .source "src/sema_decl.c", 72
 __L7128:
-    move    r0, __W3415+1
+    move    r0, __W3420+1
     return
 __L7123:
 .source "src/sema_decl.c", 74
-    move    r0, __W3416+1
+    move    r0, __W3421+1
     return
     move    r0, 0
     return
@@ -74149,10 +74149,10 @@ __L7131:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7138
-    move    r0, __W3418+1
+    move    r0, __W3423+1
     jump    __L7139
 __L7138:
-    move    r0, __W3419+1
+    move    r0, __W3424+1
 __L7139:
     push    r0
     load    r0, sf[0]
@@ -74164,7 +74164,7 @@ __L7139:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3417+1
+    move    r0, __W3422+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -74287,7 +74287,7 @@ __F549_declare_module:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7144
-    move    r0, __W3421+1
+    move    r0, __W3426+1
     jump    __L7145
 __L7144:
     load    r0, sf[4]
@@ -74304,7 +74304,7 @@ __L7145:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3420+1
+    move    r0, __W3425+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -74321,7 +74321,7 @@ __L7142:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3422+1
+    move    r0, __W3427+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -74722,7 +74722,7 @@ __L7158:
     jump    __L7151
 .source "src/sema_decl.c", 144
 __L7159:
-    move    r0, __W3423+1
+    move    r0, __W3428+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -74739,7 +74739,7 @@ __L7160:
     jump    __L7151
 .source "src/sema_decl.c", 146
 __L7161:
-    move    r0, __W3424+1
+    move    r0, __W3429+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -74747,7 +74747,7 @@ __L7161:
     add     sp, 2
 .source "src/sema_decl.c", 147
 __L7162:
-    move    r0, __W3425+1
+    move    r0, __W3430+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -74764,7 +74764,7 @@ __L7163:
     jump    __L7151
 .source "src/sema_decl.c", 149
 __L7164:
-    move    r0, __W3426+1
+    move    r0, __W3431+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -74930,7 +74930,7 @@ __L7210:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3427+1
+    move    r0, __W3432+1
     push    r0
     load    r0, sf[-4]
     push    r0
@@ -75131,7 +75131,7 @@ __L7215:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3434+1
+    move    r0, __W3439+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -75148,7 +75148,7 @@ __L7218:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3435+1
+    move    r0, __W3440+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -75165,7 +75165,7 @@ __L7220:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3436+1
+    move    r0, __W3441+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -75184,7 +75184,7 @@ __L7221:
 __L7219:
     store   r0, sf[-4]
 .source "src/sema_decl.c", 204
-    move    r0, __W3437+1
+    move    r0, __W3442+1
     push    r0
     load    r0, sf[-3]
     add     r0, 8
@@ -75197,7 +75197,7 @@ __L7219:
     move    eq, r0, 1, 0
     test    r0
     jump    nz, __L7224
-    move    r0, __W3438+1
+    move    r0, __W3443+1
     push    r0
     load    r0, sf[-3]
     add     r0, 8
@@ -75229,7 +75229,7 @@ __L7225:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7228
-    move    r0, __W3439+1
+    move    r0, __W3444+1
     jump    __L7229
 __L7228:
     load    r0, sf[-4]
@@ -75238,7 +75238,7 @@ __L7228:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7230
-    move    r0, __W3440+1
+    move    r0, __W3445+1
     jump    __L7231
 __L7230:
     load    r0, sf[-4]
@@ -75247,10 +75247,10 @@ __L7230:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7232
-    move    r0, __W3441+1
+    move    r0, __W3446+1
     jump    __L7233
 __L7232:
-    move    r0, __W3442+1
+    move    r0, __W3447+1
 __L7233:
 __L7231:
 __L7229:
@@ -75258,7 +75258,7 @@ __L7229:
 .source "src/sema_decl.c", 207
     load    r0, sf[-6]
     push    r0
-    move    r0, __W3443+1
+    move    r0, __W3448+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -75439,7 +75439,7 @@ __L7240:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7242
-    move    r0, __W3444+1
+    move    r0, __W3449+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -75976,7 +75976,7 @@ __L7300:
     add     r0, 9
     load    r0, r0[0]
     push    r0
-    move    r0, __W3445+1
+    move    r0, __W3450+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76000,7 +76000,7 @@ __L7302:
     load    r0, r0[0]
     test    r0
     jump    z, __L7306
-    move    r0, __W3446+1
+    move    r0, __W3451+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76018,7 +76018,7 @@ __L7306:
     load    r0, r0[0]
     test    r0
     jump    z, __L7310
-    move    r0, __W3447+1
+    move    r0, __W3452+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76164,7 +76164,7 @@ __L7325:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3448+1
+    move    r0, __W3453+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76219,7 +76219,7 @@ __L7331:
     test    r0
     jump    z, __L7328
 .source "src/sema_decl.c", 293
-    move    r0, __W3449+1
+    move    r0, __W3454+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76262,7 +76262,7 @@ __L7336:
 __L7337:
     test    r0
     jump    z, __L7334
-    move    r0, __W3450+1
+    move    r0, __W3455+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76282,7 +76282,7 @@ __L7334:
     and     r0, r1
     test    r0
     jump    z, __L7338
-    move    r0, __W3451+1
+    move    r0, __W3456+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76293,7 +76293,7 @@ __L7338:
     load    r0, sf[-2]
     test    r0
     jump    z, __L7340
-    move    r0, __W3452+1
+    move    r0, __W3457+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76325,7 +76325,7 @@ __L7332:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L7344
-    move    r0, __W3453+1
+    move    r0, __W3458+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76356,7 +76356,7 @@ __L7342:
     load    r0, r0[0]
     test    r0
     jump    z, __L7346
-    move    r0, __W3454+1
+    move    r0, __W3459+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76388,7 +76388,7 @@ __L7350:
 __L7351:
     test    r0
     jump    z, __L7348
-    move    r0, __W3455+1
+    move    r0, __W3460+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -76467,7 +76467,7 @@ __L7354:
 __L7355:
     test    r0
     jump    z, __L7352
-    move    r0, __W3456+1
+    move    r0, __W3461+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -76521,7 +76521,7 @@ __L7361:
     test    r0
     jump    z, __L7358
 .source "src/sema_decl.c", 322
-    move    r0, __W3457+1
+    move    r0, __W3462+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -76573,7 +76573,7 @@ __L7365:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3458+1
+    move    r0, __W3463+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -76635,7 +76635,7 @@ __L7371:
     add     r0, 9
     load    r0, r0[0]
     push    r0
-    move    r0, __W3459+1
+    move    r0, __W3464+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -76664,7 +76664,7 @@ __L7372:
     load    r0, r0[0]
     test    r0
     jump    z, __L7378
-    move    r0, __W3460+1
+    move    r0, __W3465+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -76805,7 +76805,7 @@ __L7394:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3461+1
+    move    r0, __W3466+1
     push    r0
     load    r0, sf[-2]
     add     r0, 4
@@ -76820,7 +76820,7 @@ __L7397:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3462+1
+    move    r0, __W3467+1
     push    r0
     load    r0, sf[-2]
     add     r0, 4
@@ -77019,7 +77019,7 @@ __L7407:
     test    r0
     jump    z, __L7404
 .source "src/sema_decl.c", 376
-    move    r0, __W3463+1
+    move    r0, __W3468+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -77044,7 +77044,7 @@ __L7412:
 __L7413:
     test    r0
     jump    z, __L7410
-    move    r0, __W3464+1
+    move    r0, __W3469+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -77072,7 +77072,7 @@ __L7410:
     load    r0, r0[0]
     test    r0
     jump    z, __L7416
-    move    r0, __W3465+1
+    move    r0, __W3470+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -77288,7 +77288,7 @@ __L7428:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3466+1
+    move    r0, __W3471+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -77562,7 +77562,7 @@ __L7439:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L7449
-    move    r0, __W3467+1
+    move    r0, __W3472+1
     push    r0
     load    r0, sf[-12]
     add     r0, 16
@@ -77687,7 +77687,7 @@ __L7454:
     load    r0, r0[0]
     test    r0
     jump    z, __L7455
-    move    r0, __W3468+1
+    move    r0, __W3473+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -77726,7 +77726,7 @@ __L7460:
     test    r0
     jump    z, __L7457
 .source "src/sema_decl.c", 458
-    move    r0, __W3469+1
+    move    r0, __W3474+1
     push    r0
     load    r0, sf[-5]
     push    r0
@@ -78018,7 +78018,7 @@ __L7473:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3470+1
+    move    r0, __W3475+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -78352,7 +78352,7 @@ __L7517:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3471+1
+    move    r0, __W3476+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -78679,10 +78679,10 @@ __L7530:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7537
-    move    r0, __W3473+1
+    move    r0, __W3478+1
     jump    __L7538
 __L7537:
-    move    r0, __W3474+1
+    move    r0, __W3479+1
 __L7538:
     push    r0
     load    r0, sf[0]
@@ -78694,7 +78694,7 @@ __L7538:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3472+1
+    move    r0, __W3477+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -79011,7 +79011,7 @@ __L7560:
     test    r0
     jump    z, __L7557
 .source "src/sema_type.c", 72
-    move    r0, __W3475+1
+    move    r0, __W3480+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79204,7 +79204,7 @@ __L7563:
     and     r0, r1
     test    r0
     jump    z, __L7573
-    move    r0, __W3476+1
+    move    r0, __W3481+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79231,7 +79231,7 @@ __L7577:
 __L7578:
     test    r0
     jump    z, __L7575
-    move    r0, __W3477+1
+    move    r0, __W3482+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79312,7 +79312,7 @@ __L7575:
     add     r0, sf, -6
     load    r0, r0[0]
     push    r0
-    move    r0, __W3478+1
+    move    r0, __W3483+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79512,7 +79512,7 @@ __L7589:
     move    r0, r1
     test    r0
     jump    z, __L7592
-    move    r0, __W3479+1
+    move    r0, __W3484+1
     push    r0
     load    r0, sf[-8]
     push    r0
@@ -79549,7 +79549,7 @@ __L7590:
     move    r0, r1
     test    r0
     jump    z, __L7594
-    move    r0, __W3480+1
+    move    r0, __W3485+1
     push    r0
     load    r0, sf[-8]
     push    r0
@@ -79633,7 +79633,7 @@ __L7598:
 __L7599:
     test    r0
     jump    z, __L7596
-    move    r0, __W3481+1
+    move    r0, __W3486+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79663,7 +79663,7 @@ __L7602:
 __L7603:
     test    r0
     jump    z, __L7600
-    move    r0, __W3482+1
+    move    r0, __W3487+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79695,7 +79695,7 @@ __L7606:
 __L7607:
     test    r0
     jump    z, __L7604
-    move    r0, __W3483+1
+    move    r0, __W3488+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79727,7 +79727,7 @@ __L7610:
 __L7611:
     test    r0
     jump    z, __L7608
-    move    r0, __W3484+1
+    move    r0, __W3489+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79781,7 +79781,7 @@ __L7615:
     test    r0
     jump    z, __L7612
 .source "src/sema_type.c", 130
-    move    r0, __W3485+1
+    move    r0, __W3490+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -79802,7 +79802,7 @@ __F566_operator_name:
     call    __F7_sb_init
     add     sp, 1
 .source "src/sema_type.c", 138
-    move    r0, __W3486+1
+    move    r0, __W3491+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -79912,9 +79912,9 @@ __F569_declare_delegate:
     move    r1, 0
     lshift  r0, r1
     push    r0
-    move    r0, __W3488+1
+    move    r0, __W3493+1
     push    r0
-    move    r0, __W3487+1
+    move    r0, __W3492+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -79932,7 +79932,7 @@ __F569_declare_delegate:
     load    r0, sf[-1]
     add     r0, 12
     push    r0
-    move    r0, __W3489+1
+    move    r0, __W3494+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_type.c", 158
@@ -80013,7 +80013,7 @@ __L7621:
     and     r0, r1
     test    r0
     jump    z, __L7622
-    move    r0, __W3490+1
+    move    r0, __W3495+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -80168,7 +80168,7 @@ __L7629:
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_type.c", 188
-    move    r0, __W3491+1
+    move    r0, __W3496+1
     push    r0
     add     r0, sf, -6
     push    r0
@@ -80232,7 +80232,7 @@ __L7626:
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_type.c", 197
-    move    r0, __W3492+1
+    move    r0, __W3497+1
     push    r0
     add     r0, sf, -6
     push    r0
@@ -80336,7 +80336,7 @@ __L7630:
     add     r0, sf, -6
     load    r0, r0[0]
     push    r0
-    move    r0, __W3493+1
+    move    r0, __W3498+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -80499,7 +80499,7 @@ __L7643:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3494+1
+    move    r0, __W3499+1
     push    r0
     load    r0, sf[0]
     add     r0, 16
@@ -80949,7 +80949,7 @@ __L7692:
     test    r0
     jump    z, __L7689
 .source "src/sema_type.c", 268
-    move    r0, __W3495+1
+    move    r0, __W3500+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -80986,9 +80986,9 @@ __L7673:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3497+1
+    move    r0, __W3502+1
     push    r0
-    move    r0, __W3496+1
+    move    r0, __W3501+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -81033,7 +81033,7 @@ __L7673:
     load    r0, r0[0]
     test    r0
     jump    z, __L7695
-    move    r0, __W3498+1
+    move    r0, __W3503+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81046,7 +81046,7 @@ __L7695:
     load    r0, r0[0]
     test    r0
     jump    z, __L7697
-    move    r0, __W3499+1
+    move    r0, __W3504+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81084,7 +81084,7 @@ __L7702:
     test    r0
     jump    z, __L7699
 .source "src/sema_type.c", 284
-    move    r0, __W3500+1
+    move    r0, __W3505+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81211,7 +81211,7 @@ __L7681:
     load    r0, sf[-4]
     test    r0
     jump    z, __L7710
-    move    r0, __W3501+1
+    move    r0, __W3506+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81304,7 +81304,7 @@ __L7715:
     test    r0
     jump    z, __L7712
 .source "src/sema_type.c", 309
-    move    r0, __W3502+1
+    move    r0, __W3507+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81315,7 +81315,7 @@ __L7712:
     load    r0, sf[-4]
     test    r0
     jump    z, __L7716
-    move    r0, __W3503+1
+    move    r0, __W3508+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81377,7 +81377,7 @@ __L7683:
     jump    __L7671
 .source "src/sema_type.c", 318
 __L7684:
-    move    r0, __W3504+1
+    move    r0, __W3509+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -81543,9 +81543,9 @@ __L7730:
     move    r1, 0
     lshift  r0, r1
     push    r0
-    move    r0, __W3506+1
+    move    r0, __W3511+1
     push    r0
-    move    r0, __W3505+1
+    move    r0, __W3510+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -81704,12 +81704,12 @@ __F572_bind_base:
     test    r0
     jump    z, __L7750
 .source "src/sema_type.c", 363
-    move    r0, __W3508+1
+    move    r0, __W3513+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W3507+1
+    move    r0, __W3512+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -81739,7 +81739,7 @@ __L7754:
 __L7755:
     test    r0
     jump    z, __L7752
-    move    r0, __W3509+1
+    move    r0, __W3514+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -81849,7 +81849,7 @@ __L7768:
     load    r0, r0[0]
     test    r0
     jump    z, __L7769
-    move    r0, __W3510+1
+    move    r0, __W3515+1
     push    r0
     load    r0, sf[-2]
     add     r0, 16
@@ -81874,7 +81874,7 @@ __L7769:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L7771
-    move    r0, __W3511+1
+    move    r0, __W3516+1
     push    r0
     load    r0, sf[-2]
     add     r0, 16
@@ -81914,7 +81914,7 @@ __L7771:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3512+1
+    move    r0, __W3517+1
     push    r0
     load    r0, sf[-2]
     add     r0, 16
@@ -81946,7 +81946,7 @@ __L7775:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3513+1
+    move    r0, __W3518+1
     push    r0
     load    r0, sf[-2]
     add     r0, 16
@@ -82022,10 +82022,10 @@ __L7786:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7789
-    move    r0, __W3514+1
+    move    r0, __W3519+1
     jump    __L7790
 __L7789:
-    move    r0, __W3515+1
+    move    r0, __W3520+1
 __L7790:
     push    r0
     load    r0, sf[-2]
@@ -82213,7 +82213,7 @@ __L7803:
     add     r0, 9
     load    r0, r0[0]
     push    r0
-    move    r0, __W3516+1
+    move    r0, __W3521+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -82242,7 +82242,7 @@ __L7804:
     load    r0, r0[0]
     test    r0
     jump    z, __L7810
-    move    r0, __W3517+1
+    move    r0, __W3522+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -82513,7 +82513,7 @@ __L7838:
 __L7839:
     test    r0
     jump    z, __L7836
-    move    r0, __W3518+1
+    move    r0, __W3523+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -82532,7 +82532,7 @@ __L7836:
     move    ne, r0, 1, 0
     test    r0
     jump    z, __L7840
-    move    r0, __W3519+1
+    move    r0, __W3524+1
     push    r0
     load    r0, sf[-4]
     push    r0
@@ -82563,9 +82563,9 @@ __L7840:
     jump    __L7829
 __L7828:
 .source "src/sema_type.c", 453
-    move    r0, __W3521+1
+    move    r0, __W3526+1
     push    r0
-    move    r0, __W3520+1
+    move    r0, __W3525+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -82848,7 +82848,7 @@ __L7863:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L7865
-    move    r0, __W3522+1
+    move    r0, __W3527+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -83002,7 +83002,7 @@ __L7880:
     test    r0
     jump    z, __L7877
 .source "src/sema_type.c", 501
-    move    r0, __W3523+1
+    move    r0, __W3528+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -83015,7 +83015,7 @@ __L7877:
     load    r0, r0[0]
     test    r0
     jump    z, __L7881
-    move    r0, __W3524+1
+    move    r0, __W3529+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -83051,7 +83051,7 @@ __L7874:
     load    r0, r0[0]
     test    r0
     jump    z, __L7885
-    move    r0, __W3525+1
+    move    r0, __W3530+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -83220,7 +83220,7 @@ __L7900:
     test    r0
     jump    z, __L7897
 .source "src/sema_type.c", 521
-    move    r0, __W3526+1
+    move    r0, __W3531+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -83419,9 +83419,9 @@ __F577_make_type_init:
 .source "src/sema_type.c", 544
     add     sp, -1
 .source "src/sema_type.c", 545
-    move    r0, __W3528+1
+    move    r0, __W3533+1
     push    r0
-    move    r0, __W3527+1
+    move    r0, __W3532+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -83711,7 +83711,7 @@ __L7938:
     test    r0
     jump    z, __L7935
 .source "src/sema_type.c", 572
-    move    r0, __W3529+1
+    move    r0, __W3534+1
     push    r0
     load    r0, sf[-4]
     push    r0
@@ -83789,7 +83789,7 @@ __L7933:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L7943
-    move    r0, __W3530+1
+    move    r0, __W3535+1
     push    r0
     load    r0, sf[-4]
     push    r0
@@ -84167,7 +84167,7 @@ __L7973:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3531+1
+    move    r0, __W3536+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -84208,7 +84208,7 @@ __F580_method_word:
     and     r0, r1
     test    r0
     jump    z, __L7974
-    move    r0, __W3532+1
+    move    r0, __W3537+1
     return
 __L7974:
 .source "src/sema_type.c", 633
@@ -84217,10 +84217,10 @@ __L7974:
     load    r0, r0[0]
     test    r0
     jump    z, __L7976
-    move    r0, __W3533+1
+    move    r0, __W3538+1
     jump    __L7977
 __L7976:
-    move    r0, __W3534+1
+    move    r0, __W3539+1
 __L7977:
     return
     move    r0, 0
@@ -84235,7 +84235,7 @@ __F581_object_slot:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3535+1
+    move    r0, __W3540+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -84290,7 +84290,7 @@ __L7978:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3536+1
+    move    r0, __W3541+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -84372,7 +84372,7 @@ __L7984:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3537+1
+    move    r0, __W3542+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -84888,7 +84888,7 @@ __L8051:
     call    __F580_method_word
     add     sp, 1
     push    r0
-    move    r0, __W3538+1
+    move    r0, __W3543+1
     push    r0
     load    r0, sf[-1]
     add     r0, 4
@@ -84941,7 +84941,7 @@ __L8048:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3539+1
+    move    r0, __W3544+1
     push    r0
     load    r0, sf[-1]
     add     r0, 4
@@ -84974,7 +84974,7 @@ __L8056:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3540+1
+    move    r0, __W3545+1
     push    r0
     load    r0, sf[-1]
     add     r0, 4
@@ -85008,7 +85008,7 @@ __L8058:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3541+1
+    move    r0, __W3546+1
     push    r0
     load    r0, sf[-1]
     add     r0, 4
@@ -85089,7 +85089,7 @@ __L8044:
     and     r0, r1
     test    r0
     jump    z, __L8064
-    move    r0, __W3542+1
+    move    r0, __W3547+1
     push    r0
     load    r0, sf[-1]
     add     r0, 4
@@ -85151,7 +85151,7 @@ __L8069:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3543+1
+    move    r0, __W3548+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -85298,7 +85298,7 @@ __L8084:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3544+1
+    move    r0, __W3549+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -86177,7 +86177,7 @@ __L8187:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3545+1
+    move    r0, __W3550+1
     push    r0
     load    r0, sf[-7]
     add     r0, 4
@@ -86234,13 +86234,13 @@ __L8166:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8190
-    move    r0, __W3547+1
+    move    r0, __W3552+1
     jump    __L8191
 __L8190:
-    move    r0, __W3548+1
+    move    r0, __W3553+1
 __L8191:
     push    r0
-    move    r0, __W3546+1
+    move    r0, __W3551+1
     push    r0
     load    r0, sf[3]
     add     r0, 4
@@ -86819,7 +86819,7 @@ __F593_template_name:
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_generic.c", 95
-    move    r0, __W3549+1
+    move    r0, __W3554+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -86853,7 +86853,7 @@ __L8226:
     load    r0, sf[-3]
     test    r0
     jump    z, __L8227
-    move    r0, __W3550+1
+    move    r0, __W3555+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -86917,7 +86917,7 @@ __F594_instance_name:
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_generic.c", 109
-    move    r0, __W3551+1
+    move    r0, __W3556+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -86942,7 +86942,7 @@ __L8233:
     load    r0, sf[-3]
     test    r0
     jump    z, __L8234
-    move    r0, __W3552+1
+    move    r0, __W3557+1
     push    r0
     add     r0, sf, -2
     push    r0
@@ -87172,7 +87172,7 @@ __L8240:
     and     r0, r1
     test    r0
     jump    z, __L8242
-    move    r0, __W3553+1
+    move    r0, __W3558+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -87199,7 +87199,7 @@ __L8242:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8248
-    move    r0, __W3555+1
+    move    r0, __W3560+1
     jump    __L8249
 __L8248:
     load    r0, sf[4]
@@ -87209,10 +87209,10 @@ __L8248:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8250
-    move    r0, __W3556+1
+    move    r0, __W3561+1
     jump    __L8251
 __L8250:
-    move    r0, __W3557+1
+    move    r0, __W3562+1
 __L8251:
 __L8249:
     push    r0
@@ -87225,7 +87225,7 @@ __L8249:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3554+1
+    move    r0, __W3559+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -87262,17 +87262,17 @@ __L8252:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8257
-    move    r0, __W3559+1
+    move    r0, __W3564+1
     jump    __L8258
 __L8257:
-    move    r0, __W3560+1
+    move    r0, __W3565+1
 __L8258:
     push    r0
     load    r0, sf[3]
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3558+1
+    move    r0, __W3563+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -87890,7 +87890,7 @@ __L8310:
     load    r0, r0[0]
     store   r0, sf[-1]
 .source "src/sema_generic.c", 200
-    move    r0, __W3561+1
+    move    r0, __W3566+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -87898,7 +87898,7 @@ __L8310:
     add     sp, 2
     test    r0
     jump    z, __L8322
-    move    r0, __W3562+1
+    move    r0, __W3567+1
     push    r0
     load    r0, sf[-1]
     push    r0
@@ -88022,7 +88022,7 @@ __L8326:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3563+1
+    move    r0, __W3568+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -88054,7 +88054,7 @@ __L8339:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3564+1
+    move    r0, __W3569+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -88194,7 +88194,7 @@ __L8357:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3565+1
+    move    r0, __W3570+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -88235,7 +88235,7 @@ __L8361:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3566+1
+    move    r0, __W3571+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -88276,7 +88276,7 @@ __L8365:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3567+1
+    move    r0, __W3572+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -88367,7 +88367,7 @@ __L8369:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3568+1
+    move    r0, __W3573+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -88778,7 +88778,7 @@ __L8404:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3569+1
+    move    r0, __W3574+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -88808,7 +88808,7 @@ __L8412:
     call    __F593_template_name
     add     sp, 1
     push    r0
-    move    r0, __W3570+1
+    move    r0, __W3575+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -88821,7 +88821,7 @@ __L8409:
     call    __F593_template_name
     add     sp, 1
     push    r0
-    move    r0, __W3571+1
+    move    r0, __W3576+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -88884,7 +88884,7 @@ __L8419:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8420
-    move    r0, __W3572+1
+    move    r0, __W3577+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -90148,7 +90148,7 @@ __L8554:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3573+1
+    move    r0, __W3578+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -91794,7 +91794,7 @@ __F427_instantiate_cands:
     load    r0, r0[0]
     jump    __L8751
 __L8750:
-    move    r0, __W3574+1
+    move    r0, __W3579+1
 __L8751:
     store   r0, sf[-5]
 .source "src/sema_generic.c", 574
@@ -91930,7 +91930,7 @@ __L8769:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L8770
-    move    r0, __W3575+1
+    move    r0, __W3580+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -92081,13 +92081,13 @@ __L8784:
 __L8785:
     test    r0
     jump    z, __L8782
-    move    r0, __W3577+1
+    move    r0, __W3582+1
     jump    __L8783
 __L8782:
-    move    r0, __W3578+1
+    move    r0, __W3583+1
 __L8783:
     push    r0
-    move    r0, __W3576+1
+    move    r0, __W3581+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -92100,7 +92100,7 @@ __L8780:
     call    __F593_template_name
     add     sp, 1
     push    r0
-    move    r0, __W3579+1
+    move    r0, __W3584+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -92126,7 +92126,7 @@ __L8789:
     jump    z, __L8786
     load    r0, sf[-5]
     push    r0
-    move    r0, __W3580+1
+    move    r0, __W3585+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -92294,13 +92294,13 @@ __F615_delegate_sig:
     load    r0, r0[0]
     test    r0
     jump    z, __L8802
-    move    r0, __W3582+1
+    move    r0, __W3587+1
     jump    __L8803
 __L8802:
-    move    r0, __W3583+1
+    move    r0, __W3588+1
 __L8803:
     push    r0
-    move    r0, __W3581+1
+    move    r0, __W3586+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -92339,7 +92339,7 @@ __L8808:
     load    r0, sf[-4]
     test    r0
     jump    z, __L8809
-    move    r0, __W3584+1
+    move    r0, __W3589+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -92359,7 +92359,7 @@ __L8809:
     and     r0, r1
     test    r0
     jump    z, __L8811
-    move    r0, __W3585+1
+    move    r0, __W3590+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -92378,7 +92378,7 @@ __L8811:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3586+1
+    move    r0, __W3591+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -92412,7 +92412,7 @@ __L8806:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3587+1
+    move    r0, __W3592+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -92833,7 +92833,7 @@ __L8860:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3588+1
+    move    r0, __W3593+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -92895,7 +92895,7 @@ __L8863:
 __L8864:
     test    r0
     jump    z, __L8861
-    move    r0, __W3589+1
+    move    r0, __W3594+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -92913,7 +92913,7 @@ __L8861:
     test    r0
     jump    z, __L8867
 .source "src/sema_lambda.c", 93
-    move    r0, __W3590+1
+    move    r0, __W3595+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -92929,9 +92929,9 @@ __L8867:
     test    r0
     jump    z, __L8869
 .source "src/sema_lambda.c", 95
-    move    r0, __W3592+1
+    move    r0, __W3597+1
     push    r0
-    move    r0, __W3591+1
+    move    r0, __W3596+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -93011,7 +93011,7 @@ __L8869:
     load    r0, sf[-1]
     add     r0, 8
     push    r0
-    move    r0, __W3593+1
+    move    r0, __W3598+1
     pop     r1
     store   r0, r1[0]
 .source "src/sema_lambda.c", 105
@@ -93240,7 +93240,7 @@ __L8874:
     store   r2, __G614_nlambda+1
     move    r0, r2
     push    r0
-    move    r0, __W3594+1
+    move    r0, __W3599+1
     push    r0
     move    r0, 32
     push    r0
@@ -93338,7 +93338,7 @@ __L8874:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L8875
-    move    r0, __W3595+1
+    move    r0, __W3600+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -93393,13 +93393,13 @@ __L8882:
     load    r0, sf[-47]
     test    r0
     jump    z, __L8883
-    move    r0, __W3597+1
+    move    r0, __W3602+1
     jump    __L8884
 __L8883:
-    move    r0, __W3598+1
+    move    r0, __W3603+1
 __L8884:
     push    r0
-    move    r0, __W3596+1
+    move    r0, __W3601+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -93591,13 +93591,13 @@ __L8906:
     load    r0, sf[-47]
     test    r0
     jump    z, __L8907
-    move    r0, __W3600+1
+    move    r0, __W3605+1
     jump    __L8908
 __L8907:
-    move    r0, __W3601+1
+    move    r0, __W3606+1
 __L8908:
     push    r0
-    move    r0, __W3599+1
+    move    r0, __W3604+1
     push    r0
     load    r0, sf[-48]
     push    r0
@@ -93681,7 +93681,7 @@ __L8902:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3602+1
+    move    r0, __W3607+1
     push    r0
     load    r0, sf[-48]
     push    r0
@@ -93837,7 +93837,7 @@ __L8926:
     call    __F615_delegate_sig
     add     sp, 1
     push    r0
-    move    r0, __W3603+1
+    move    r0, __W3608+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -93868,7 +93868,7 @@ __L8932:
     call    __F615_delegate_sig
     add     sp, 1
     push    r0
-    move    r0, __W3604+1
+    move    r0, __W3609+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -94152,9 +94152,9 @@ __L8966:
     jump    __L8964
 __L8963:
 .source "src/sema_lambda.c", 233
-    move    r0, __W3606+1
+    move    r0, __W3611+1
     push    r0
-    move    r0, __W3605+1
+    move    r0, __W3610+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -94261,7 +94261,7 @@ __L8939:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L8969
-    move    r0, __W3607+1
+    move    r0, __W3612+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -94269,9 +94269,9 @@ __L8939:
     add     sp, 2
 __L8969:
 .source "src/sema_lambda.c", 249
-    move    r0, __W3609+1
+    move    r0, __W3614+1
     push    r0
-    move    r0, __W3608+1
+    move    r0, __W3613+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -94362,7 +94362,7 @@ __F620_lambda_default_type:
 .source "src/sema_lambda.c", 265
     add     sp, -14
 .source "src/sema_lambda.c", 266
-    move    r0, __W3610+1
+    move    r0, __W3615+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -94379,10 +94379,10 @@ __F620_lambda_default_type:
     load    r0, r0[0]
     test    r0
     jump    z, __L8971
-    move    r0, __W3611+1
+    move    r0, __W3616+1
     jump    __L8972
 __L8971:
-    move    r0, __W3612+1
+    move    r0, __W3617+1
 __L8972:
     store   r0, sf[-12]
 .source "src/sema_lambda.c", 270
@@ -94455,7 +94455,7 @@ __L8982:
 __L8983:
     test    r0
     jump    z, __L8980
-    move    r0, __W3613+1
+    move    r0, __W3618+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -94483,7 +94483,7 @@ __L8980:
     jump    z, __L8984
     load    r0, sf[-12]
     push    r0
-    move    r0, __W3614+1
+    move    r0, __W3619+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -94572,7 +94572,7 @@ __L8988:
     push    r0
     load    r0, sf[-12]
     push    r0
-    move    r0, __W3615+1
+    move    r0, __W3620+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -94650,7 +94650,7 @@ __L8998:
     load    r0, sf[5]
     test    r0
     jump    z, __L8999
-    move    r0, __W3616+1
+    move    r0, __W3621+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -94663,7 +94663,7 @@ __L8999:
     store   r2, __G614_nlambda+1
     move    r0, r2
     push    r0
-    move    r0, __W3617+1
+    move    r0, __W3622+1
     push    r0
     move    r0, 32
     push    r0
@@ -94979,9 +94979,9 @@ __L9005:
     test    r0
     jump    z, __L9008
 .source "src/sema_lambda.c", 332
-    move    r0, __W3619+1
+    move    r0, __W3624+1
     push    r0
-    move    r0, __W3618+1
+    move    r0, __W3623+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -95239,7 +95239,7 @@ __L9014:
     call    __F413_method_sig
     add     sp, 1
     push    r0
-    move    r0, __W3620+1
+    move    r0, __W3625+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -95269,7 +95269,7 @@ __L9028:
     test    r0
     jump    z, __L9025
 .source "src/sema_lambda.c", 365
-    move    r0, __W3621+1
+    move    r0, __W3626+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -95415,7 +95415,7 @@ __F401_infer_pending:
     test    r0
     jump    z, __L9039
 .source "src/sema_lambda.c", 378
-    move    r0, __W3622+1
+    move    r0, __W3627+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -95933,7 +95933,7 @@ __L9094:
 .source "src/sema_lambda.c", 435
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3623+1
+    move    r0, __W3628+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96038,7 +96038,7 @@ __L9095:
 .source "src/sema_lambda.c", 440
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3624+1
+    move    r0, __W3629+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96103,7 +96103,7 @@ __L9106:
 .source "src/sema_lambda.c", 444
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3625+1
+    move    r0, __W3630+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96128,7 +96128,7 @@ __L9118:
     jump    nz, __L9115
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3626+1
+    move    r0, __W3631+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96191,7 +96191,7 @@ __L9116:
     push    r0
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3627+1
+    move    r0, __W3632+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96215,7 +96215,7 @@ __L9113:
 .source "src/sema_lambda.c", 450
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3628+1
+    move    r0, __W3633+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -96445,7 +96445,7 @@ __L9138:
 .source "src/sema_lambda.c", 494
     load    r0, __G624_nanon+1
     push    r0
-    move    r0, __W3629+1
+    move    r0, __W3634+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96476,13 +96476,13 @@ __L9147:
     load    r0, sf[-6]
     test    r0
     jump    z, __L9148
-    move    r0, __W3631+1
+    move    r0, __W3636+1
     jump    __L9149
 __L9148:
-    move    r0, __W3632+1
+    move    r0, __W3637+1
 __L9149:
     push    r0
-    move    r0, __W3630+1
+    move    r0, __W3635+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96496,7 +96496,7 @@ __L9144:
     jump    __L9143
 __L9145:
 .source "src/sema_lambda.c", 496
-    move    r0, __W3633+1
+    move    r0, __W3638+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96532,7 +96532,7 @@ __L9154:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3634+1
+    move    r0, __W3639+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96546,7 +96546,7 @@ __L9151:
     jump    __L9150
 __L9152:
 .source "src/sema_lambda.c", 498
-    move    r0, __W3635+1
+    move    r0, __W3640+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96584,13 +96584,13 @@ __L9159:
     load    r0, sf[-6]
     test    r0
     jump    z, __L9160
-    move    r0, __W3637+1
+    move    r0, __W3642+1
     jump    __L9161
 __L9160:
-    move    r0, __W3638+1
+    move    r0, __W3643+1
 __L9161:
     push    r0
-    move    r0, __W3636+1
+    move    r0, __W3641+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96613,7 +96613,7 @@ __L9161:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3639+1
+    move    r0, __W3644+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96628,7 +96628,7 @@ __L9156:
     jump    __L9155
 __L9157:
 .source "src/sema_lambda.c", 503
-    move    r0, __W3640+1
+    move    r0, __W3645+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96639,14 +96639,14 @@ __L9157:
     test    r0
     jump    z, __L9162
 .source "src/sema_lambda.c", 505
-    move    r0, __W3641+1
+    move    r0, __W3646+1
     push    r0
     add     r0, sf, -5
     push    r0
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_lambda.c", 506
-    move    r0, __W3642+1
+    move    r0, __W3647+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96655,7 +96655,7 @@ __L9157:
 .source "src/sema_lambda.c", 507
     load    r0, __G624_nanon+1
     push    r0
-    move    r0, __W3643+1
+    move    r0, __W3648+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96686,13 +96686,13 @@ __L9168:
     load    r0, sf[-6]
     test    r0
     jump    z, __L9169
-    move    r0, __W3645+1
+    move    r0, __W3650+1
     jump    __L9170
 __L9169:
-    move    r0, __W3646+1
+    move    r0, __W3651+1
 __L9170:
     push    r0
-    move    r0, __W3644+1
+    move    r0, __W3649+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96706,7 +96706,7 @@ __L9165:
     jump    __L9164
 __L9166:
 .source "src/sema_lambda.c", 509
-    move    r0, __W3647+1
+    move    r0, __W3652+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96766,7 +96766,7 @@ __L9175:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3648+1
+    move    r0, __W3653+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96782,14 +96782,14 @@ __L9172:
     jump    __L9171
 __L9173:
 .source "src/sema_lambda.c", 514
-    move    r0, __W3649+1
+    move    r0, __W3654+1
     push    r0
     add     r0, sf, -5
     push    r0
     call    __F10_sb_puts
     add     sp, 2
 .source "src/sema_lambda.c", 515
-    move    r0, __W3650+1
+    move    r0, __W3655+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96841,7 +96841,7 @@ __L9182:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3651+1
+    move    r0, __W3656+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96857,7 +96857,7 @@ __L9179:
     jump    __L9178
 __L9180:
 .source "src/sema_lambda.c", 520
-    move    r0, __W3652+1
+    move    r0, __W3657+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96865,7 +96865,7 @@ __L9180:
     add     sp, 2
 __L9162:
 .source "src/sema_lambda.c", 522
-    move    r0, __W3653+1
+    move    r0, __W3658+1
     push    r0
     add     r0, sf, -5
     push    r0
@@ -96880,7 +96880,7 @@ __L9162:
     add     r0, sf, -5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3654+1
+    move    r0, __W3659+1
     push    r0
     call    __F18_load_text
     add     sp, 2
@@ -97129,7 +97129,7 @@ __L9199:
     jump    __L9197
 __L9196:
 .source "src/sema_lambda.c", 553
-    move    r0, __W3655+1
+    move    r0, __W3660+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -97176,7 +97176,7 @@ __L9204:
     add     r0, 8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3656+1
+    move    r0, __W3661+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -97761,7 +97761,7 @@ __L9237:
     jump    z, __L9234
     load    r0, sf[5]
     push    r0
-    move    r0, __W3657+1
+    move    r0, __W3662+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -97777,7 +97777,7 @@ __L9234:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L9238
-    move    r0, __W3658+1
+    move    r0, __W3663+1
     push    r0
     load    r0, sf[6]
     push    r0
@@ -97887,7 +97887,7 @@ __L9245:
 .source "src/sema_query.c", 86
     load    r0, sf[3]
     push    r0
-    move    r0, __W3659+1
+    move    r0, __W3664+1
     push    r0
     load    r0, __G628_w_it+1
     push    r0
@@ -98166,7 +98166,7 @@ __L9273:
 .source "src/sema_query.c", 111
     load    r0, sf[4]
     push    r0
-    move    r0, __W3660+1
+    move    r0, __W3665+1
     push    r0
     load    r0, __G628_w_it+1
     push    r0
@@ -98548,7 +98548,7 @@ __L9292:
     test    r0
     jump    z, __L9294
 .source "src/sema_query.c", 166
-    move    r0, __W3661+1
+    move    r0, __W3666+1
     push    r0
     load    r0, sf[3]
     add     r0, 17
@@ -98647,9 +98647,9 @@ __L9298:
 .source "src/sema_query.c", 180
     load    r0, sf[5]
     push    r0
-    move    r0, __W3663+1
+    move    r0, __W3668+1
     push    r0
-    move    r0, __W3662+1
+    move    r0, __W3667+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -98778,7 +98778,7 @@ __F647_aggregate_item:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W3664+1
+    move    r0, __W3669+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -98822,7 +98822,7 @@ __L9310:
     load    r0, r0[0]
     jump    __L9314
 __L9313:
-    move    r0, __W3665+1
+    move    r0, __W3670+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -98842,7 +98842,7 @@ __L9314:
     load    r0, r0[0]
     jump    __L9316
 __L9315:
-    move    r0, __W3666+1
+    move    r0, __W3671+1
 __L9316:
     pop     r1
     store   r0, r1[0]
@@ -99046,7 +99046,7 @@ __L9329:
 .source "src/sema_query.c", 215
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3667+1
+    move    r0, __W3672+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -99059,7 +99059,7 @@ __L9326:
     return
 __L9317:
 .source "src/sema_query.c", 218
-    move    r0, __W3668+1
+    move    r0, __W3673+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -99097,7 +99097,7 @@ __F648_q_from:
     store   r0, sf[-1]
     load    r0, sf[4]
     push    r0
-    move    r0, __W3669+1
+    move    r0, __W3674+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -99283,7 +99283,7 @@ __L9338:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3670+1
+    move    r0, __W3675+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -99389,7 +99389,7 @@ __L9348:
 .source "src/sema_query.c", 267
     load    r0, sf[0]
     push    r0
-    move    r0, __W3671+1
+    move    r0, __W3676+1
     push    r0
     move    r0, 16
     push    r0
@@ -99500,7 +99500,7 @@ __L9355:
 __L9356:
     test    r0
     jump    z, __L9353
-    move    r0, __W3672+1
+    move    r0, __W3677+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -99651,7 +99651,7 @@ __L9353:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3673+1
+    move    r0, __W3678+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -99680,7 +99680,7 @@ __L9357:
 .source "src/sema_query.c", 291
     load    r0, sf[4]
     push    r0
-    move    r0, __W3674+1
+    move    r0, __W3679+1
     push    r0
     load    r0, __G629_w_group_param+1
     push    r0
@@ -99788,7 +99788,7 @@ __L9361:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3676+1
+    move    r0, __W3681+1
     push    r0
     load    r0, __G629_w_group_param+1
     push    r0
@@ -99851,7 +99851,7 @@ __L9361:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3675+1
+    move    r0, __W3680+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -99888,7 +99888,7 @@ __F651_q_group_by:
     store   r0, sf[-196]
     load    r0, sf[4]
     push    r0
-    move    r0, __W3677+1
+    move    r0, __W3682+1
     push    r0
     load    r0, __G629_w_group_param+1
     push    r0
@@ -100136,7 +100136,7 @@ __L9371:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3678+1
+    move    r0, __W3683+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100172,7 +100172,7 @@ __L9377:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3679+1
+    move    r0, __W3684+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100218,11 +100218,11 @@ __L9383:
 .source "src/sema_query.c", 339
     load    r0, sf[4]
     push    r0
-    move    r0, __W3681+1
+    move    r0, __W3686+1
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3680+1
+    move    r0, __W3685+1
     push    r0
     load    r0, __G629_w_group_param+1
     push    r0
@@ -100414,7 +100414,7 @@ __L9390:
 .source "src/sema_query.c", 355
     load    r0, sf[4]
     push    r0
-    move    r0, __W3682+1
+    move    r0, __W3687+1
     push    r0
     load    r0, __G629_w_group_param+1
     push    r0
@@ -100447,7 +100447,7 @@ __L9390:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3683+1
+    move    r0, __W3688+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100484,7 +100484,7 @@ __F652_q_op:
     load    r0, r0[0]
     store   r0, sf[0]
 .source "src/sema_query.c", 365
-    move    r0, __W3684+1
+    move    r0, __W3689+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100541,7 +100541,7 @@ __L9398:
     jump    __L9395
 __L9394:
 .source "src/sema_query.c", 367
-    move    r0, __W3685+1
+    move    r0, __W3690+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100579,7 +100579,7 @@ __L9394:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3686+1
+    move    r0, __W3691+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100591,7 +100591,7 @@ __L9394:
     jump    __L9402
 __L9401:
 .source "src/sema_query.c", 369
-    move    r0, __W3687+1
+    move    r0, __W3692+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100639,7 +100639,7 @@ __L9401:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3688+1
+    move    r0, __W3693+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100665,7 +100665,7 @@ __L9405:
     jump    __L9404
 __L9403:
 .source "src/sema_query.c", 374
-    move    r0, __W3689+1
+    move    r0, __W3694+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100787,7 +100787,7 @@ __L9414:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3690+1
+    move    r0, __W3695+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -100836,7 +100836,7 @@ __L9410:
     jump    __L9407
 __L9406:
 .source "src/sema_query.c", 384
-    move    r0, __W3691+1
+    move    r0, __W3696+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100897,10 +100897,10 @@ __L9422:
     and     r0, r1
     test    r0
     jump    z, __L9425
-    move    r0, __W3692+1
+    move    r0, __W3697+1
     jump    __L9426
 __L9425:
-    move    r0, __W3693+1
+    move    r0, __W3698+1
 __L9426:
     jump    __L9424
 __L9423:
@@ -100916,10 +100916,10 @@ __L9423:
     and     r0, r1
     test    r0
     jump    z, __L9427
-    move    r0, __W3694+1
+    move    r0, __W3699+1
     jump    __L9428
 __L9427:
-    move    r0, __W3695+1
+    move    r0, __W3700+1
 __L9428:
 __L9424:
     store   r0, sf[-136]
@@ -100970,7 +100970,7 @@ __L9420:
     jump    __L9417
 __L9416:
 .source "src/sema_query.c", 391
-    move    r0, __W3696+1
+    move    r0, __W3701+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -100994,7 +100994,7 @@ __L9416:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3697+1
+    move    r0, __W3702+1
     push    r0
     load    r0, sf[3]
     load    r0, r0[0]
@@ -101006,7 +101006,7 @@ __L9416:
     jump    __L9430
 __L9429:
 .source "src/sema_query.c", 393
-    move    r0, __W3698+1
+    move    r0, __W3703+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101017,7 +101017,7 @@ __L9429:
     move    eq, r0, 1, 0
     test    r0
     jump    nz, __L9433
-    move    r0, __W3699+1
+    move    r0, __W3704+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101065,7 +101065,7 @@ __L9434:
     jump    __L9432
 __L9431:
 .source "src/sema_query.c", 395
-    move    r0, __W3700+1
+    move    r0, __W3705+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101076,7 +101076,7 @@ __L9431:
     move    eq, r0, 1, 0
     test    r0
     jump    nz, __L9437
-    move    r0, __W3701+1
+    move    r0, __W3706+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101130,10 +101130,10 @@ __L9438:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L9439
-    move    r0, __W3702+1
+    move    r0, __W3707+1
     jump    __L9440
 __L9439:
-    move    r0, __W3703+1
+    move    r0, __W3708+1
 __L9440:
     push    r0
     load    r0, sf[3]
@@ -101146,7 +101146,7 @@ __L9440:
     jump    __L9436
 __L9435:
 .source "src/sema_query.c", 397
-    move    r0, __W3704+1
+    move    r0, __W3709+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101169,7 +101169,7 @@ __L9435:
     jump    __L9442
 __L9441:
 .source "src/sema_query.c", 399
-    move    r0, __W3705+1
+    move    r0, __W3710+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101192,7 +101192,7 @@ __L9441:
     jump    __L9444
 __L9443:
 .source "src/sema_query.c", 401
-    move    r0, __W3706+1
+    move    r0, __W3711+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101213,7 +101213,7 @@ __L9443:
     jump    __L9446
 __L9445:
 .source "src/sema_query.c", 403
-    move    r0, __W3707+1
+    move    r0, __W3712+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -101225,7 +101225,7 @@ __L9445:
     test    r0
     jump    z, __L9447
 .source "src/sema_query.c", 404
-    move    r0, __W3708+1
+    move    r0, __W3713+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -101236,7 +101236,7 @@ __L9447:
 .source "src/sema_query.c", 405
     load    r0, sf[0]
     push    r0
-    move    r0, __W3709+1
+    move    r0, __W3714+1
     push    r0
     load    r0, sf[4]
     push    r0
@@ -101278,13 +101278,13 @@ __F653_lower_query:
     test    r0
     jump    z, __L9449
 .source "src/sema_query.c", 414
-    move    r0, __W3710+1
+    move    r0, __W3715+1
     push    r0
     call    __F21_intern
     add     sp, 1
     store   r0, __G628_w_it+1
 .source "src/sema_query.c", 415
-    move    r0, __W3711+1
+    move    r0, __W3716+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -101346,7 +101346,7 @@ __L9452:
     jump    __L9451
 __L9453:
 .source "src/sema_query.c", 419
-    move    r0, __W3712+1
+    move    r0, __W3717+1
     push    r0
     load    r0, sf[-66]
     add     r0, 8
@@ -101579,7 +101579,7 @@ __L9479:
 __L9480:
     test    r0
     jump    z, __L9477
-    move    r0, __W3713+1
+    move    r0, __W3718+1
     push    r0
     load    r0, sf[3]
     add     r0, 20
@@ -101733,7 +101733,7 @@ __L9489:
     call    __F43_type_name
     add     sp, 1
     push    r0
-    move    r0, __W3714+1
+    move    r0, __W3719+1
     push    r0
     load    r0, sf[0]
     add     r0, 17
@@ -101887,7 +101887,7 @@ __F655_find_main:
 .source "src/sema_main.c", 14
     add     sp, -9
 .source "src/sema_main.c", 16
-    move    r0, __W3715+1
+    move    r0, __W3720+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -102092,7 +102092,7 @@ __L9529:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W3716+1
+    move    r0, __W3721+1
     push    r0
     load    r0, sf[-5]
     add     r0, 4
@@ -102171,7 +102171,7 @@ __L9537:
     add     r0, sf, -8
     load    r0, r0[0]
     push    r0
-    move    r0, __W3717+1
+    move    r0, __W3722+1
     push    r0
     move    r0, 0
     push    r0
@@ -102851,7 +102851,7 @@ __L9617:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L9618
-    move    r0, __W3718+1
+    move    r0, __W3723+1
     push    r0
     load    r0, sf[-3]
     add     r0, 4
@@ -103442,7 +103442,7 @@ __F672_emit:
     push    r0
     load    r0, __G670_cg_pend_src+1
     push    r0
-    move    r0, __W3719+1
+    move    r0, __W3724+1
     push    r0
     move    r0, __G659_cg_code+1
     push    r0
@@ -103471,7 +103471,7 @@ __L9690:
 .source "src/codegen.c", 43
     move    r0, 0
 .source "src/codegen.c", 44
-    move    r0, __W3720+1
+    move    r0, __W3725+1
     push    r0
     move    r0, __G659_cg_code+1
     push    r0
@@ -103501,7 +103501,7 @@ __F673_emit_label:
 .source "src/codegen.c", 50
     load    r0, sf[3]
     push    r0
-    move    r0, __W3721+1
+    move    r0, __W3726+1
     push    r0
     move    r0, __G659_cg_code+1
     push    r0
@@ -103529,7 +103529,7 @@ __F675_cg_fail:
 .source "src/codegen.c", 56
     load    r0, sf[4]
     push    r0
-    move    r0, __W3722+1
+    move    r0, __W3727+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -103577,7 +103577,7 @@ __L9695:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3723+1
+    move    r0, __W3728+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -103594,7 +103594,7 @@ __L9692:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3724+1
+    move    r0, __W3729+1
     push    r0
     move    r0, __G660_cg_data+1
     push    r0
@@ -103605,7 +103605,7 @@ __L9692:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3725+1
+    move    r0, __W3730+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -103638,7 +103638,7 @@ __F677_load_double:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3726+1
+    move    r0, __W3731+1
     push    r0
     move    r0, __G660_cg_data+1
     push    r0
@@ -103649,7 +103649,7 @@ __F677_load_double:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3727+1
+    move    r0, __W3732+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -103749,7 +103749,7 @@ __L9703:
 .source "src/codegen.c", 98
     load    r0, sf[-4]
     push    r0
-    move    r0, __W3728+1
+    move    r0, __W3733+1
     push    r0
     add     r0, sf, -3
     push    r0
@@ -103767,7 +103767,7 @@ __L9702:
 .source "src/codegen.c", 100
     move    r0, 15
     push    r0
-    move    r0, __W3729+1
+    move    r0, __W3734+1
     push    r0
     move    r0, __G660_cg_data+1
     push    r0
@@ -103784,7 +103784,7 @@ __L9702:
     jump    z, __L9715
     load    r0, sf[0]
     push    r0
-    move    r0, __W3730+1
+    move    r0, __W3735+1
     push    r0
     move    r0, __G660_cg_data+1
     push    r0
@@ -103798,7 +103798,7 @@ __L9715:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3731+1
+    move    r0, __W3736+1
     push    r0
     move    r0, __G660_cg_data+1
     push    r0
@@ -103849,10 +103849,10 @@ __F680_push_val:
     add     sp, 1
     test    r0
     jump    z, __L9719
-    move    r0, __W3732+1
+    move    r0, __W3737+1
     jump    __L9720
 __L9719:
-    move    r0, __W3733+1
+    move    r0, __W3738+1
 __L9720:
     push    r0
     call    __F672_emit
@@ -103890,7 +103890,7 @@ __L9725:
     load    r1, sf[0]
     add     r0, r1
     push    r0
-    move    r0, __W3734+1
+    move    r0, __W3739+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103899,7 +103899,7 @@ __L9725:
     load    r1, sf[0]
     sub     r0, r1
     push    r0
-    move    r0, __W3735+1
+    move    r0, __W3740+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103908,7 +103908,7 @@ __L9725:
     load    r1, sf[0]
     add     r0, r1
     push    r0
-    move    r0, __W3736+1
+    move    r0, __W3741+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103917,7 +103917,7 @@ __L9725:
     load    r1, sf[0]
     sub     r0, r1
     push    r0
-    move    r0, __W3737+1
+    move    r0, __W3742+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103944,7 +103944,7 @@ __F682_rt_call:
 .source "src/codegen.c", 127
     load    r0, sf[3]
     push    r0
-    move    r0, __W3738+1
+    move    r0, __W3743+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103954,7 +103954,7 @@ __F682_rt_call:
     jump    z, __L9726
     load    r0, sf[4]
     push    r0
-    move    r0, __W3739+1
+    move    r0, __W3744+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -103971,7 +103971,7 @@ __F683_rt_throw_jump:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3740+1
+    move    r0, __W3745+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -104073,7 +104073,7 @@ __F687_load_me:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3741+1
+    move    r0, __W3746+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104243,17 +104243,17 @@ __L9747:
     test    r0
     jump    z, __L9744
 .source "src/codegen.c", 169
-    move    r0, __W3742+1
+    move    r0, __W3747+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 170
-    move    r0, __W3743+1
+    move    r0, __W3748+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 171
-    move    r0, __W3744+1
+    move    r0, __W3749+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -104289,22 +104289,22 @@ __F693_struct_new:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3745+1
+    move    r0, __W3750+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 183
-    move    r0, __W3746+1
+    move    r0, __W3751+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 184
-    move    r0, __W3747+1
+    move    r0, __W3752+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 185
-    move    r0, __W3748+1
+    move    r0, __W3753+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -104335,7 +104335,7 @@ __F696_env_current:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3749+1
+    move    r0, __W3754+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -104371,7 +104371,7 @@ __L9755:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W3750+1
+    move    r0, __W3755+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -104380,7 +104380,7 @@ __L9752:
 .source "src/codegen.c", 211
     load    r0, sf[3]
     push    r0
-    move    r0, __W3751+1
+    move    r0, __W3756+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104446,7 +104446,7 @@ __L9760:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3752+1
+    move    r0, __W3757+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -104487,7 +104487,7 @@ __L9766:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3753+1
+    move    r0, __W3758+1
     push    r0
     move    r0, 0
     push    r0
@@ -104507,7 +104507,7 @@ __L9763:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3754+1
+    move    r0, __W3759+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -104557,7 +104557,7 @@ __L9771:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W3755+1
+    move    r0, __W3760+1
     push    r0
     call    __F672_emit
     add     sp, 4
@@ -104585,7 +104585,7 @@ __L9777:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W3756+1
+    move    r0, __W3761+1
     push    r0
     move    r0, 0
     push    r0
@@ -104747,22 +104747,22 @@ __F699_env_enter:
     add     r0, r1
     neg     r0
     push    r0
-    move    r0, __W3757+1
+    move    r0, __W3762+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 249
-    move    r0, __W3758+1
+    move    r0, __W3763+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 250
-    move    r0, __W3759+1
+    move    r0, __W3764+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 251
-    move    r0, __W3760+1
+    move    r0, __W3765+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -104771,19 +104771,19 @@ __F699_env_enter:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W3761+1
+    move    r0, __W3766+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 253
-    move    r0, __W3762+1
+    move    r0, __W3767+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 254
     move    r0, 3
     push    r0
-    move    r0, __W3763+1
+    move    r0, __W3768+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -104791,7 +104791,7 @@ __F699_env_enter:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W3764+1
+    move    r0, __W3769+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104805,7 +104805,7 @@ __F699_env_enter:
     move    r1, 0
     add     r0, r1
     push    r0
-    move    r0, __W3765+1
+    move    r0, __W3770+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104877,7 +104877,7 @@ __L9797:
     pop     r0
     sub     r0, r1
     push    r0
-    move    r0, __W3766+1
+    move    r0, __W3771+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104885,7 +104885,7 @@ __L9797:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W3767+1
+    move    r0, __W3772+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104899,7 +104899,7 @@ __L9797:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3768+1
+    move    r0, __W3773+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104910,7 +104910,7 @@ __L9799:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W3769+1
+    move    r0, __W3774+1
     push    r0
     call    __F21_intern
     add     sp, 1
@@ -104924,7 +104924,7 @@ __L9799:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W3770+1
+    move    r0, __W3775+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104939,7 +104939,7 @@ __L9799:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3771+1
+    move    r0, __W3776+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104953,7 +104953,7 @@ __L9799:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3772+1
+    move    r0, __W3777+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -104990,22 +104990,22 @@ __L9806:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3773+1
+    move    r0, __W3778+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 271
-    move    r0, __W3774+1
+    move    r0, __W3779+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 272
-    move    r0, __W3775+1
+    move    r0, __W3780+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 273
-    move    r0, __W3776+1
+    move    r0, __W3781+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -105013,7 +105013,7 @@ __L9806:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W3777+1
+    move    r0, __W3782+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105027,7 +105027,7 @@ __L9806:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3778+1
+    move    r0, __W3783+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105049,7 +105049,7 @@ __L9794:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L9807
-    move    r0, __W3779+1
+    move    r0, __W3784+1
     push    r0
     move    r0, 0
     push    r0
@@ -105119,10 +105119,10 @@ __F702_load_var:
     add     sp, 1
     test    r0
     jump    z, __L9809
-    move    r0, __W3780+1
+    move    r0, __W3785+1
     jump    __L9810
 __L9809:
-    move    r0, __W3781+1
+    move    r0, __W3786+1
 __L9810:
     store   r0, sf[0]
 .source "src/codegen.c", 296
@@ -105152,7 +105152,7 @@ __L9810:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3782+1
+    move    r0, __W3787+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105172,7 +105172,7 @@ __L9811:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3783+1
+    move    r0, __W3788+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105205,14 +105205,14 @@ __L9813:
     call    __F686_param_off
     add     sp, 1
     push    r0
-    move    r0, __W3784+1
+    move    r0, __W3789+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 305
     load    r0, sf[0]
     push    r0
-    move    r0, __W3785+1
+    move    r0, __W3790+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105226,7 +105226,7 @@ __L9817:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3786+1
+    move    r0, __W3791+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105241,7 +105241,7 @@ __L9815:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3787+1
+    move    r0, __W3792+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105264,10 +105264,10 @@ __F703_store_var:
     add     sp, 1
     test    r0
     jump    z, __L9819
-    move    r0, __W3788+1
+    move    r0, __W3793+1
     jump    __L9820
 __L9819:
-    move    r0, __W3789+1
+    move    r0, __W3794+1
 __L9820:
     store   r0, sf[0]
 .source "src/codegen.c", 313
@@ -105297,7 +105297,7 @@ __L9820:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3790+1
+    move    r0, __W3795+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105317,7 +105317,7 @@ __L9821:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3791+1
+    move    r0, __W3796+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105350,14 +105350,14 @@ __L9823:
     call    __F686_param_off
     add     sp, 1
     push    r0
-    move    r0, __W3792+1
+    move    r0, __W3797+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 322
     load    r0, sf[0]
     push    r0
-    move    r0, __W3793+1
+    move    r0, __W3798+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105371,7 +105371,7 @@ __L9827:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3794+1
+    move    r0, __W3799+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105386,7 +105386,7 @@ __L9825:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3795+1
+    move    r0, __W3800+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105424,7 +105424,7 @@ __F704_addr_var:
     pop     r0
     add     r0, r1
     push    r0
-    move    r0, __W3796+1
+    move    r0, __W3801+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105442,7 +105442,7 @@ __L9829:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W3797+1
+    move    r0, __W3802+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105474,7 +105474,7 @@ __L9831:
     call    __F686_param_off
     add     sp, 1
     push    r0
-    move    r0, __W3798+1
+    move    r0, __W3803+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105486,7 +105486,7 @@ __L9835:
     call    __F686_param_off
     add     sp, 1
     push    r0
-    move    r0, __W3799+1
+    move    r0, __W3804+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105499,7 +105499,7 @@ __L9833:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W3800+1
+    move    r0, __W3805+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105600,7 +105600,7 @@ __F706_addr_index:
     test    r0
     jump    z, __L9841
 .source "src/codegen.c", 355
-    move    r0, __W3801+1
+    move    r0, __W3806+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -105616,63 +105616,63 @@ __F706_addr_index:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 357
-    move    r0, __W3802+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 358
-    move    r0, __W3803+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 359
-    move    r0, __W3804+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 360
-    move    r0, __W3806+1
-    push    r0
-    move    r0, __W3805+1
-    push    r0
-    call    __F683_rt_throw_jump
-    add     sp, 2
-.source "src/codegen.c", 361
     move    r0, __W3807+1
     push    r0
     call    __F672_emit
     add     sp, 1
-.source "src/codegen.c", 362
+.source "src/codegen.c", 358
+    move    r0, __W3808+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 359
     move    r0, __W3809+1
     push    r0
-    move    r0, __W3808+1
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 360
+    move    r0, __W3811+1
+    push    r0
+    move    r0, __W3810+1
+    push    r0
+    call    __F683_rt_throw_jump
+    add     sp, 2
+.source "src/codegen.c", 361
+    move    r0, __W3812+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 362
+    move    r0, __W3814+1
+    push    r0
+    move    r0, __W3813+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen.c", 363
-    move    r0, __W3810+1
+    move    r0, __W3815+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 364
-    move    r0, __W3811+1
+    move    r0, __W3816+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 365
-    move    r0, __W3813+1
+    move    r0, __W3818+1
     push    r0
-    move    r0, __W3812+1
+    move    r0, __W3817+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen.c", 366
-    move    r0, __W3814+1
+    move    r0, __W3819+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 367
-    move    r0, __W3815+1
+    move    r0, __W3820+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -105680,19 +105680,19 @@ __F706_addr_index:
     return
 __L9841:
 .source "src/codegen.c", 370
-    move    r0, __W3816+1
+    move    r0, __W3821+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 371
     load    r0, sf[-2]
     push    r0
-    move    r0, __W3817+1
+    move    r0, __W3822+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 372
-    move    r0, __W3818+1
+    move    r0, __W3823+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -105723,7 +105723,7 @@ __L9847:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 375
-    move    r0, __W3819+1
+    move    r0, __W3824+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -105740,7 +105740,7 @@ __L9845:
     move    r1, 2
     add     r0, r1
     push    r0
-    move    r0, __W3820+1
+    move    r0, __W3825+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -105771,14 +105771,14 @@ __F707_addr_field:
     test    r0
     jump    z, __L9848
 .source "src/codegen.c", 385
-    move    r0, __W3821+1
+    move    r0, __W3826+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 386
-    move    r0, __W3823+1
+    move    r0, __W3828+1
     push    r0
-    move    r0, __W3822+1
+    move    r0, __W3827+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -105797,7 +105797,7 @@ __L9848:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W3824+1
+    move    r0, __W3829+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105854,7 +105854,7 @@ __L9854:
     jump    __L9857
 __L9856:
 .source "src/codegen.c", 395
-    move    r0, __W3825+1
+    move    r0, __W3830+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -105878,10 +105878,10 @@ __F712_load_target:
     add     sp, 1
     test    r0
     jump    z, __L9858
-    move    r0, __W3826+1
+    move    r0, __W3831+1
     jump    __L9859
 __L9858:
-    move    r0, __W3827+1
+    move    r0, __W3832+1
 __L9859:
     store   r0, sf[0]
 .source "src/codegen.c", 409
@@ -105906,14 +105906,14 @@ __L9862:
     load    r0, __G711_tg_slot+1
     neg     r0
     push    r0
-    move    r0, __W3828+1
+    move    r0, __W3833+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 413
     load    r0, sf[0]
     push    r0
-    move    r0, __W3829+1
+    move    r0, __W3834+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105927,7 +105927,7 @@ __L9863:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W3830+1
+    move    r0, __W3835+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -105935,7 +105935,7 @@ __L9863:
     return
 __L9860:
 .source "src/codegen.c", 419
-    move    r0, __W3831+1
+    move    r0, __W3836+1
     push    r0
     move    r0, 0
     push    r0
@@ -105969,7 +105969,7 @@ __F715_cg_qcond:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W3832+1
+    move    r0, __W3837+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -105986,20 +105986,20 @@ __F715_cg_qcond:
     test    r0
     jump    z, __L9864
 .source "src/codegen.c", 434
-    move    r0, __W3833+1
+    move    r0, __W3838+1
     push    r0
     call    __F672_emit
     add     sp, 1
 __L9864:
 .source "src/codegen.c", 436
-    move    r0, __W3834+1
+    move    r0, __W3839+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 437
     load    r0, sf[-2]
     push    r0
-    move    r0, __W3835+1
+    move    r0, __W3840+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -106019,7 +106019,7 @@ __L9864:
 .source "src/codegen.c", 441
     load    r0, sf[-3]
     push    r0
-    move    r0, __W3836+1
+    move    r0, __W3841+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -106059,7 +106059,7 @@ __L9869:
     jump    __L9867
 __L9866:
 .source "src/codegen.c", 444
-    move    r0, __W3837+1
+    move    r0, __W3842+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106144,28 +106144,28 @@ __L9870:
 .source "src/codegen.c", 464
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3838+1
+    move    r0, __W3843+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 465
-    move    r0, __W3840+1
+    move    r0, __W3845+1
     push    r0
-    move    r0, __W3839+1
+    move    r0, __W3844+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen.c", 466
     load    r0, sf[0]
     push    r0
-    move    r0, __W3841+1
+    move    r0, __W3846+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 467
-    move    r0, __W3843+1
+    move    r0, __W3848+1
     push    r0
-    move    r0, __W3842+1
+    move    r0, __W3847+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -106177,14 +106177,14 @@ __L9870:
 __F717_to_single:
 .source "src/codegen.c", 472
 .source "src/codegen.c", 473
-    move    r0, __W3844+1
+    move    r0, __W3849+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 474
     move    r0, 1
     push    r0
-    move    r0, __W3845+1
+    move    r0, __W3850+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106233,7 +106233,7 @@ __L9883:
     test    r0
     jump    z, __L9880
 .source "src/codegen.c", 483
-    move    r0, __W3846+1
+    move    r0, __W3851+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106244,22 +106244,22 @@ __L9883:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3847+1
+    move    r0, __W3852+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 485
-    move    r0, __W3848+1
+    move    r0, __W3853+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 486
-    move    r0, __W3849+1
+    move    r0, __W3854+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 487
-    move    r0, __W3850+1
+    move    r0, __W3855+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106287,17 +106287,17 @@ __L9887:
     test    r0
     jump    z, __L9884
 .source "src/codegen.c", 492
-    move    r0, __W3851+1
+    move    r0, __W3856+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 493
-    move    r0, __W3852+1
+    move    r0, __W3857+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 494
-    move    r0, __W3853+1
+    move    r0, __W3858+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106361,7 +106361,7 @@ __L9892:
     add     sp, 1
     test    r0
     jump    z, __L9896
-    move    r0, __W3854+1
+    move    r0, __W3859+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106373,7 +106373,7 @@ __L9896:
     add     sp, 1
     test    r0
     jump    z, __L9898
-    move    r0, __W3855+1
+    move    r0, __W3860+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106405,22 +106405,22 @@ __L9902:
 .source "src/codegen.c", 514
     load    r0, sf[0]
     push    r0
-    move    r0, __W3856+1
+    move    r0, __W3861+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 515
-    move    r0, __W3857+1
+    move    r0, __W3862+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 516
-    move    r0, __W3858+1
+    move    r0, __W3863+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 517
-    move    r0, __W3859+1
+    move    r0, __W3864+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106470,7 +106470,7 @@ __L9911:
     return
 __L9908:
 .source "src/codegen.c", 522
-    move    r0, __W3860+1
+    move    r0, __W3865+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106483,10 +106483,10 @@ __L9908:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L9912
-    move    r0, __W3861+1
+    move    r0, __W3866+1
     jump    __L9913
 __L9912:
-    move    r0, __W3862+1
+    move    r0, __W3867+1
 __L9913:
     push    r0
     call    __F682_rt_call
@@ -106509,17 +106509,17 @@ __L9904:
     test    r0
     jump    z, __L9916
 .source "src/codegen.c", 529
-    move    r0, __W3863+1
+    move    r0, __W3868+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 530
-    move    r0, __W3864+1
+    move    r0, __W3869+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 531
-    move    r0, __W3865+1
+    move    r0, __W3870+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106541,7 +106541,7 @@ __L9916:
     return
 __L9918:
 .source "src/codegen.c", 535
-    move    r0, __W3866+1
+    move    r0, __W3871+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106552,19 +106552,19 @@ __L9918:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3867+1
+    move    r0, __W3872+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 537
-    move    r0, __W3868+1
+    move    r0, __W3873+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 538
     move    r0, 2
     push    r0
-    move    r0, __W3869+1
+    move    r0, __W3874+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106601,7 +106601,7 @@ __L9920:
     test    r0
     jump    z, __L9924
 .source "src/codegen.c", 544
-    move    r0, __W3870+1
+    move    r0, __W3875+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106612,46 +106612,46 @@ __L9920:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3871+1
+    move    r0, __W3876+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 546
-    move    r0, __W3872+1
+    move    r0, __W3877+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 547
     move    r0, 2
     push    r0
-    move    r0, __W3873+1
+    move    r0, __W3878+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
 .source "src/codegen.c", 548
-    move    r0, __W3874+1
+    move    r0, __W3879+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 549
-    move    r0, __W3876+1
+    move    r0, __W3881+1
     push    r0
-    move    r0, __W3875+1
+    move    r0, __W3880+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen.c", 550
-    move    r0, __W3877+1
+    move    r0, __W3882+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 551
-    move    r0, __W3878+1
+    move    r0, __W3883+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 552
-    move    r0, __W3879+1
+    move    r0, __W3884+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106693,7 +106693,7 @@ __L9926:
     test    r0
     jump    z, __L9930
 .source "src/codegen.c", 558
-    move    r0, __W3880+1
+    move    r0, __W3885+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106704,19 +106704,19 @@ __L9926:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W3881+1
+    move    r0, __W3886+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 560
-    move    r0, __W3882+1
+    move    r0, __W3887+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 561
     move    r0, 2
     push    r0
-    move    r0, __W3883+1
+    move    r0, __W3888+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106751,14 +106751,14 @@ __L9935:
     test    r0
     jump    z, __L9936
 .source "src/codegen.c", 566
-    move    r0, __W3884+1
+    move    r0, __W3889+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 567
     move    r0, 1
     push    r0
-    move    r0, __W3885+1
+    move    r0, __W3890+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106766,26 +106766,26 @@ __L9935:
     return
 __L9936:
 .source "src/codegen.c", 570
-    move    r0, __W3886+1
+    move    r0, __W3891+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 571
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3887+1
+    move    r0, __W3892+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 572
-    move    r0, __W3888+1
+    move    r0, __W3893+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 573
     move    r0, 2
     push    r0
-    move    r0, __W3889+1
+    move    r0, __W3894+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106797,12 +106797,12 @@ __L9936:
     test    r0
     jump    z, __L9938
 .source "src/codegen.c", 575
-    move    r0, __W3890+1
+    move    r0, __W3895+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 576
-    move    r0, __W3891+1
+    move    r0, __W3896+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106825,14 +106825,14 @@ __L9932:
     test    r0
     jump    z, __L9942
 .source "src/codegen.c", 582
-    move    r0, __W3892+1
+    move    r0, __W3897+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 583
     move    r0, 1
     push    r0
-    move    r0, __W3893+1
+    move    r0, __W3898+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106842,12 +106842,12 @@ __L9942:
 .source "src/codegen.c", 586
     load    r0, sf[0]
     push    r0
-    move    r0, __W3894+1
+    move    r0, __W3899+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 587
-    move    r0, __W3895+1
+    move    r0, __W3900+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106859,7 +106859,7 @@ __L9942:
 .source "src/codegen.c", 589
     move    r0, 2
     push    r0
-    move    r0, __W3896+1
+    move    r0, __W3901+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -106886,7 +106886,7 @@ __L9946:
 __L9947:
     test    r0
     jump    z, __L9944
-    move    r0, __W3897+1
+    move    r0, __W3902+1
     push    r0
     load    r0, sf[5]
     push    r0
@@ -106908,30 +106908,30 @@ __L9944:
     test    r0
     jump    z, __L9950
 .source "src/codegen.c", 595
-    move    r0, __W3898+1
+    move    r0, __W3903+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 596
-    move    r0, __W3899+1
+    move    r0, __W3904+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 597
-    move    r0, __W3900+1
+    move    r0, __W3905+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L9951
 __L9950:
 .source "src/codegen.c", 598
-    move    r0, __W3901+1
+    move    r0, __W3906+1
     push    r0
     call    __F672_emit
     add     sp, 1
 __L9951:
 .source "src/codegen.c", 599
-    move    r0, __W3902+1
+    move    r0, __W3907+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -106972,21 +106972,21 @@ __L9954:
     test    r0
     jump    z, __L9958
 .source "src/codegen.c", 608
-    move    r0, __W3903+1
+    move    r0, __W3908+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 609
     move    r0, 1
     push    r0
-    move    r0, __W3904+1
+    move    r0, __W3909+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
     jump    __L9959
 __L9958:
 .source "src/codegen.c", 610
-    move    r0, __W3905+1
+    move    r0, __W3910+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107065,27 +107065,27 @@ __L9952:
 .source "src/codegen.c", 616
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3906+1
+    move    r0, __W3911+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 617
-    move    r0, __W3907+1
+    move    r0, __W3912+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 618
-    move    r0, __W3908+1
+    move    r0, __W3913+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 619
-    move    r0, __W3909+1
+    move    r0, __W3914+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 620
-    move    r0, __W3910+1
+    move    r0, __W3915+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107110,25 +107110,25 @@ __L9970:
     jump    __L9974
 .source "src/codegen.c", 626
 __L9975:
-    move    r0, __W3911+1
+    move    r0, __W3916+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L9974
 .source "src/codegen.c", 627
 __L9976:
-    move    r0, __W3912+1
+    move    r0, __W3917+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L9974
 .source "src/codegen.c", 628
 __L9977:
-    move    r0, __W3913+1
+    move    r0, __W3918+1
     push    r0
     call    __F672_emit
     add     sp, 1
-    move    r0, __W3914+1
+    move    r0, __W3919+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107158,14 +107158,14 @@ __L9981:
     test    r0
     jump    z, __L9978
 .source "src/codegen.c", 633
-    move    r0, __W3915+1
+    move    r0, __W3920+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 634
-    move    r0, __W3917+1
+    move    r0, __W3922+1
     push    r0
-    move    r0, __W3916+1
+    move    r0, __W3921+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -107325,14 +107325,14 @@ __F719_int_arith:
     jump    __L10000
 .source "src/codegen.c", 648
 __L10001:
-    move    r0, __W3918+1
+    move    r0, __W3923+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10000
 .source "src/codegen.c", 649
 __L10002:
-    move    r0, __W3919+1
+    move    r0, __W3924+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107348,19 +107348,19 @@ __L10003:
     test    r0
     jump    z, __L10011
 .source "src/codegen.c", 652
-    move    r0, __W3920+1
+    move    r0, __W3925+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 653
-    move    r0, __W3921+1
+    move    r0, __W3926+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 654
     move    r0, 2
     push    r0
-    move    r0, __W3922+1
+    move    r0, __W3927+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -107368,7 +107368,7 @@ __L10003:
     return
 __L10011:
 .source "src/codegen.c", 657
-    move    r0, __W3923+1
+    move    r0, __W3928+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107378,14 +107378,14 @@ __L10011:
 __L10004:
 __L10005:
 .source "src/codegen.c", 660
-    move    r0, __W3924+1
+    move    r0, __W3929+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 661
-    move    r0, __W3926+1
+    move    r0, __W3931+1
     push    r0
-    move    r0, __W3925+1
+    move    r0, __W3930+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -107403,14 +107403,14 @@ __L10005:
     call    __F674_new_label
     store   r0, sf[-1]
 .source "src/codegen.c", 665
-    move    r0, __W3927+1
+    move    r0, __W3932+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 666
     load    r0, sf[0]
     push    r0
-    move    r0, __W3928+1
+    move    r0, __W3933+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107421,31 +107421,31 @@ __L10005:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10015
-    move    r0, __W3929+1
+    move    r0, __W3934+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10016
 __L10015:
 .source "src/codegen.c", 669
-    move    r0, __W3930+1
+    move    r0, __W3935+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 670
-    move    r0, __W3931+1
+    move    r0, __W3936+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 671
-    move    r0, __W3933+1
+    move    r0, __W3938+1
     push    r0
-    move    r0, __W3932+1
+    move    r0, __W3937+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen.c", 672
-    move    r0, __W3934+1
+    move    r0, __W3939+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107453,7 +107453,7 @@ __L10016:
 .source "src/codegen.c", 674
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3935+1
+    move    r0, __W3940+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107469,19 +107469,19 @@ __L10016:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10017
-    move    r0, __W3936+1
+    move    r0, __W3941+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10018
 __L10017:
 .source "src/codegen.c", 678
-    move    r0, __W3937+1
+    move    r0, __W3942+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 679
-    move    r0, __W3938+1
+    move    r0, __W3943+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107501,19 +107501,19 @@ __L10013:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10019
-    move    r0, __W3939+1
+    move    r0, __W3944+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10020
 __L10019:
 .source "src/codegen.c", 686
-    move    r0, __W3940+1
+    move    r0, __W3945+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 687
-    move    r0, __W3941+1
+    move    r0, __W3946+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107523,7 +107523,7 @@ __L10020:
 .source "src/codegen.c", 690
 __L10006:
 __L10007:
-    move    r0, __W3942+1
+    move    r0, __W3947+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107531,14 +107531,14 @@ __L10007:
 .source "src/codegen.c", 691
 __L10008:
 __L10009:
-    move    r0, __W3943+1
+    move    r0, __W3948+1
     push    r0
     call    __F672_emit
     add     sp, 1
     return
 .source "src/codegen.c", 692
 __L10010:
-    move    r0, __W3944+1
+    move    r0, __W3949+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107578,9 +107578,9 @@ __L10023:
 __L10024:
     test    r0
     jump    z, __L10021
-    move    r0, __W3946+1
+    move    r0, __W3951+1
     push    r0
-    move    r0, __W3945+1
+    move    r0, __W3950+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -107644,34 +107644,34 @@ __L10030:
 __L10028:
     store   r0, sf[0]
 .source "src/codegen.c", 701
-    move    r0, __W3947+1
+    move    r0, __W3952+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 702
-    move    r0, __W3948+1
+    move    r0, __W3953+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 703
     load    r0, sf[0]
     push    r0
-    move    r0, __W3949+1
+    move    r0, __W3954+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 704
-    move    r0, __W3950+1
+    move    r0, __W3955+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 705
-    move    r0, __W3951+1
+    move    r0, __W3956+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 706
-    move    r0, __W3952+1
+    move    r0, __W3957+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107697,27 +107697,27 @@ __F721_cond_of:
     jump    __L10035
 .source "src/codegen.c", 711
 __L10036:
-    move    r0, __W3953+1
+    move    r0, __W3958+1
     return
 .source "src/codegen.c", 712
 __L10037:
-    move    r0, __W3954+1
+    move    r0, __W3959+1
     return
 .source "src/codegen.c", 713
 __L10038:
-    move    r0, __W3955+1
+    move    r0, __W3960+1
     return
 .source "src/codegen.c", 714
 __L10039:
-    move    r0, __W3956+1
+    move    r0, __W3961+1
     return
 .source "src/codegen.c", 715
 __L10040:
-    move    r0, __W3957+1
+    move    r0, __W3962+1
     return
 __L10035:
 .source "src/codegen.c", 717
-    move    r0, __W3958+1
+    move    r0, __W3963+1
     return
     move    r0, 0
     return
@@ -107735,7 +107735,7 @@ __F722_compare:
     test    r0
     jump    z, __L10041
 .source "src/codegen.c", 723
-    move    r0, __W3959+1
+    move    r0, __W3964+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107745,7 +107745,7 @@ __F722_compare:
     call    __F721_cond_of
     add     sp, 1
     push    r0
-    move    r0, __W3960+1
+    move    r0, __W3965+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107761,12 +107761,12 @@ __L10041:
     test    r0
     jump    z, __L10043
 .source "src/codegen.c", 728
-    move    r0, __W3961+1
+    move    r0, __W3966+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 729
-    move    r0, __W3962+1
+    move    r0, __W3967+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107782,24 +107782,24 @@ __L10045:
     move    r0, 0
 __L10046:
     push    r0
-    move    r0, __W3963+1
+    move    r0, __W3968+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 731
-    move    r0, __W3964+1
+    move    r0, __W3969+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 732
     move    r0, 3
     push    r0
-    move    r0, __W3965+1
+    move    r0, __W3970+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
 .source "src/codegen.c", 733
-    move    r0, __W3966+1
+    move    r0, __W3971+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107814,24 +107814,24 @@ __L10043:
     test    r0
     jump    z, __L10047
 .source "src/codegen.c", 735
-    move    r0, __W3967+1
+    move    r0, __W3972+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 736
-    move    r0, __W3968+1
+    move    r0, __W3973+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 737
     move    r0, 2
     push    r0
-    move    r0, __W3969+1
+    move    r0, __W3974+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
 .source "src/codegen.c", 738
-    move    r0, __W3970+1
+    move    r0, __W3975+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107851,14 +107851,14 @@ __L10047:
     call    __F674_new_label
     store   r0, sf[-1]
 .source "src/codegen.c", 742
-    move    r0, __W3971+1
+    move    r0, __W3976+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 743
     load    r0, sf[0]
     push    r0
-    move    r0, __W3972+1
+    move    r0, __W3977+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107868,14 +107868,14 @@ __L10047:
     call    __F721_cond_of
     add     sp, 1
     push    r0
-    move    r0, __W3973+1
+    move    r0, __W3978+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 745
     load    r0, sf[-1]
     push    r0
-    move    r0, __W3974+1
+    move    r0, __W3979+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107891,7 +107891,7 @@ __L10047:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10051
-    move    r0, __W3975+1
+    move    r0, __W3980+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107904,14 +107904,14 @@ __L10051:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10053
-    move    r0, __W3976+1
+    move    r0, __W3981+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10054
 __L10053:
 .source "src/codegen.c", 751
-    move    r0, __W3977+1
+    move    r0, __W3982+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107935,13 +107935,13 @@ __L10057:
 __L10058:
     test    r0
     jump    z, __L10055
-    move    r0, __W3979+1
+    move    r0, __W3984+1
     jump    __L10056
 __L10055:
-    move    r0, __W3980+1
+    move    r0, __W3985+1
 __L10056:
     push    r0
-    move    r0, __W3978+1
+    move    r0, __W3983+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -107957,7 +107957,7 @@ __L10052:
     jump    __L10050
 __L10049:
 .source "src/codegen.c", 756
-    move    r0, __W3981+1
+    move    r0, __W3986+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -107970,7 +107970,7 @@ __L10044:
     call    __F721_cond_of
     add     sp, 1
     push    r0
-    move    r0, __W3982+1
+    move    r0, __W3987+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108009,7 +108009,7 @@ __L10059:
     load    r1, sf[0]
     sub     r0, r1
     push    r0
-    move    r0, __W3983+1
+    move    r0, __W3988+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108018,7 +108018,7 @@ __L10059:
     load    r1, sf[0]
     sub     r0, r1
     push    r0
-    move    r0, __W3984+1
+    move    r0, __W3989+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108032,12 +108032,12 @@ __L10061:
     test    r0
     jump    z, __L10063
 .source "src/codegen.c", 768
-    move    r0, __W3985+1
+    move    r0, __W3990+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 769
-    move    r0, __W3986+1
+    move    r0, __W3991+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108050,7 +108050,7 @@ __L10063:
     move    r1, 1
     sub     r0, r1
     push    r0
-    move    r0, __W3987+1
+    move    r0, __W3992+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108107,7 +108107,7 @@ __L10068:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 779
-    move    r0, __W3988+1
+    move    r0, __W3993+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108120,13 +108120,13 @@ __L10068:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10069
-    move    r0, __W3990+1
+    move    r0, __W3995+1
     jump    __L10070
 __L10069:
-    move    r0, __W3991+1
+    move    r0, __W3996+1
 __L10070:
     push    r0
-    move    r0, __W3989+1
+    move    r0, __W3994+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -108160,7 +108160,7 @@ __L10065:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 787
-    move    r0, __W3992+1
+    move    r0, __W3997+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108172,7 +108172,7 @@ __L10065:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 789
-    move    r0, __W3993+1
+    move    r0, __W3998+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108188,19 +108188,19 @@ __L10073:
     move    r0, 0
 __L10074:
     push    r0
-    move    r0, __W3994+1
+    move    r0, __W3999+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 791
-    move    r0, __W3995+1
+    move    r0, __W4000+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 792
     move    r0, 3
     push    r0
-    move    r0, __W3996+1
+    move    r0, __W4001+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -108238,19 +108238,19 @@ __L10071:
     test    r0
     jump    z, __L10075
 .source "src/codegen.c", 799
-    move    r0, __W3997+1
+    move    r0, __W4002+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 800
-    move    r0, __W3998+1
+    move    r0, __W4003+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10076
 __L10075:
 .source "src/codegen.c", 802
-    move    r0, __W3999+1
+    move    r0, __W4004+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108261,14 +108261,14 @@ __L10075:
     add     sp, 1
     test    r0
     jump    z, __L10077
-    move    r0, __W4000+1
+    move    r0, __W4005+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10078
 __L10077:
 .source "src/codegen.c", 804
-    move    r0, __W4001+1
+    move    r0, __W4006+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108323,7 +108323,7 @@ __L10085:
 __L10086:
 __L10087:
 .source "src/codegen.c", 811
-    move    r0, __W4002+1
+    move    r0, __W4007+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108334,13 +108334,13 @@ __L10087:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10093
-    move    r0, __W4004+1
+    move    r0, __W4009+1
     jump    __L10094
 __L10093:
-    move    r0, __W4005+1
+    move    r0, __W4010+1
 __L10094:
     push    r0
-    move    r0, __W4003+1
+    move    r0, __W4008+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108349,19 +108349,19 @@ __L10094:
 .source "src/codegen.c", 814
 __L10088:
 .source "src/codegen.c", 815
-    move    r0, __W4006+1
+    move    r0, __W4011+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 816
-    move    r0, __W4007+1
+    move    r0, __W4012+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 817
     move    r0, 2
     push    r0
-    move    r0, __W4008+1
+    move    r0, __W4013+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -108378,19 +108378,19 @@ __L10089:
     test    r0
     jump    z, __L10095
 .source "src/codegen.c", 821
-    move    r0, __W4009+1
+    move    r0, __W4014+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 822
-    move    r0, __W4010+1
+    move    r0, __W4015+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 823
     move    r0, 2
     push    r0
-    move    r0, __W4011+1
+    move    r0, __W4016+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -108410,7 +108410,7 @@ __L10091:
     move    r1, 1
     sub     r0, r1
     push    r0
-    move    r0, __W4012+1
+    move    r0, __W4017+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108421,7 +108421,7 @@ __L10091:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10097
-    move    r0, __W4013+1
+    move    r0, __W4018+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108434,10 +108434,10 @@ __L10097:
     add     sp, 1
     test    r0
     jump    z, __L10099
-    move    r0, __W4014+1
+    move    r0, __W4019+1
     jump    __L10100
 __L10099:
-    move    r0, __W4015+1
+    move    r0, __W4020+1
 __L10100:
     push    r0
     call    __F672_emit
@@ -108460,17 +108460,17 @@ __L10101:
 .source "src/codegen.c", 833
 __L10092:
 .source "src/codegen.c", 834
-    move    r0, __W4016+1
+    move    r0, __W4021+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 835
-    move    r0, __W4017+1
+    move    r0, __W4022+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 836
-    move    r0, __W4018+1
+    move    r0, __W4023+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108499,28 +108499,28 @@ __L10079:
     jump    __L10111
 .source "src/codegen.c", 841
 __L10106:
-    move    r0, __W4019+1
+    move    r0, __W4024+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10105
 .source "src/codegen.c", 842
 __L10107:
-    move    r0, __W4020+1
+    move    r0, __W4025+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10105
 .source "src/codegen.c", 843
 __L10108:
-    move    r0, __W4021+1
+    move    r0, __W4026+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10105
 .source "src/codegen.c", 844
 __L10109:
-    move    r0, __W4022+1
+    move    r0, __W4027+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108528,22 +108528,22 @@ __L10109:
 .source "src/codegen.c", 845
 __L10110:
 .source "src/codegen.c", 846
-    move    r0, __W4023+1
+    move    r0, __W4028+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 847
-    move    r0, __W4024+1
+    move    r0, __W4029+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 848
-    move    r0, __W4025+1
+    move    r0, __W4030+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 849
-    move    r0, __W4026+1
+    move    r0, __W4031+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108551,7 +108551,7 @@ __L10110:
     jump    __L10105
 .source "src/codegen.c", 851
 __L10111:
-    move    r0, __W4027+1
+    move    r0, __W4032+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -108677,7 +108677,7 @@ __L10124:
     test    r0
     jump    z, __L10126
 .source "src/codegen.c", 870
-    move    r0, __W4028+1
+    move    r0, __W4033+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108693,25 +108693,25 @@ __L10126:
     test    r0
     jump    z, __L10128
 .source "src/codegen.c", 874
-    move    r0, __W4029+1
+    move    r0, __W4034+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 875
-    move    r0, __W4030+1
+    move    r0, __W4035+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 876
-    move    r0, __W4032+1
+    move    r0, __W4037+1
     push    r0
-    move    r0, __W4031+1
+    move    r0, __W4036+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 __L10128:
 .source "src/codegen.c", 878
-    move    r0, __W4033+1
+    move    r0, __W4038+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108725,7 +108725,7 @@ __L10128:
 .source "src/codegen.c", 881
 __L10125:
 .source "src/codegen.c", 882
-    move    r0, __W4034+1
+    move    r0, __W4039+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108771,37 +108771,37 @@ __F728_cg_console_write:
     test    r0
     jump    z, __L10132
 .source "src/codegen.c", 898
-    move    r0, __W4035+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 899
-    move    r0, __W4036+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 900
-    move    r0, __W4037+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 901
-    move    r0, __W4038+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 902
-    move    r0, __W4039+1
-    push    r0
-    call    __F672_emit
-    add     sp, 1
-.source "src/codegen.c", 903
     move    r0, __W4040+1
     push    r0
     call    __F672_emit
     add     sp, 1
-.source "src/codegen.c", 904
+.source "src/codegen.c", 899
     move    r0, __W4041+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 900
+    move    r0, __W4042+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 901
+    move    r0, __W4043+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 902
+    move    r0, __W4044+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 903
+    move    r0, __W4045+1
+    push    r0
+    call    __F672_emit
+    add     sp, 1
+.source "src/codegen.c", 904
+    move    r0, __W4046+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108843,12 +108843,12 @@ __L10137:
 .source "src/codegen.c", 910
     load    r0, sf[4]
     push    r0
-    move    r0, __W4042+1
+    move    r0, __W4047+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 911
-    move    r0, __W4043+1
+    move    r0, __W4048+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108873,22 +108873,22 @@ __L10137:
 .source "src/codegen.c", 914
     load    r0, sf[-3]
     push    r0
-    move    r0, __W4044+1
+    move    r0, __W4049+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 915
-    move    r0, __W4045+1
+    move    r0, __W4050+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 916
-    move    r0, __W4046+1
+    move    r0, __W4051+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 917
-    move    r0, __W4047+1
+    move    r0, __W4052+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -108915,7 +108915,7 @@ __L10134:
     load    r0, sf[-4]
     neg     r0
     push    r0
-    move    r0, __W4048+1
+    move    r0, __W4053+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -108988,7 +108988,7 @@ __L10138:
     load    r0, sf[-6]
     neg     r0
     push    r0
-    move    r0, __W4049+1
+    move    r0, __W4054+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -109024,7 +109024,7 @@ __L10146:
     load    r0, sf[-6]
     neg     r0
     push    r0
-    move    r0, __W4050+1
+    move    r0, __W4055+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -109035,7 +109035,7 @@ __L10146:
     move    r1, 1
     sub     r0, r1
     push    r0
-    move    r0, __W4051+1
+    move    r0, __W4056+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -109051,7 +109051,7 @@ __L10144:
     load    r0, sf[-6]
     neg     r0
     push    r0
-    move    r0, __W4052+1
+    move    r0, __W4057+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -109061,17 +109061,17 @@ __L10139:
 .source "src/codegen.c", 938
     load    r0, sf[4]
     push    r0
-    move    r0, __W4053+1
+    move    r0, __W4058+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 939
-    move    r0, __W4054+1
+    move    r0, __W4059+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 940
-    move    r0, __W4055+1
+    move    r0, __W4060+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109079,22 +109079,22 @@ __L10139:
     load    r0, sf[-4]
     neg     r0
     push    r0
-    move    r0, __W4056+1
+    move    r0, __W4061+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 942
-    move    r0, __W4057+1
+    move    r0, __W4062+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 943
-    move    r0, __W4058+1
+    move    r0, __W4063+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 944
-    move    r0, __W4059+1
+    move    r0, __W4064+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109151,7 +109151,7 @@ __F729_cg_special:
     test    r0
     jump    z, __L10149
 .source "src/codegen.c", 957
-    move    r0, __W4060+1
+    move    r0, __W4065+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109167,19 +109167,19 @@ __F729_cg_special:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 959
-    move    r0, __W4061+1
+    move    r0, __W4066+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 960
-    move    r0, __W4062+1
+    move    r0, __W4067+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10150
 __L10149:
 .source "src/codegen.c", 961
-    move    r0, __W4063+1
+    move    r0, __W4068+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109189,7 +109189,7 @@ __L10150:
     move    r1, 1
     add     r0, r1
     push    r0
-    move    r0, __W4064+1
+    move    r0, __W4069+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -109197,7 +109197,7 @@ __L10150:
     return
 __L10147:
 .source "src/codegen.c", 965
-    move    r0, __W4065+1
+    move    r0, __W4070+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -109217,7 +109217,7 @@ __L10147:
     return
 __L10151:
 .source "src/codegen.c", 969
-    move    r0, __W4066+1
+    move    r0, __W4071+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -109243,7 +109243,7 @@ __L10151:
     return
 __L10153:
 .source "src/codegen.c", 973
-    move    r0, __W4067+1
+    move    r0, __W4072+1
     push    r0
     load    r0, sf[0]
     push    r0
@@ -109287,7 +109287,7 @@ __L10157:
     test    r0
     jump    z, __L10159
 .source "src/codegen.c", 978
-    move    r0, __W4068+1
+    move    r0, __W4073+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109298,22 +109298,22 @@ __L10157:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4069+1
+    move    r0, __W4074+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 980
-    move    r0, __W4070+1
+    move    r0, __W4075+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 981
-    move    r0, __W4071+1
+    move    r0, __W4076+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 982
-    move    r0, __W4072+1
+    move    r0, __W4077+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109357,14 +109357,14 @@ __L10164:
     test    r0
     jump    z, __L10161
 .source "src/codegen.c", 986
-    move    r0, __W4073+1
+    move    r0, __W4078+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 987
     move    r0, 1
     push    r0
-    move    r0, __W4074+1
+    move    r0, __W4079+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -109394,12 +109394,12 @@ __L10155:
     load    r0, r0[0]
     load    r0, r0[0]
     push    r0
-    move    r0, __W4075+1
+    move    r0, __W4080+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 995
-    move    r0, __W4076+1
+    move    r0, __W4081+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109431,14 +109431,14 @@ __L10155:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 999
-    move    r0, __W4077+1
+    move    r0, __W4082+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1000
     move    r0, 3
     push    r0
-    move    r0, __W4078+1
+    move    r0, __W4083+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -109502,7 +109502,7 @@ __L10171:
     return
 .source "src/codegen.c", 1011
 __L10172:
-    move    r0, __W4079+1
+    move    r0, __W4084+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109517,14 +109517,14 @@ __L10173:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1014
-    move    r0, __W4080+1
+    move    r0, __W4085+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1015
     move    r0, 1
     push    r0
-    move    r0, __W4081+1
+    move    r0, __W4086+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -109540,14 +109540,14 @@ __L10174:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1019
-    move    r0, __W4082+1
+    move    r0, __W4087+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1020
     move    r0, 1
     push    r0
-    move    r0, __W4083+1
+    move    r0, __W4088+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -109555,7 +109555,7 @@ __L10174:
     return
 __L10169:
 .source "src/codegen.c", 1023
-    move    r0, __W4084+1
+    move    r0, __W4089+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -109728,14 +109728,14 @@ __L10190:
     test    r0
     jump    z, __L10187
 .source "src/codegen.c", 1041
-    move    r0, __W4085+1
+    move    r0, __W4090+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1042
-    move    r0, __W4087+1
+    move    r0, __W4092+1
     push    r0
-    move    r0, __W4086+1
+    move    r0, __W4091+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -109869,10 +109869,10 @@ __L10200:
     add     sp, 1
     test    r0
     jump    z, __L10204
-    move    r0, __W4088+1
+    move    r0, __W4093+1
     jump    __L10205
 __L10204:
-    move    r0, __W4089+1
+    move    r0, __W4094+1
 __L10205:
     push    r0
     call    __F672_emit
@@ -109881,13 +109881,13 @@ __L10205:
     load    r0, sf[-7]
     neg     r0
     push    r0
-    move    r0, __W4090+1
+    move    r0, __W4095+1
     push    r0
     call    __F672_emit
     add     sp, 2
 __L10201:
 .source "src/codegen.c", 1061
-    move    r0, __W4091+1
+    move    r0, __W4096+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -109982,12 +109982,12 @@ __L10209:
     move    r1, 1
     add     r0, r1
     push    r0
-    move    r0, __W4092+1
+    move    r0, __W4097+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1076
-    move    r0, __W4093+1
+    move    r0, __W4098+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110005,7 +110005,7 @@ __L10210:
 .source "src/codegen.c", 1080
     add     r0, sf, -72
     push    r0
-    move    r0, __W4094+1
+    move    r0, __W4099+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110015,7 +110015,7 @@ __L10210:
     jump    z, __L10212
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4095+1
+    move    r0, __W4100+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110065,12 +110065,12 @@ __L10217:
 .source "src/codegen.c", 1084
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4096+1
+    move    r0, __W4101+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1085
-    move    r0, __W4097+1
+    move    r0, __W4102+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110081,19 +110081,19 @@ __L10217:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4098+1
+    move    r0, __W4103+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1087
-    move    r0, __W4099+1
+    move    r0, __W4104+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1088
     move    r0, 2
     push    r0
-    move    r0, __W4100+1
+    move    r0, __W4105+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -110102,12 +110102,12 @@ __L10217:
     add     r0, 45
     load    r0, r0[0]
     push    r0
-    move    r0, __W4101+1
+    move    r0, __W4106+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1090
-    move    r0, __W4102+1
+    move    r0, __W4107+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110117,7 +110117,7 @@ __L10217:
     jump    z, __L10220
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4103+1
+    move    r0, __W4108+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110197,17 +110197,17 @@ __L10225:
 .source "src/codegen.c", 1094
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4104+1
+    move    r0, __W4109+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1095
-    move    r0, __W4105+1
+    move    r0, __W4110+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1096
-    move    r0, __W4106+1
+    move    r0, __W4111+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110216,12 +110216,12 @@ __L10225:
     add     r0, 45
     load    r0, r0[0]
     push    r0
-    move    r0, __W4107+1
+    move    r0, __W4112+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1098
-    move    r0, __W4108+1
+    move    r0, __W4113+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110231,7 +110231,7 @@ __L10225:
     jump    z, __L10232
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4109+1
+    move    r0, __W4114+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110244,7 +110244,7 @@ __L10222:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4110+1
+    move    r0, __W4115+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110254,7 +110254,7 @@ __L10222:
     jump    z, __L10234
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4111+1
+    move    r0, __W4116+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110318,10 +110318,10 @@ __L10240:
     add     sp, 1
     test    r0
     jump    z, __L10243
-    move    r0, __W4112+1
+    move    r0, __W4117+1
     jump    __L10244
 __L10243:
-    move    r0, __W4113+1
+    move    r0, __W4118+1
 __L10244:
     push    r0
     call    __F672_emit
@@ -110377,7 +110377,7 @@ __L10245:
     load    r0, sf[-78]
     neg     r0
     push    r0
-    move    r0, __W4114+1
+    move    r0, __W4119+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110392,7 +110392,7 @@ __L10245:
     load    r0, sf[-78]
     neg     r0
     push    r0
-    move    r0, __W4115+1
+    move    r0, __W4120+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110407,10 +110407,10 @@ __L10245:
     add     sp, 1
     test    r0
     jump    z, __L10247
-    move    r0, __W4116+1
+    move    r0, __W4121+1
     jump    __L10248
 __L10247:
-    move    r0, __W4117+1
+    move    r0, __W4122+1
 __L10248:
     push    r0
     call    __F672_emit
@@ -110436,10 +110436,10 @@ __L10246:
     add     sp, 1
     test    r0
     jump    z, __L10249
-    move    r0, __W4118+1
+    move    r0, __W4123+1
     jump    __L10250
 __L10249:
-    move    r0, __W4119+1
+    move    r0, __W4124+1
 __L10250:
     push    r0
     call    __F672_emit
@@ -110528,32 +110528,32 @@ __F733_cg_dlgnew:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4120+1
+    move    r0, __W4125+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1141
-    move    r0, __W4121+1
+    move    r0, __W4126+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1142
-    move    r0, __W4122+1
+    move    r0, __W4127+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1143
-    move    r0, __W4123+1
+    move    r0, __W4128+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1144
-    move    r0, __W4124+1
+    move    r0, __W4129+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1145
-    move    r0, __W4125+1
+    move    r0, __W4130+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110561,7 +110561,7 @@ __F733_cg_dlgnew:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4126+1
+    move    r0, __W4131+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110601,12 +110601,12 @@ __L10262:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4127+1
+    move    r0, __W4132+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1152
-    move    r0, __W4128+1
+    move    r0, __W4133+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110616,12 +110616,12 @@ __L10262:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4129+1
+    move    r0, __W4134+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1154
-    move    r0, __W4130+1
+    move    r0, __W4135+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110643,12 +110643,12 @@ __L10260:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4131+1
+    move    r0, __W4136+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1157
-    move    r0, __W4132+1
+    move    r0, __W4137+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110677,30 +110677,30 @@ __L10264:
     test    r0
     jump    z, __L10266
 .source "src/codegen.c", 1162
-    move    r0, __W4133+1
+    move    r0, __W4138+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1163
-    move    r0, __W4134+1
+    move    r0, __W4139+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1164
-    move    r0, __W4135+1
+    move    r0, __W4140+1
     push    r0
     call    __F672_emit
     add     sp, 1
 __L10266:
 .source "src/codegen.c", 1166
-    move    r0, __W4136+1
+    move    r0, __W4141+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1167
-    move    r0, __W4138+1
+    move    r0, __W4143+1
     push    r0
-    move    r0, __W4137+1
+    move    r0, __W4142+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -110708,12 +110708,12 @@ __L10266:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4139+1
+    move    r0, __W4144+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1169
-    move    r0, __W4140+1
+    move    r0, __W4145+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110730,7 +110730,7 @@ __L10266:
     test    r0
     jump    z, __L10268
 .source "src/codegen.c", 1171
-    move    r0, __W4141+1
+    move    r0, __W4146+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110741,19 +110741,19 @@ __L10266:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4142+1
+    move    r0, __W4147+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1173
-    move    r0, __W4143+1
+    move    r0, __W4148+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1174
     move    r0, 2
     push    r0
-    move    r0, __W4144+1
+    move    r0, __W4149+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -110762,7 +110762,7 @@ __L10266:
     add     r0, 45
     load    r0, r0[0]
     push    r0
-    move    r0, __W4145+1
+    move    r0, __W4150+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110823,12 +110823,12 @@ __L10273:
     test    r0
     jump    z, __L10270
 .source "src/codegen.c", 1177
-    move    r0, __W4146+1
+    move    r0, __W4151+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1178
-    move    r0, __W4147+1
+    move    r0, __W4152+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110837,7 +110837,7 @@ __L10273:
     add     r0, 45
     load    r0, r0[0]
     push    r0
-    move    r0, __W4148+1
+    move    r0, __W4153+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110849,7 +110849,7 @@ __L10270:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4149+1
+    move    r0, __W4154+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110859,12 +110859,12 @@ __L10269:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4150+1
+    move    r0, __W4155+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1182
-    move    r0, __W4151+1
+    move    r0, __W4156+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -110874,7 +110874,7 @@ __L10261:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4152+1
+    move    r0, __W4157+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -110920,14 +110920,14 @@ __F727_cg_invoke:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1194
-    move    r0, __W4153+1
+    move    r0, __W4158+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1195
-    move    r0, __W4155+1
+    move    r0, __W4160+1
     push    r0
-    move    r0, __W4154+1
+    move    r0, __W4159+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -110935,7 +110935,7 @@ __F727_cg_invoke:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4156+1
+    move    r0, __W4161+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111059,10 +111059,10 @@ __L10283:
     add     sp, 1
     test    r0
     jump    z, __L10291
-    move    r0, __W4157+1
+    move    r0, __W4162+1
     jump    __L10292
 __L10291:
-    move    r0, __W4158+1
+    move    r0, __W4163+1
 __L10292:
     push    r0
     call    __F672_emit
@@ -111071,7 +111071,7 @@ __L10292:
     load    r0, sf[-6]
     neg     r0
     push    r0
-    move    r0, __W4159+1
+    move    r0, __W4164+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111096,12 +111096,12 @@ __L10289:
     test    r0
     jump    z, __L10293
 .source "src/codegen.c", 1209
-    move    r0, __W4160+1
+    move    r0, __W4165+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1210
-    move    r0, __W4161+1
+    move    r0, __W4166+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111115,7 +111115,7 @@ __L10284:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4162+1
+    move    r0, __W4167+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111136,17 +111136,17 @@ __L10280:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4163+1
+    move    r0, __W4168+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1217
-    move    r0, __W4164+1
+    move    r0, __W4169+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1218
-    move    r0, __W4165+1
+    move    r0, __W4170+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111172,12 +111172,12 @@ __L10299:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4166+1
+    move    r0, __W4171+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1221
-    move    r0, __W4167+1
+    move    r0, __W4172+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111193,17 +111193,17 @@ __L10297:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4168+1
+    move    r0, __W4173+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1224
-    move    r0, __W4169+1
+    move    r0, __W4174+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1225
-    move    r0, __W4170+1
+    move    r0, __W4175+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111212,7 +111212,7 @@ __L10297:
     move    r1, 1
     add     r0, r1
     push    r0
-    move    r0, __W4171+1
+    move    r0, __W4176+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111220,12 +111220,12 @@ __L10297:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4172+1
+    move    r0, __W4177+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1228
-    move    r0, __W4173+1
+    move    r0, __W4178+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111233,19 +111233,19 @@ __L10297:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4174+1
+    move    r0, __W4179+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1230
-    move    r0, __W4175+1
+    move    r0, __W4180+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1231
     load    r0, sf[-3]
     push    r0
-    move    r0, __W4176+1
+    move    r0, __W4181+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111381,12 +111381,12 @@ __L10311:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4177+1
+    move    r0, __W4182+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1250
-    move    r0, __W4178+1
+    move    r0, __W4183+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111404,22 +111404,22 @@ __L10313:
     move    r0, 1
 __L10314:
     push    r0
-    move    r0, __W4179+1
+    move    r0, __W4184+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1252
-    move    r0, __W4180+1
+    move    r0, __W4185+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1253
-    move    r0, __W4181+1
+    move    r0, __W4186+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1254
-    move    r0, __W4182+1
+    move    r0, __W4187+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111428,7 +111428,7 @@ __L10312:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4183+1
+    move    r0, __W4188+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111439,7 +111439,7 @@ __L10312:
     test    r0
     jump    z, __L10315
 .source "src/codegen.c", 1259
-    move    r0, __W4184+1
+    move    r0, __W4189+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111541,7 +111541,7 @@ __L10319:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4185+1
+    move    r0, __W4190+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111554,7 +111554,7 @@ __L10319:
     move    r1, 1
     add     r0, r1
     push    r0
-    move    r0, __W4186+1
+    move    r0, __W4191+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111687,7 +111687,7 @@ __L10339:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4187+1
+    move    r0, __W4192+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111704,10 +111704,10 @@ __L10339:
     add     sp, 1
     test    r0
     jump    z, __L10342
-    move    r0, __W4188+1
+    move    r0, __W4193+1
     jump    __L10343
 __L10342:
-    move    r0, __W4189+1
+    move    r0, __W4194+1
 __L10343:
     push    r0
     call    __F672_emit
@@ -111725,12 +111725,12 @@ __L10340:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4190+1
+    move    r0, __W4195+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1290
-    move    r0, __W4191+1
+    move    r0, __W4196+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111747,12 +111747,12 @@ __L10340:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4192+1
+    move    r0, __W4197+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1293
-    move    r0, __W4193+1
+    move    r0, __W4198+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111770,7 +111770,7 @@ __L10333:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4194+1
+    move    r0, __W4199+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -111789,22 +111789,22 @@ __F726_cg_new_array_of:
     call    __F705_array_tag
     add     sp, 1
     push    r0
-    move    r0, __W4195+1
+    move    r0, __W4200+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1306
-    move    r0, __W4196+1
+    move    r0, __W4201+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1307
-    move    r0, __W4197+1
+    move    r0, __W4202+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1308
-    move    r0, __W4198+1
+    move    r0, __W4203+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -111813,19 +111813,19 @@ __F726_cg_new_array_of:
     move    r1, 1
     sub     r0, r1
     push    r0
-    move    r0, __W4199+1
+    move    r0, __W4204+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1310
-    move    r0, __W4200+1
+    move    r0, __W4205+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1311
     move    r0, 3
     push    r0
-    move    r0, __W4201+1
+    move    r0, __W4206+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -112000,7 +112000,7 @@ __L10361:
     load    r0, sf[6]
     neg     r0
     push    r0
-    move    r0, __W4202+1
+    move    r0, __W4207+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112024,10 +112024,10 @@ __L10361:
     add     sp, 1
     test    r0
     jump    z, __L10365
-    move    r0, __W4203+1
+    move    r0, __W4208+1
     jump    __L10366
 __L10365:
-    move    r0, __W4204+1
+    move    r0, __W4209+1
 __L10366:
     push    r0
     call    __F672_emit
@@ -112059,24 +112059,24 @@ __F737_cg_array:
     call    __F705_array_tag
     add     sp, 1
     push    r0
-    move    r0, __W4205+1
+    move    r0, __W4210+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1344
-    move    r0, __W4206+1
+    move    r0, __W4211+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1345
     load    r0, sf[0]
     push    r0
-    move    r0, __W4207+1
+    move    r0, __W4212+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1346
-    move    r0, __W4208+1
+    move    r0, __W4213+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112109,7 +112109,7 @@ __L10373:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1350
-    move    r0, __W4209+1
+    move    r0, __W4214+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112165,7 +112165,7 @@ __L10378:
     move    r1, 1
     sub     r0, r1
     push    r0
-    move    r0, __W4210+1
+    move    r0, __W4215+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112187,7 +112187,7 @@ __L10368:
     move    r1, 2
     add     r0, r1
     push    r0
-    move    r0, __W4211+1
+    move    r0, __W4216+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -112202,7 +112202,7 @@ __L10368:
     test    r0
     jump    z, __L10379
 .source "src/codegen.c", 1361
-    move    r0, __W4212+1
+    move    r0, __W4217+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112215,37 +112215,37 @@ __L10368:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4213+1
+    move    r0, __W4218+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1363
-    move    r0, __W4214+1
+    move    r0, __W4219+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1364
-    move    r0, __W4215+1
+    move    r0, __W4220+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1365
-    move    r0, __W4216+1
+    move    r0, __W4221+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1366
-    move    r0, __W4217+1
+    move    r0, __W4222+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1367
-    move    r0, __W4218+1
+    move    r0, __W4223+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1368
-    move    r0, __W4219+1
+    move    r0, __W4224+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112277,7 +112277,7 @@ __L10384:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4220+1
+    move    r0, __W4225+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112300,7 +112300,7 @@ __L10384:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4221+1
+    move    r0, __W4226+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112367,7 +112367,7 @@ __L10389:
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4222+1
+    move    r0, __W4227+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112407,7 +112407,7 @@ __L10395:
     call    __F7_sb_init
     add     sp, 1
 .source "src/codegen.c", 1394
-    move    r0, __W4223+1
+    move    r0, __W4228+1
     push    r0
     add     r0, sf, -7
     push    r0
@@ -112425,7 +112425,7 @@ __L10395:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W4224+1
+    move    r0, __W4229+1
     push    r0
     add     r0, sf, -7
     push    r0
@@ -112481,7 +112481,7 @@ __L10398:
     load    r0, sf[-8]
     neg     r0
     push    r0
-    move    r0, __W4225+1
+    move    r0, __W4230+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112508,17 +112508,17 @@ __L10398:
     load    r0, sf[-8]
     neg     r0
     push    r0
-    move    r0, __W4226+1
+    move    r0, __W4231+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1406
-    move    r0, __W4227+1
+    move    r0, __W4232+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1407
-    move    r0, __W4228+1
+    move    r0, __W4233+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112529,22 +112529,22 @@ __L10398:
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4229+1
+    move    r0, __W4234+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1409
-    move    r0, __W4230+1
+    move    r0, __W4235+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1410
-    move    r0, __W4231+1
+    move    r0, __W4236+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1411
-    move    r0, __W4232+1
+    move    r0, __W4237+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112580,14 +112580,14 @@ __L10392:
     call    __F718_cg_convert
     add     sp, 3
 .source "src/codegen.c", 1418
-    move    r0, __W4233+1
+    move    r0, __W4238+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1419
     move    r0, 1
     push    r0
-    move    r0, __W4234+1
+    move    r0, __W4239+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -112602,7 +112602,7 @@ __L10391:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4235+1
+    move    r0, __W4240+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112612,7 +112612,7 @@ __L10391:
     jump    __L10403
 __L10402:
 .source "src/codegen.c", 1427
-    move    r0, __W4236+1
+    move    r0, __W4241+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112620,22 +112620,22 @@ __L10402:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4237+1
+    move    r0, __W4242+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1429
-    move    r0, __W4238+1
+    move    r0, __W4243+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1430
-    move    r0, __W4239+1
+    move    r0, __W4244+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1431
-    move    r0, __W4240+1
+    move    r0, __W4245+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112643,7 +112643,7 @@ __L10402:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4241+1
+    move    r0, __W4246+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112660,12 +112660,12 @@ __L10387:
     load    r0, sf[-2]
     test    r0
     jump    z, __L10404
-    move    r0, __W4243+1
+    move    r0, __W4248+1
     push    r0
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4242+1
+    move    r0, __W4247+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112675,7 +112675,7 @@ __L10404:
     load    r0, sf[-1]
     neg     r0
     push    r0
-    move    r0, __W4244+1
+    move    r0, __W4249+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112773,7 +112773,7 @@ __L10433:
     move    r0, 0
 __L10434:
     push    r0
-    move    r0, __W4245+1
+    move    r0, __W4250+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112786,7 +112786,7 @@ __L10409:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W4246+1
+    move    r0, __W4251+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112815,7 +112815,7 @@ __L10411:
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4247+1
+    move    r0, __W4252+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -112844,7 +112844,7 @@ __L10412:
     return
 __L10435:
 .source "src/codegen.c", 1464
-    move    r0, __W4248+1
+    move    r0, __W4253+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112857,7 +112857,7 @@ __L10435:
     add     sp, 1
     test    r0
     jump    z, __L10437
-    move    r0, __W4249+1
+    move    r0, __W4254+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112897,10 +112897,10 @@ __L10415:
     add     sp, 1
     test    r0
     jump    z, __L10439
-    move    r0, __W4250+1
+    move    r0, __W4255+1
     jump    __L10440
 __L10439:
-    move    r0, __W4251+1
+    move    r0, __W4256+1
 __L10440:
     push    r0
     call    __F672_emit
@@ -112959,7 +112959,7 @@ __L10419:
     test    r0
     jump    z, __L10441
 .source "src/codegen.c", 1489
-    move    r0, __W4252+1
+    move    r0, __W4257+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -112972,19 +112972,19 @@ __L10419:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4253+1
+    move    r0, __W4258+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen.c", 1491
-    move    r0, __W4254+1
+    move    r0, __W4259+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1492
     move    r0, 2
     push    r0
-    move    r0, __W4255+1
+    move    r0, __W4260+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -113025,7 +113025,7 @@ __L10420:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1500
-    move    r0, __W4256+1
+    move    r0, __W4261+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -113042,7 +113042,7 @@ __L10420:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4257+1
+    move    r0, __W4262+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113056,7 +113056,7 @@ __L10443:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10445
-    move    r0, __W4258+1
+    move    r0, __W4263+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -113068,21 +113068,21 @@ __L10445:
     load    r0, sf[0]
     load    r0, r0[0]
     push    r0
-    move    r0, __W4259+1
+    move    r0, __W4264+1
     push    r0
     call    __F672_emit
     add     sp, 2
 __L10446:
 __L10444:
 .source "src/codegen.c", 1504
-    move    r0, __W4260+1
+    move    r0, __W4265+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1505
     move    r0, 2
     push    r0
-    move    r0, __W4261+1
+    move    r0, __W4266+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -113099,7 +113099,7 @@ __L10444:
     and     r0, r1
     test    r0
     jump    z, __L10447
-    move    r0, __W4262+1
+    move    r0, __W4267+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -113149,7 +113149,7 @@ __L10424:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1515
-    move    r0, __W4263+1
+    move    r0, __W4268+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -113165,14 +113165,14 @@ __L10424:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1517
-    move    r0, __W4264+1
+    move    r0, __W4269+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1518
     move    r0, 2
     push    r0
-    move    r0, __W4265+1
+    move    r0, __W4270+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -113193,10 +113193,10 @@ __L10449:
     add     sp, 1
     test    r0
     jump    z, __L10451
-    move    r0, __W4266+1
+    move    r0, __W4271+1
     jump    __L10452
 __L10451:
-    move    r0, __W4267+1
+    move    r0, __W4272+1
 __L10452:
     push    r0
     call    __F672_emit
@@ -113220,7 +113220,7 @@ __L10426:
     load    r0, __G714_q_slot+1
     neg     r0
     push    r0
-    move    r0, __W4268+1
+    move    r0, __W4273+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113249,10 +113249,10 @@ __L10428:
     add     sp, 1
     test    r0
     jump    z, __L10453
-    move    r0, __W4269+1
+    move    r0, __W4274+1
     jump    __L10454
 __L10453:
-    move    r0, __W4270+1
+    move    r0, __W4275+1
 __L10454:
     push    r0
     call    __F672_emit
@@ -113280,14 +113280,14 @@ __L10429:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1540
-    move    r0, __W4271+1
+    move    r0, __W4276+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1541
     load    r0, sf[-1]
     push    r0
-    move    r0, __W4272+1
+    move    r0, __W4277+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113301,7 +113301,7 @@ __L10429:
 .source "src/codegen.c", 1543
     load    r0, sf[-2]
     push    r0
-    move    r0, __W4273+1
+    move    r0, __W4278+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113327,14 +113327,14 @@ __L10455:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen.c", 1548
-    move    r0, __W4274+1
+    move    r0, __W4279+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen.c", 1549
     load    r0, sf[-2]
     push    r0
-    move    r0, __W4275+1
+    move    r0, __W4280+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113526,7 +113526,7 @@ __F748_abs_path:
 .source "src/codegen_stmt.c", 35
     add     sp, -4
 .source "src/codegen_stmt.c", 36
-    move    r0, __W4276+1
+    move    r0, __W4281+1
     push    r0
     call    __crt_getenv
     add     sp, 1
@@ -113774,7 +113774,7 @@ __L10490:
     call    __F708_cg_addr
     add     sp, 1
 .source "src/codegen_stmt.c", 74
-    move    r0, __W4277+1
+    move    r0, __W4282+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -113787,10 +113787,10 @@ __L10490:
     add     sp, 1
     test    r0
     jump    z, __L10492
-    move    r0, __W4278+1
+    move    r0, __W4283+1
     jump    __L10493
 __L10492:
-    move    r0, __W4279+1
+    move    r0, __W4284+1
 __L10493:
     push    r0
     call    __F672_emit
@@ -113804,10 +113804,10 @@ __L10493:
     add     sp, 1
     test    r0
     jump    z, __L10494
-    move    r0, __W4280+1
+    move    r0, __W4285+1
     jump    __L10495
 __L10494:
-    move    r0, __W4281+1
+    move    r0, __W4286+1
 __L10495:
     push    r0
     call    __F672_emit
@@ -113870,7 +113870,7 @@ __L10496:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4282+1
+    move    r0, __W4287+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113889,7 +113889,7 @@ __L10496:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4283+1
+    move    r0, __W4288+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -113902,10 +113902,10 @@ __L10496:
     add     sp, 1
     test    r0
     jump    z, __L10498
-    move    r0, __W4284+1
+    move    r0, __W4289+1
     jump    __L10499
 __L10498:
-    move    r0, __W4285+1
+    move    r0, __W4290+1
 __L10499:
     push    r0
     call    __F672_emit
@@ -114075,31 +114075,31 @@ __L10510:
 .source "src/codegen_stmt.c", 121
     load    r0, sf[-6]
     push    r0
-    move    r0, __W4286+1
+    move    r0, __W4291+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 122
-    move    r0, __W4287+1
+    move    r0, __W4292+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 123
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4288+1
+    move    r0, __W4293+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 124
-    move    r0, __W4289+1
+    move    r0, __W4294+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 125
     load    r0, sf[-6]
     push    r0
-    move    r0, __W4290+1
+    move    r0, __W4295+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114177,14 +114177,14 @@ __F755_jump_if:
     call    __F722_compare
     add     sp, 2
 .source "src/codegen_stmt.c", 140
-    move    r0, __W4291+1
+    move    r0, __W4296+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 141
     load    r0, sf[5]
     push    r0
-    move    r0, __W4292+1
+    move    r0, __W4297+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114273,10 +114273,10 @@ __F757_load_slot:
     add     sp, 1
     test    r0
     jump    z, __L10532
-    move    r0, __W4293+1
+    move    r0, __W4298+1
     jump    __L10533
 __L10532:
-    move    r0, __W4294+1
+    move    r0, __W4299+1
 __L10533:
     push    r0
     call    __F672_emit
@@ -114469,10 +114469,10 @@ __L10543:
     add     sp, 1
     test    r0
     jump    z, __L10546
-    move    r0, __W4295+1
+    move    r0, __W4300+1
     jump    __L10547
 __L10546:
-    move    r0, __W4296+1
+    move    r0, __W4301+1
 __L10547:
     push    r0
     call    __F672_emit
@@ -114515,10 +114515,10 @@ __L10551:
     add     sp, 1
     test    r0
     jump    z, __L10552
-    move    r0, __W4297+1
+    move    r0, __W4302+1
     jump    __L10553
 __L10552:
-    move    r0, __W4298+1
+    move    r0, __W4303+1
 __L10553:
     push    r0
     call    __F672_emit
@@ -114577,7 +114577,7 @@ __L10554:
     test    r0
     jump    z, __L10558
 .source "src/codegen_stmt.c", 189
-    move    r0, __W4299+1
+    move    r0, __W4304+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114591,29 +114591,29 @@ __L10554:
     call    __F757_load_slot
     add     sp, 3
 .source "src/codegen_stmt.c", 191
-    move    r0, __W4300+1
+    move    r0, __W4305+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 192
-    move    r0, __W4301+1
+    move    r0, __W4306+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 193
-    move    r0, __W4302+1
+    move    r0, __W4307+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 194
-    move    r0, __W4303+1
+    move    r0, __W4308+1
     push    r0
     call    __F672_emit
     add     sp, 1
     jump    __L10559
 __L10558:
 .source "src/codegen_stmt.c", 196
-    move    r0, __W4304+1
+    move    r0, __W4309+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114627,12 +114627,12 @@ __L10558:
     call    __F757_load_slot
     add     sp, 3
 .source "src/codegen_stmt.c", 198
-    move    r0, __W4305+1
+    move    r0, __W4310+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 199
-    move    r0, __W4306+1
+    move    r0, __W4311+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114640,7 +114640,7 @@ __L10559:
 .source "src/codegen_stmt.c", 201
     load    r0, sf[-9]
     push    r0
-    move    r0, __W4307+1
+    move    r0, __W4312+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114656,7 +114656,7 @@ __L10559:
 .source "src/codegen_stmt.c", 203
     load    r0, sf[-10]
     push    r0
-    move    r0, __W4308+1
+    move    r0, __W4313+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114746,7 +114746,7 @@ __L10560:
     test    r0
     jump    z, __L10564
 .source "src/codegen_stmt.c", 216
-    move    r0, __W4309+1
+    move    r0, __W4314+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114777,12 +114777,12 @@ __L10566:
     add     sp, 2
 __L10567:
 .source "src/codegen_stmt.c", 219
-    move    r0, __W4310+1
+    move    r0, __W4315+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 220
-    move    r0, __W4311+1
+    move    r0, __W4316+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114818,7 +114818,7 @@ __L10561:
     test    r0
     jump    z, __L10570
 .source "src/codegen_stmt.c", 223
-    move    r0, __W4312+1
+    move    r0, __W4317+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -114865,7 +114865,7 @@ __L10571:
 .source "src/codegen_stmt.c", 228
     load    r0, sf[-4]
     push    r0
-    move    r0, __W4313+1
+    move    r0, __W4318+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114951,14 +114951,14 @@ __F760_cg_foreach_enum:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 244
-    move    r0, __W4314+1
+    move    r0, __W4319+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 245
     load    r0, sf[-2]
     push    r0
-    move    r0, __W4315+1
+    move    r0, __W4320+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -114983,10 +114983,10 @@ __F760_cg_foreach_enum:
     add     sp, 1
     test    r0
     jump    z, __L10580
-    move    r0, __W4316+1
+    move    r0, __W4321+1
     jump    __L10581
 __L10580:
-    move    r0, __W4317+1
+    move    r0, __W4322+1
 __L10581:
     push    r0
     call    __F672_emit
@@ -115017,17 +115017,17 @@ __L10581:
     test    r0
     jump    z, __L10582
 .source "src/codegen_stmt.c", 252
-    move    r0, __W4318+1
+    move    r0, __W4323+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 253
-    move    r0, __W4319+1
+    move    r0, __W4324+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 254
-    move    r0, __W4320+1
+    move    r0, __W4325+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115055,7 +115055,7 @@ __L10582:
 .source "src/codegen_stmt.c", 260
     load    r0, sf[-1]
     push    r0
-    move    r0, __W4321+1
+    move    r0, __W4326+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115253,24 +115253,24 @@ __L10595:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4322+1
+    move    r0, __W4327+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 291
-    move    r0, __W4323+1
+    move    r0, __W4328+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 292
-    move    r0, __W4325+1
+    move    r0, __W4330+1
     push    r0
-    move    r0, __W4324+1
+    move    r0, __W4329+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
 .source "src/codegen_stmt.c", 293
-    move    r0, __W4326+1
+    move    r0, __W4331+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115278,7 +115278,7 @@ __L10595:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4327+1
+    move    r0, __W4332+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115291,7 +115291,7 @@ __L10595:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4328+1
+    move    r0, __W4333+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115299,29 +115299,29 @@ __L10595:
     load    r0, sf[-2]
     neg     r0
     push    r0
-    move    r0, __W4329+1
+    move    r0, __W4334+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 298
-    move    r0, __W4330+1
+    move    r0, __W4335+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 299
-    move    r0, __W4331+1
+    move    r0, __W4336+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 300
     load    r0, sf[-7]
     push    r0
-    move    r0, __W4332+1
+    move    r0, __W4337+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 301
-    move    r0, __W4333+1
+    move    r0, __W4338+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115353,10 +115353,10 @@ __L10597:
     add     sp, 1
     test    r0
     jump    z, __L10598
-    move    r0, __W4334+1
+    move    r0, __W4339+1
     jump    __L10599
 __L10598:
-    move    r0, __W4335+1
+    move    r0, __W4340+1
 __L10599:
     push    r0
     call    __F672_emit
@@ -115371,10 +115371,10 @@ __L10599:
     add     sp, 1
     test    r0
     jump    z, __L10600
-    move    r0, __W4336+1
+    move    r0, __W4341+1
     jump    __L10601
 __L10600:
-    move    r0, __W4337+1
+    move    r0, __W4342+1
 __L10601:
     push    r0
     call    __F672_emit
@@ -115405,17 +115405,17 @@ __L10601:
     test    r0
     jump    z, __L10602
 .source "src/codegen_stmt.c", 311
-    move    r0, __W4338+1
+    move    r0, __W4343+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 312
-    move    r0, __W4339+1
+    move    r0, __W4344+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 313
-    move    r0, __W4340+1
+    move    r0, __W4345+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115449,12 +115449,12 @@ __L10602:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4341+1
+    move    r0, __W4346+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 321
-    move    r0, __W4342+1
+    move    r0, __W4347+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115462,14 +115462,14 @@ __L10602:
     load    r0, sf[-3]
     neg     r0
     push    r0
-    move    r0, __W4343+1
+    move    r0, __W4348+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 323
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4344+1
+    move    r0, __W4349+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115534,10 +115534,10 @@ __F763_cg_select:
     add     sp, 1
     test    r0
     jump    z, __L10604
-    move    r0, __W4345+1
+    move    r0, __W4350+1
     jump    __L10605
 __L10604:
-    move    r0, __W4346+1
+    move    r0, __W4351+1
 __L10605:
     push    r0
     call    __F672_emit
@@ -115649,14 +115649,14 @@ __L10617:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 348
-    move    r0, __W4347+1
+    move    r0, __W4352+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 349
     load    r0, sf[-6]
     push    r0
-    move    r0, __W4348+1
+    move    r0, __W4353+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115674,7 +115674,7 @@ __L10615:
 .source "src/codegen_stmt.c", 352
     load    r0, sf[-7]
     push    r0
-    move    r0, __W4349+1
+    move    r0, __W4354+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115693,7 +115693,7 @@ __L10615:
 .source "src/codegen_stmt.c", 355
     load    r0, sf[-1]
     push    r0
-    move    r0, __W4350+1
+    move    r0, __W4355+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115888,7 +115888,7 @@ __F770_push_record:
 .source "src/codegen_stmt.c", 416
     load    r0, sf[4]
     push    r0
-    move    r0, __W4351+1
+    move    r0, __W4356+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115898,7 +115898,7 @@ __F770_push_record:
     add     r0, r1
     neg     r0
     push    r0
-    move    r0, __W4352+1
+    move    r0, __W4357+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115908,7 +115908,7 @@ __F770_push_record:
     add     r0, r1
     neg     r0
     push    r0
-    move    r0, __W4353+1
+    move    r0, __W4358+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115918,17 +115918,17 @@ __F770_push_record:
     add     r0, r1
     neg     r0
     push    r0
-    move    r0, __W4354+1
+    move    r0, __W4359+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 420
-    move    r0, __W4355+1
+    move    r0, __W4360+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 421
-    move    r0, __W4356+1
+    move    r0, __W4361+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115936,7 +115936,7 @@ __F770_push_record:
     load    r0, sf[0]
     neg     r0
     push    r0
-    move    r0, __W4357+1
+    move    r0, __W4362+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -115946,12 +115946,12 @@ __F770_push_record:
     add     r0, r1
     neg     r0
     push    r0
-    move    r0, __W4358+1
+    move    r0, __W4363+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 424
-    move    r0, __W4359+1
+    move    r0, __W4364+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -115968,17 +115968,17 @@ __F771_pop_record:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4360+1
+    move    r0, __W4365+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 429
-    move    r0, __W4361+1
+    move    r0, __W4366+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 430
-    move    r0, __W4362+1
+    move    r0, __W4367+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116148,7 +116148,7 @@ __L10652:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10659
-    move    r0, __W4363+1
+    move    r0, __W4368+1
     push    r0
     load    r0, sf[-2]
     load    r0, r0[0]
@@ -116178,7 +116178,7 @@ __L10657:
     load    r1, sf[-3]
     add     r0, r1
     push    r0
-    move    r0, __W4364+1
+    move    r0, __W4369+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116188,7 +116188,7 @@ __L10657:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4365+1
+    move    r0, __W4370+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116197,7 +116197,7 @@ __L10657:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W4366+1
+    move    r0, __W4371+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116215,7 +116215,7 @@ __L10637:
 .source "src/codegen_stmt.c", 453
     load    r0, sf[3]
     push    r0
-    move    r0, __W4367+1
+    move    r0, __W4372+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116246,7 +116246,7 @@ __F772_cg_try:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L10661
-    move    r0, __W4368+1
+    move    r0, __W4373+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -116355,7 +116355,7 @@ __L10661:
     pop     r1
     store   r0, r1[0]
 .source "src/codegen_stmt.c", 475
-    move    r0, __W4369+1
+    move    r0, __W4374+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116365,7 +116365,7 @@ __L10661:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4370+1
+    move    r0, __W4375+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116424,7 +116424,7 @@ __L10665:
     load    r0, sf[-3]
 __L10666:
     push    r0
-    move    r0, __W4371+1
+    move    r0, __W4376+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116439,7 +116439,7 @@ __L10666:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4372+1
+    move    r0, __W4377+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116498,7 +116498,7 @@ __L10671:
     add     r0, 5
     load    r0, r0[0]
     push    r0
-    move    r0, __W4373+1
+    move    r0, __W4378+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -116516,7 +116516,7 @@ __L10671:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4374+1
+    move    r0, __W4379+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -116539,12 +116539,12 @@ __L10675:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4375+1
+    move    r0, __W4380+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 495
-    move    r0, __W4376+1
+    move    r0, __W4381+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116557,31 +116557,31 @@ __L10675:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4377+1
+    move    r0, __W4382+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 497
-    move    r0, __W4378+1
+    move    r0, __W4383+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 498
     move    r0, 2
     push    r0
-    move    r0, __W4379+1
+    move    r0, __W4384+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
 .source "src/codegen_stmt.c", 499
-    move    r0, __W4380+1
+    move    r0, __W4385+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 500
     load    r0, sf[-9]
     push    r0
-    move    r0, __W4381+1
+    move    r0, __W4386+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116598,7 +116598,7 @@ __L10672:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4382+1
+    move    r0, __W4387+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116624,14 +116624,14 @@ __L10676:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 508
-    move    r0, __W4383+1
+    move    r0, __W4388+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 509
     load    r0, sf[-9]
     push    r0
-    move    r0, __W4384+1
+    move    r0, __W4389+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116689,7 +116689,7 @@ __L10684:
     load    r0, sf[-3]
 __L10685:
     push    r0
-    move    r0, __W4385+1
+    move    r0, __W4390+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116712,7 +116712,7 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4386+1
+    move    r0, __W4391+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116728,12 +116728,12 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4387+1
+    move    r0, __W4392+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 523
-    move    r0, __W4388+1
+    move    r0, __W4393+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116743,7 +116743,7 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4389+1
+    move    r0, __W4394+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116752,7 +116752,7 @@ __L10669:
     add     r0, 7
     load    r0, r0[0]
     push    r0
-    move    r0, __W4390+1
+    move    r0, __W4395+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116767,12 +116767,12 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4391+1
+    move    r0, __W4396+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 529
-    move    r0, __W4392+1
+    move    r0, __W4397+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116782,7 +116782,7 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4393+1
+    move    r0, __W4398+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116813,12 +116813,12 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4394+1
+    move    r0, __W4399+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 536
-    move    r0, __W4395+1
+    move    r0, __W4400+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116826,7 +116826,7 @@ __L10669:
     call    __F674_new_label
     store   r0, sf[-2]
     push    r0
-    move    r0, __W4396+1
+    move    r0, __W4401+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116836,12 +116836,12 @@ __L10669:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4397+1
+    move    r0, __W4402+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 539
-    move    r0, __W4398+1
+    move    r0, __W4403+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -116917,7 +116917,7 @@ __L10697:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4399+1
+    move    r0, __W4404+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116926,14 +116926,14 @@ __L10697:
     load    r1, sf[-5]
     add     r0, r1
     push    r0
-    move    r0, __W4400+1
+    move    r0, __W4405+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 549
     load    r0, sf[-75]
     push    r0
-    move    r0, __W4401+1
+    move    r0, __W4406+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -116966,7 +116966,7 @@ __L10695:
     jump    __L10687
 __L10686:
 .source "src/codegen_stmt.c", 555
-    move    r0, __W4402+1
+    move    r0, __W4407+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -117020,14 +117020,14 @@ __F773_cg_throw:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 564
-    move    r0, __W4403+1
+    move    r0, __W4408+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 565
-    move    r0, __W4405+1
+    move    r0, __W4410+1
     push    r0
-    move    r0, __W4404+1
+    move    r0, __W4409+1
     push    r0
     call    __F683_rt_throw_jump
     add     sp, 2
@@ -117037,13 +117037,13 @@ __L10700:
     load    r0, __G768_cur_exc+1
     neg     r0
     push    r0
-    move    r0, __W4406+1
+    move    r0, __W4411+1
     push    r0
     call    __F672_emit
     add     sp, 2
 __L10701:
 .source "src/codegen_stmt.c", 567
-    move    r0, __W4407+1
+    move    r0, __W4412+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -117352,14 +117352,14 @@ __F775_cg_cond_jump:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 603
-    move    r0, __W4408+1
+    move    r0, __W4413+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 604
     load    r0, sf[4]
     push    r0
-    move    r0, __W4409+1
+    move    r0, __W4414+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -117517,7 +117517,7 @@ __L10742:
 .source "src/codegen_stmt.c", 626
     load    r0, sf[-1]
     push    r0
-    move    r0, __W4410+1
+    move    r0, __W4415+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -117590,7 +117590,7 @@ __L10768:
 .source "src/codegen_stmt.c", 635
     load    r0, sf[-1]
     push    r0
-    move    r0, __W4411+1
+    move    r0, __W4416+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -117694,7 +117694,7 @@ __L10744:
 .source "src/codegen_stmt.c", 652
     load    r0, sf[-4]
     push    r0
-    move    r0, __W4412+1
+    move    r0, __W4417+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -117768,7 +117768,7 @@ __L10745:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 665
-    move    r0, __W4413+1
+    move    r0, __W4418+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -117787,13 +117787,13 @@ __L10745:
     and     r0, r1
     test    r0
     jump    z, __L10773
-    move    r0, __W4415+1
+    move    r0, __W4420+1
     jump    __L10774
 __L10773:
-    move    r0, __W4416+1
+    move    r0, __W4421+1
 __L10774:
     push    r0
-    move    r0, __W4414+1
+    move    r0, __W4419+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -117838,7 +117838,7 @@ __L10771:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 673
-    move    r0, __W4417+1
+    move    r0, __W4422+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -117857,13 +117857,13 @@ __L10771:
     and     r0, r1
     test    r0
     jump    z, __L10777
-    move    r0, __W4419+1
+    move    r0, __W4424+1
     jump    __L10778
 __L10777:
-    move    r0, __W4420+1
+    move    r0, __W4425+1
 __L10778:
     push    r0
-    move    r0, __W4418+1
+    move    r0, __W4423+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -117872,7 +117872,7 @@ __L10775:
 .source "src/codegen_stmt.c", 675
     load    r0, sf[-6]
     push    r0
-    move    r0, __W4421+1
+    move    r0, __W4426+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -118053,7 +118053,7 @@ __L10755:
 __L10756:
 __L10757:
 .source "src/codegen_stmt.c", 705
-    move    r0, __W4422+1
+    move    r0, __W4427+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118121,13 +118121,13 @@ __L10791:
     jump    __L10793
 __L10792:
 .source "src/codegen_stmt.c", 712
-    move    r0, __W4423+1
+    move    r0, __W4428+1
     push    r0
     call    __F672_emit
     add     sp, 1
 __L10793:
 .source "src/codegen_stmt.c", 713
-    move    r0, __W4424+1
+    move    r0, __W4429+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118150,12 +118150,12 @@ __L10794:
     move    r0, 0
 __L10795:
     push    r0
-    move    r0, __W4425+1
+    move    r0, __W4430+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 715
-    move    r0, __W4426+1
+    move    r0, __W4431+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118167,24 +118167,24 @@ __L10795:
     call    __F705_array_tag
     add     sp, 1
     push    r0
-    move    r0, __W4427+1
+    move    r0, __W4432+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 717
-    move    r0, __W4428+1
+    move    r0, __W4433+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 718
     load    r0, sf[-11]
     push    r0
-    move    r0, __W4429+1
+    move    r0, __W4434+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 719
-    move    r0, __W4430+1
+    move    r0, __W4435+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118215,7 +118215,7 @@ __L10800:
     call    __F689_cg_expr
     add     sp, 1
 .source "src/codegen_stmt.c", 722
-    move    r0, __W4431+1
+    move    r0, __W4436+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118232,7 +118232,7 @@ __L10798:
     load    r1, sf[-11]
     add     r0, r1
     push    r0
-    move    r0, __W4432+1
+    move    r0, __W4437+1
     push    r0
     call    __F682_rt_call
     add     sp, 2
@@ -118249,7 +118249,7 @@ __L10798:
     test    r0
     jump    z, __L10801
 .source "src/codegen_stmt.c", 726
-    move    r0, __W4433+1
+    move    r0, __W4438+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118264,37 +118264,37 @@ __L10798:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4434+1
+    move    r0, __W4439+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 728
-    move    r0, __W4435+1
+    move    r0, __W4440+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 729
-    move    r0, __W4436+1
+    move    r0, __W4441+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 730
-    move    r0, __W4437+1
+    move    r0, __W4442+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 731
-    move    r0, __W4438+1
+    move    r0, __W4443+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 732
-    move    r0, __W4439+1
+    move    r0, __W4444+1
     push    r0
     call    __F672_emit
     add     sp, 1
 .source "src/codegen_stmt.c", 733
-    move    r0, __W4440+1
+    move    r0, __W4445+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118341,7 +118341,7 @@ __L10807:
     test    r0
     jump    z, __L10805
 .source "src/codegen_stmt.c", 740
-    move    r0, __W4441+1
+    move    r0, __W4446+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -118770,7 +118770,7 @@ __F779_end_method:
     push    r0
     load    r0, sf[4]
     push    r0
-    move    r0, __W4442+1
+    move    r0, __W4447+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -118831,7 +118831,7 @@ __L10855:
     call    __F749_source_name
     add     sp, 1
     push    r0
-    move    r0, __W4443+1
+    move    r0, __W4448+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -118883,7 +118883,7 @@ __L10867:
 __L10868:
     test    r0
     jump    z, __L10866
-    move    r0, __W4444+1
+    move    r0, __W4449+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -118920,7 +118920,7 @@ __L10872:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4445+1
+    move    r0, __W4450+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119009,7 +119009,7 @@ __L10881:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4446+1
+    move    r0, __W4451+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119021,7 +119021,7 @@ __L10881:
     load    r0, r0[0]
     neg     r0
     push    r0
-    move    r0, __W4447+1
+    move    r0, __W4452+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119050,7 +119050,7 @@ __L10875:
 .source "src/codegen_stmt.c", 816
     load    r0, __G668_cg_epilogue+1
     push    r0
-    move    r0, __W4448+1
+    move    r0, __W4453+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119081,13 +119081,13 @@ __L10875:
     add     sp, 1
     test    r0
     jump    z, __L10886
-    move    r0, __W4450+1
+    move    r0, __W4455+1
     jump    __L10887
 __L10886:
-    move    r0, __W4451+1
+    move    r0, __W4456+1
 __L10887:
     push    r0
-    move    r0, __W4449+1
+    move    r0, __W4454+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119095,7 +119095,7 @@ __L10887:
     add     sp, 4
 __L10884:
 .source "src/codegen_stmt.c", 821
-    move    r0, __W4452+1
+    move    r0, __W4457+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119105,7 +119105,7 @@ __L10884:
     load    r0, sf[5]
     test    r0
     jump    z, __L10888
-    move    r0, __W4453+1
+    move    r0, __W4458+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -119427,7 +119427,7 @@ __L10927:
 .source "src/codegen_stmt.c", 848
     call    __F687_load_me
 .source "src/codegen_stmt.c", 849
-    move    r0, __W4454+1
+    move    r0, __W4459+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -119441,12 +119441,12 @@ __L10927:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4455+1
+    move    r0, __W4460+1
     push    r0
     call    __F672_emit
     add     sp, 2
 .source "src/codegen_stmt.c", 851
-    move    r0, __W4456+1
+    move    r0, __W4461+1
     push    r0
     call    __F672_emit
     add     sp, 1
@@ -119526,7 +119526,7 @@ __L10935:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4457+1
+    move    r0, __W4462+1
     push    r0
     move    r0, 40
     push    r0
@@ -119546,7 +119546,7 @@ __L10935:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W4458+1
+    move    r0, __W4463+1
     push    r0
     move    r0, 200
     push    r0
@@ -119960,7 +119960,7 @@ __F785_dword:
 .source "src/codegen_stmt.c", 907
     add     r0, sf, -99
     push    r0
-    move    r0, __W4459+1
+    move    r0, __W4464+1
     push    r0
     call    __F672_emit
     add     sp, 2
@@ -119971,7 +119971,7 @@ __F785_dword:
     push    r0
     load    r0, sf[3]
     push    r0
-    move    r0, __W4460+1
+    move    r0, __W4465+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -120595,12 +120595,12 @@ __F792_mark_live:
 .source "src/codegen_stmt.c", 968
     add     sp, -6
 .source "src/codegen_stmt.c", 970
-    move    r0, __W4462+1
+    move    r0, __W4467+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W4461+1
+    move    r0, __W4466+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -120619,7 +120619,7 @@ __F792_mark_live:
     load    r0, sf[-1]
     test    r0
     jump    z, __L11045
-    move    r0, __W4463+1
+    move    r0, __W4468+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -120984,7 +120984,7 @@ __L11077:
     add     r0, 61
     load    r0, r0[0]
     push    r0
-    move    r0, __W4464+1
+    move    r0, __W4469+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -121144,7 +121144,7 @@ __L11101:
     add     r0, 2
     load    r0, r0[0]
     push    r0
-    move    r0, __W4465+1
+    move    r0, __W4470+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -121224,7 +121224,7 @@ __L11103:
 .source "src/codegen_stmt.c", 1042
     load    r0, sf[-2]
     push    r0
-    move    r0, __W4466+1
+    move    r0, __W4471+1
     push    r0
     move    r0, 0
     push    r0
@@ -121241,7 +121241,7 @@ __L11103:
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4467+1
+    move    r0, __W4472+1
     push    r0
     move    r0, 1
     push    r0
@@ -121254,7 +121254,7 @@ __L11103:
     add     r0, 32
     load    r0, r0[0]
     push    r0
-    move    r0, __W4468+1
+    move    r0, __W4473+1
     push    r0
     move    r0, 2
     push    r0
@@ -121274,7 +121274,7 @@ __L11103:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4469+1
+    move    r0, __W4474+1
     push    r0
     move    r0, 3
     push    r0
@@ -121298,7 +121298,7 @@ __L11108:
     load    r0, r0[0]
     load    r0, r0[0]
     push    r0
-    move    r0, __W4470+1
+    move    r0, __W4475+1
     push    r0
     move    r0, 4
     push    r0
@@ -121312,7 +121312,7 @@ __L11108:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4471+1
+    move    r0, __W4476+1
     push    r0
     move    r0, 5
     push    r0
@@ -121374,7 +121374,7 @@ __L11116:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4472+1
+    move    r0, __W4477+1
     push    r0
     call    __F672_emit
     add     sp, 3
@@ -121386,7 +121386,7 @@ __L11116:
     call    __F678_string_literal
     add     sp, 1
     push    r0
-    move    r0, __W4473+1
+    move    r0, __W4478+1
     push    r0
     move    r0, 7
     push    r0
@@ -121485,7 +121485,7 @@ __L11119:
 .source "src/codegen_stmt.c", 1066
     load    r0, sf[-7]
     push    r0
-    move    r0, __W4474+1
+    move    r0, __W4479+1
     push    r0
     move    r0, 9
     push    r0
@@ -121500,7 +121500,7 @@ __L11119:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4475+1
+    move    r0, __W4480+1
     push    r0
     move    r0, 10
     push    r0
@@ -121528,7 +121528,7 @@ __L11125:
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4476+1
+    move    r0, __W4481+1
     push    r0
     load    r1, sf[-3]
     add     r2, r1, 1
@@ -121554,7 +121554,7 @@ __L11123:
 .source "src/codegen_stmt.c", 1072
     load    r0, sf[-5]
     push    r0
-    move    r0, __W4477+1
+    move    r0, __W4482+1
     push    r0
     move    r0, 4
     push    r0
@@ -121569,7 +121569,7 @@ __L11123:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4478+1
+    move    r0, __W4483+1
     push    r0
     move    r0, 6
     push    r0
@@ -121623,7 +121623,7 @@ __L11131:
     add     r0, 10
     load    r0, r0[0]
     push    r0
-    move    r0, __W4479+1
+    move    r0, __W4484+1
     push    r0
     load    r1, sf[-3]
     add     r2, r1, 1
@@ -121643,7 +121643,7 @@ __L11131:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4480+1
+    move    r0, __W4485+1
     push    r0
     load    r1, sf[-3]
     add     r2, r1, 1
@@ -121668,7 +121668,7 @@ __L11128:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4481+1
+    move    r0, __W4486+1
     push    r0
     move    r0, 5
     push    r0
@@ -121683,7 +121683,7 @@ __L11128:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4482+1
+    move    r0, __W4487+1
     push    r0
     move    r0, 7
     push    r0
@@ -121734,7 +121734,7 @@ __L11137:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4483+1
+    move    r0, __W4488+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -121758,7 +121758,7 @@ __L11135:
 .source "src/codegen_stmt.c", 1086
     load    r0, sf[-4]
     push    r0
-    move    r0, __W4484+1
+    move    r0, __W4489+1
     push    r0
     move    r0, 8
     push    r0
@@ -121794,7 +121794,7 @@ __L11144:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4485+1
+    move    r0, __W4490+1
     push    r0
     move    r0, 11
     push    r0
@@ -121816,7 +121816,7 @@ __L11144:
     push    r0
     load    r0, sf[0]
     push    r0
-    move    r0, __W4486+1
+    move    r0, __W4491+1
     push    r0
     move    r0, 12
     push    r0
@@ -121879,7 +121879,7 @@ __L11149:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4487+1
+    move    r0, __W4492+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -122081,9 +122081,9 @@ __L11159:
 .source "src/codegen_stmt.c", 1120
     move    r0, 0
     push    r0
-    move    r0, __W4489+1
+    move    r0, __W4494+1
     push    r0
-    move    r0, __W4488+1
+    move    r0, __W4493+1
     push    r0
     call    __F779_end_method
     add     sp, 3
@@ -122099,7 +122099,7 @@ __F61_codegen:
     load    r0, __G57_prog_main+1
     store   r0, sf[-2]
 .source "src/codegen_stmt.c", 1126
-    move    r0, __W4490+1
+    move    r0, __W4495+1
     push    r0
     load    r0, sf[3]
     push    r0
@@ -122115,7 +122115,7 @@ __F61_codegen:
 .source "src/codegen_stmt.c", 1128
     load    r0, sf[3]
     push    r0
-    move    r0, __W4491+1
+    move    r0, __W4496+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -122162,9 +122162,9 @@ __L11168:
     add     r0, 1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4493+1
+    move    r0, __W4498+1
     push    r0
-    move    r0, __W4492+1
+    move    r0, __W4497+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122173,42 +122173,42 @@ __L11168:
 .source "src/codegen_stmt.c", 1137
     load    r0, sf[4]
     push    r0
-    move    r0, __W4494+1
+    move    r0, __W4499+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 3
 .source "src/codegen_stmt.c", 1138
-    move    r0, __W4495+1
+    move    r0, __W4500+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1139
-    move    r0, __W4496+1
+    move    r0, __W4501+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1141
-    move    r0, __W4497+1
+    move    r0, __W4502+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1143
-    move    r0, __W4498+1
+    move    r0, __W4503+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1144
-    move    r0, __W4499+1
+    move    r0, __W4504+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122218,7 +122218,7 @@ __L11168:
     load    r0, __G743_opt_gc_stress+1
     test    r0
     jump    z, __L11170
-    move    r0, __W4500+1
+    move    r0, __W4505+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122226,7 +122226,7 @@ __L11168:
     add     sp, 2
 __L11170:
 .source "src/codegen_stmt.c", 1146
-    move    r0, __W4501+1
+    move    r0, __W4506+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122273,7 +122273,7 @@ __L11176:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4502+1
+    move    r0, __W4507+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122296,14 +122296,14 @@ __L11174:
     test    r0
     jump    z, __L11179
 .source "src/codegen_stmt.c", 1150
-    move    r0, __W4503+1
+    move    r0, __W4508+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1151
-    move    r0, __W4504+1
+    move    r0, __W4509+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122316,7 +122316,7 @@ __L11179:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4505+1
+    move    r0, __W4510+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122329,7 +122329,7 @@ __L11179:
     load    r0, r0[0]
     test    r0
     jump    z, __L11181
-    move    r0, __W4506+1
+    move    r0, __W4511+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122344,7 +122344,7 @@ __L11181:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L11183
-    move    r0, __W4507+1
+    move    r0, __W4512+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122352,7 +122352,7 @@ __L11181:
     add     sp, 2
 __L11183:
 .source "src/codegen_stmt.c", 1156
-    move    r0, __W4508+1
+    move    r0, __W4513+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122634,12 +122634,12 @@ __L11198:
     jump    __L11197
 __L11199:
 .source "src/codegen_stmt.c", 1180
-    move    r0, __W4510+1
+    move    r0, __W4515+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
     push    r0
-    move    r0, __W4509+1
+    move    r0, __W4514+1
     push    r0
     call    __F323_ns_path
     add     sp, 1
@@ -122653,7 +122653,7 @@ __L11199:
     load    r0, sf[-5]
     test    r0
     jump    z, __L11217
-    move    r0, __W4511+1
+    move    r0, __W4516+1
     push    r0
     call    __F22_intern_word
     add     sp, 1
@@ -122675,7 +122675,7 @@ __L11218:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L11219
-    move    r0, __W4512+1
+    move    r0, __W4517+1
     push    r0
     move    r0, 0
     push    r0
@@ -122683,42 +122683,42 @@ __L11218:
     add     sp, 2
 __L11219:
 .source "src/codegen_stmt.c", 1183
-    move    r0, __W4513+1
+    move    r0, __W4518+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1184
-    move    r0, __W4514+1
+    move    r0, __W4519+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1185
-    move    r0, __W4515+1
+    move    r0, __W4520+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1186
-    move    r0, __W4516+1
+    move    r0, __W4521+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1187
-    move    r0, __W4517+1
+    move    r0, __W4522+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1188
-    move    r0, __W4518+1
+    move    r0, __W4523+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122730,7 +122730,7 @@ __L11219:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4519+1
+    move    r0, __W4524+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122896,7 +122896,7 @@ __L11235:
     call    __F324_qual_name
     add     sp, 1
     push    r0
-    move    r0, __W4520+1
+    move    r0, __W4525+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122925,7 +122925,7 @@ __L11245:
     load    r1, sf[-9]
     sub     r0, r1
     push    r0
-    move    r0, __W4521+1
+    move    r0, __W4526+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122944,7 +122944,7 @@ __L11243:
     call    __F731_method_label
     add     sp, 1
     push    r0
-    move    r0, __W4522+1
+    move    r0, __W4527+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122956,7 +122956,7 @@ __L11243:
     jump    z, __L11246
     load    r0, sf[-10]
     push    r0
-    move    r0, __W4523+1
+    move    r0, __W4528+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122964,7 +122964,7 @@ __L11243:
     add     sp, 3
 __L11246:
 .source "src/codegen_stmt.c", 1203
-    move    r0, __W4524+1
+    move    r0, __W4529+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -122987,49 +122987,49 @@ __L11222:
     jump    __L11221
 __L11223:
 .source "src/codegen_stmt.c", 1206
-    move    r0, __W4525+1
-    push    r0
-    load    r0, __G658_cg_out+1
-    push    r0
-    call    __crt_fprintf
-    add     sp, 2
-.source "src/codegen_stmt.c", 1207
-    move    r0, __W4526+1
-    push    r0
-    load    r0, __G658_cg_out+1
-    push    r0
-    call    __crt_fprintf
-    add     sp, 2
-.source "src/codegen_stmt.c", 1208
-    move    r0, __W4527+1
-    push    r0
-    load    r0, __G658_cg_out+1
-    push    r0
-    call    __crt_fprintf
-    add     sp, 2
-.source "src/codegen_stmt.c", 1209
-    move    r0, __W4528+1
-    push    r0
-    load    r0, __G658_cg_out+1
-    push    r0
-    call    __crt_fprintf
-    add     sp, 2
-.source "src/codegen_stmt.c", 1210
-    move    r0, __W4529+1
-    push    r0
-    load    r0, __G658_cg_out+1
-    push    r0
-    call    __crt_fprintf
-    add     sp, 2
-.source "src/codegen_stmt.c", 1211
     move    r0, __W4530+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
-.source "src/codegen_stmt.c", 1212
+.source "src/codegen_stmt.c", 1207
     move    r0, __W4531+1
+    push    r0
+    load    r0, __G658_cg_out+1
+    push    r0
+    call    __crt_fprintf
+    add     sp, 2
+.source "src/codegen_stmt.c", 1208
+    move    r0, __W4532+1
+    push    r0
+    load    r0, __G658_cg_out+1
+    push    r0
+    call    __crt_fprintf
+    add     sp, 2
+.source "src/codegen_stmt.c", 1209
+    move    r0, __W4533+1
+    push    r0
+    load    r0, __G658_cg_out+1
+    push    r0
+    call    __crt_fprintf
+    add     sp, 2
+.source "src/codegen_stmt.c", 1210
+    move    r0, __W4534+1
+    push    r0
+    load    r0, __G658_cg_out+1
+    push    r0
+    call    __crt_fprintf
+    add     sp, 2
+.source "src/codegen_stmt.c", 1211
+    move    r0, __W4535+1
+    push    r0
+    load    r0, __G658_cg_out+1
+    push    r0
+    call    __crt_fprintf
+    add     sp, 2
+.source "src/codegen_stmt.c", 1212
+    move    r0, __W4536+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123044,21 +123044,21 @@ __L11223:
     call    __crt_fputs
     add     sp, 2
 .source "src/codegen_stmt.c", 1214
-    move    r0, __W4532+1
+    move    r0, __W4537+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1215
-    move    r0, __W4533+1
+    move    r0, __W4538+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
     call    __crt_fprintf
     add     sp, 2
 .source "src/codegen_stmt.c", 1216
-    move    r0, __W4534+1
+    move    r0, __W4539+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123081,7 +123081,7 @@ __L11252:
     jump    z, __L11250
     load    r0, sf[0]
     push    r0
-    move    r0, __W4535+1
+    move    r0, __W4540+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123095,7 +123095,7 @@ __L11249:
     jump    __L11248
 __L11250:
 .source "src/codegen_stmt.c", 1219
-    move    r0, __W4536+1
+    move    r0, __W4541+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123139,7 +123139,7 @@ __L11257:
     add     r0, 33
     load    r0, r0[0]
     push    r0
-    move    r0, __W4537+1
+    move    r0, __W4542+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123160,7 +123160,7 @@ __L11261:
 __L11262:
     test    r0
     jump    z, __L11260
-    move    r0, __W4538+1
+    move    r0, __W4543+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123182,7 +123182,7 @@ __L11254:
     jump    __L11253
 __L11255:
 .source "src/codegen_stmt.c", 1226
-    move    r0, __W4539+1
+    move    r0, __W4544+1
     push    r0
     load    r0, __G658_cg_out+1
     push    r0
@@ -123202,34 +123202,34 @@ __F804_banner:
 .source "src/vbc.c", 59
     add     sp, -1
 .source "src/vbc.c", 61
-    move    r0, __W4540+1
-    push    r0
-    call    __crt_printf
-    add     sp, 1
-.source "src/vbc.c", 62
-    move    r0, __W4542+1
-    push    r0
-    move    r0, __W4541+1
-    push    r0
-    call    __crt_printf
-    add     sp, 2
-.source "src/vbc.c", 63
-    move    r0, __W4543+1
-    push    r0
-    call    __crt_printf
-    add     sp, 1
-.source "src/vbc.c", 64
-    move    r0, __W4544+1
-    push    r0
-    call    __crt_printf
-    add     sp, 1
-.source "src/vbc.c", 65
     move    r0, __W4545+1
     push    r0
     call    __crt_printf
     add     sp, 1
-.source "src/vbc.c", 66
+.source "src/vbc.c", 62
+    move    r0, __W4547+1
+    push    r0
     move    r0, __W4546+1
+    push    r0
+    call    __crt_printf
+    add     sp, 2
+.source "src/vbc.c", 63
+    move    r0, __W4548+1
+    push    r0
+    call    __crt_printf
+    add     sp, 1
+.source "src/vbc.c", 64
+    move    r0, __W4549+1
+    push    r0
+    call    __crt_printf
+    add     sp, 1
+.source "src/vbc.c", 65
+    move    r0, __W4550+1
+    push    r0
+    call    __crt_printf
+    add     sp, 1
+.source "src/vbc.c", 66
+    move    r0, __W4551+1
     push    r0
     call    __crt_printf
     add     sp, 1
@@ -123276,7 +123276,7 @@ __L11268:
     add     sp, 1
 __L11269:
     push    r0
-    move    r0, __W4547+1
+    move    r0, __W4552+1
     push    r0
     call    __crt_printf
     add     sp, 2
@@ -123289,7 +123289,7 @@ __L11264:
     jump    __L11263
 __L11265:
 .source "src/vbc.c", 69
-    move    r0, __W4548+1
+    move    r0, __W4553+1
     push    r0
     call    __crt_printf
     add     sp, 1
@@ -123408,7 +123408,7 @@ __L11271:
     jump    __L11270
 __L11272:
 .source "src/vbc.c", 81
-    move    r0, __W4549+1
+    move    r0, __W4554+1
     push    r0
     load    r0, sf[-2]
     push    r0
@@ -123426,7 +123426,7 @@ __F806_find_rt:
 .source "src/vbc.c", 87
     add     sp, -4
 .source "src/vbc.c", 88
-    move    r0, __W4550+1
+    move    r0, __W4555+1
     push    r0
     call    __crt_getenv
     add     sp, 1
@@ -123491,7 +123491,7 @@ __L11284:
     call    __crt_strcpy
     add     sp, 2
 .source "src/vbc.c", 93
-    move    r0, __W4551+1
+    move    r0, __W4556+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -123585,7 +123585,7 @@ __L11296:
 __L11297:
     test    r0
     jump    z, __L11294
-    move    r0, __W4552+1
+    move    r0, __W4557+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -123637,7 +123637,7 @@ __L11292:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L11300
-    move    r0, __W4553+1
+    move    r0, __W4558+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -123665,7 +123665,7 @@ __L11301:
 __L11298:
 __L11293:
 .source "src/vbc.c", 100
-    move    r0, __W4554+1
+    move    r0, __W4559+1
     push    r0
     load    r0, sf[-3]
     push    r0
@@ -123713,7 +123713,7 @@ __L11302:
     test    r0
     jump    z, __L11304
 .source "src/vbc.c", 108
-    move    r0, __W4555+1
+    move    r0, __W4560+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -123736,7 +123736,7 @@ __L11304:
     add     r0, r1
     jump    __L11307
 __L11306:
-    move    r0, __W4556+1
+    move    r0, __W4561+1
 __L11307:
     push    r0
     load    r0, sf[0]
@@ -123789,7 +123789,7 @@ __L11312:
     test    r0
     jump    z, __L11310
 .source "src/vbc.c", 124
-    move    r0, __W4557+1
+    move    r0, __W4562+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123808,7 +123808,7 @@ __L11312:
     jump    __L11314
 __L11313:
 .source "src/vbc.c", 125
-    move    r0, __W4558+1
+    move    r0, __W4563+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123827,7 +123827,7 @@ __L11313:
     jump    __L11316
 __L11315:
 .source "src/vbc.c", 126
-    move    r0, __W4559+1
+    move    r0, __W4564+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123846,7 +123846,7 @@ __L11315:
     jump    __L11318
 __L11317:
 .source "src/vbc.c", 127
-    move    r0, __W4560+1
+    move    r0, __W4565+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123867,7 +123867,7 @@ __L11319:
 .source "src/vbc.c", 128
     move    r0, 9
     push    r0
-    move    r0, __W4561+1
+    move    r0, __W4566+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123895,7 +123895,7 @@ __L11321:
 .source "src/vbc.c", 129
     move    r0, 5
     push    r0
-    move    r0, __W4562+1
+    move    r0, __W4567+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123921,7 +123921,7 @@ __L11323:
 .source "src/vbc.c", 130
     move    r0, 6
     push    r0
-    move    r0, __W4563+1
+    move    r0, __W4568+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123945,7 +123945,7 @@ __L11323:
     jump    __L11326
 __L11325:
 .source "src/vbc.c", 131
-    move    r0, __W4564+1
+    move    r0, __W4569+1
     push    r0
     load    r0, sf[4]
     load    r1, sf[0]
@@ -123982,7 +123982,7 @@ __L11327:
     add     r0, r1
     load    r0, r0[0]
     push    r0
-    move    r0, __W4565+1
+    move    r0, __W4570+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -124044,7 +124044,7 @@ __L11310:
     test    r0
     jump    z, __L11331
 .source "src/vbc.c", 139
-    move    r0, __W4566+1
+    move    r0, __W4571+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -124098,7 +124098,7 @@ __L11341:
     call    __F6_display_path
     add     sp, 1
     push    r0
-    move    r0, __W4567+1
+    move    r0, __W4572+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -124144,7 +124144,7 @@ __L11347:
     load    r0, r0[0]
     jump    __L11345
 __L11344:
-    move    r0, __W4568+1
+    move    r0, __W4573+1
 __L11345:
     push    r0
     call    __F806_find_rt
@@ -124200,7 +124200,7 @@ __L11354:
 __L11355:
     test    r0
     jump    z, __L11352
-    move    r0, __W4569+1
+    move    r0, __W4574+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -124243,7 +124243,7 @@ __L11353:
     jump    __L11351
 __L11350:
 .source "src/vbc.c", 157
-    move    r0, __W4570+1
+    move    r0, __W4575+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -124251,7 +124251,7 @@ __L11350:
     add     sp, 2
 __L11351:
 .source "src/vbc.c", 158
-    move    r0, __W4571+1
+    move    r0, __W4576+1
     push    r0
     load    r0, sf[-6]
     push    r0
@@ -124293,7 +124293,7 @@ __L11356:
     push    r0
     load    r0, __G802_lib_dir+1
     push    r0
-    move    r0, __W4576+1
+    move    r0, __W4581+1
     push    r0
     load    r0, sf[-9]
     push    r0
@@ -124317,7 +124317,7 @@ __L11362:
 .source "src/vbc.c", 168
     load    r0, sf[-9]
     push    r0
-    move    r0, __W4577+1
+    move    r0, __W4582+1
     push    r0
     move    r0, __G1___sio_std+1
     move    r1, 14
@@ -124526,7 +124526,7 @@ __L11379:
     call    __F6_display_path
     add     sp, 1
     push    r0
-    move    r0, __W4578+1
+    move    r0, __W4583+1
     push    r0
     call    __crt_printf
     add     sp, 2
@@ -125332,7 +125332,7 @@ __L11453:
     pop     r1
     store   r0, r1[0]
 __L11450:
-    move    r0, __W4579+1
+    move    r0, __W4584+1
     push    r0
     load    r0, sf[-68]
     push    r0
@@ -125344,7 +125344,7 @@ __L11450:
     move    ne, r0, 1, 0
     test    r0
     jump    nz, __L11456
-    move    r0, __W4580+1
+    move    r0, __W4585+1
     push    r0
     load    r0, sf[-68]
     push    r0
@@ -125388,7 +125388,7 @@ __L11460:
 __L11461:
     return
 __L11454:
-    move    r0, __W4581+1
+    move    r0, __W4586+1
     push    r0
     load    r0, sf[-68]
     push    r0
@@ -127721,7 +127721,7 @@ __L11735:
     push    r0
     move    r0, 0
     push    r0
-    move    r0, __W4582+1
+    move    r0, __W4587+1
     push    r0
     add     r0, sf, -8
     push    r0
@@ -127758,7 +127758,7 @@ __L11737:
     move    z, r0, 1, 0
     test    r0
     jump    z, __L11741
-    move    r0, __W4583+1
+    move    r0, __W4588+1
     store   r0, sf[-12]
 __L11741:
 __L11743:
@@ -127826,7 +127826,7 @@ __L11745:
     push    r0
     move    r0, 0
     push    r0
-    move    r0, __W4584+1
+    move    r0, __W4589+1
     push    r0
     add     r0, sf, -8
     push    r0
@@ -127994,11 +127994,11 @@ __L11756:
     push    r0
     move    r0, 1
     push    r0
-    move    r0, __W4586+1
+    move    r0, __W4591+1
     push    r0
     move    r0, 0
     push    r0
-    move    r0, __W4585+1
+    move    r0, __W4590+1
     push    r0
     add     r0, sf, -8
     push    r0
@@ -128967,10 +128967,10 @@ __crt___sio_fmt_int:
     move    eq, r0, 1, 0
     test    r0
     jump    z, __L11887
-    move    r0, __W4587+1
+    move    r0, __W4592+1
     jump    __L11888
 __L11887:
-    move    r0, __W4588+1
+    move    r0, __W4593+1
 __L11888:
     store   r0, sf[-250]
     load    r0, sf[-248]
@@ -129700,20 +129700,20 @@ __L11963:
     load    r0, sf[-3]
     test    r0
     jump    z, __L11972
-    move    r0, __W4589+1
+    move    r0, __W4594+1
     jump    __L11973
 __L11972:
-    move    r0, __W4590+1
+    move    r0, __W4595+1
 __L11973:
     jump    __L11971
 __L11970:
     load    r0, sf[-3]
     test    r0
     jump    z, __L11974
-    move    r0, __W4591+1
+    move    r0, __W4596+1
     jump    __L11975
 __L11974:
-    move    r0, __W4592+1
+    move    r0, __W4597+1
 __L11975:
 __L11971:
     store   r0, sf[-881]
@@ -132015,10 +132015,10 @@ __crt___sio_body_a:
     load    r0, sf[7]
     test    r0
     jump    z, __L12289
-    move    r0, __W4593+1
+    move    r0, __W4598+1
     jump    __L12290
 __L12289:
-    move    r0, __W4594+1
+    move    r0, __W4599+1
 __L12290:
     store   r0, sf[-8]
     move    r0, 0
@@ -136100,6 +136100,13 @@ __crt_main:
 #global .dci 0
 #global .dci 0
 #global .dci 4
+#global .dci 0
+#global .dci 0
+#global .dci 0
+#global .dci 0
+#global .dci 0
+#global .dci 0
+#global .dci 1
 #global .dci 0
 #global .dci 0
 #global .dci 0
@@ -142198,79 +142205,94 @@ __crt_ginit:
     move    r0, __W3085+1
     move    r1, __G325_builtins+2219
     store   r0, r1[0]
+    move    r0, __W3086+1
+    move    r1, __G325_builtins+2220
+    store   r0, r1[0]
+    move    r0, __W3087+1
+    move    r1, __G325_builtins+2221
+    store   r0, r1[0]
     move    r0, __W3088+1
-    store   r0, __S331_prims+1
+    move    r1, __G325_builtins+2222
+    store   r0, r1[0]
     move    r0, __W3089+1
-    store   r0, __S331_prims+2
+    move    r1, __G325_builtins+2225
+    store   r0, r1[0]
     move    r0, __W3090+1
-    store   r0, __S331_prims+3
-    move    r0, __W3091+1
-    store   r0, __S331_prims+4
-    move    r0, __W3092+1
-    store   r0, __S331_prims+5
+    move    r1, __G325_builtins+2226
+    store   r0, r1[0]
     move    r0, __W3093+1
-    store   r0, __S331_prims+6
+    store   r0, __S331_prims+1
     move    r0, __W3094+1
-    store   r0, __S331_prims+7
+    store   r0, __S331_prims+2
     move    r0, __W3095+1
-    store   r0, __S331_prims+8
+    store   r0, __S331_prims+3
     move    r0, __W3096+1
-    store   r0, __S331_prims+9
+    store   r0, __S331_prims+4
     move    r0, __W3097+1
-    store   r0, __S331_prims+10
+    store   r0, __S331_prims+5
     move    r0, __W3098+1
-    store   r0, __S331_prims+11
+    store   r0, __S331_prims+6
     move    r0, __W3099+1
-    store   r0, __S331_prims+12
+    store   r0, __S331_prims+7
     move    r0, __W3100+1
-    store   r0, __S331_prims+13
+    store   r0, __S331_prims+8
     move    r0, __W3101+1
+    store   r0, __S331_prims+9
+    move    r0, __W3102+1
+    store   r0, __S331_prims+10
+    move    r0, __W3103+1
+    store   r0, __S331_prims+11
+    move    r0, __W3104+1
+    store   r0, __S331_prims+12
+    move    r0, __W3105+1
+    store   r0, __S331_prims+13
+    move    r0, __W3106+1
     store   r0, __S331_prims+14
-    move    r0, __W3115+1
-    store   r0, __S332_codes+1
-    move    r0, __W3116+1
-    store   r0, __S333_names2+1
-    move    r0, __W3117+1
-    store   r0, __S333_names2+2
-    move    r0, __W3118+1
-    store   r0, __S333_names2+3
-    move    r0, __W3119+1
-    store   r0, __S333_names2+4
     move    r0, __W3120+1
-    store   r0, __S333_names2+5
+    store   r0, __S332_codes+1
     move    r0, __W3121+1
-    store   r0, __S333_names2+6
+    store   r0, __S333_names2+1
     move    r0, __W3122+1
-    store   r0, __S333_names2+7
+    store   r0, __S333_names2+2
     move    r0, __W3123+1
-    store   r0, __S333_names2+8
+    store   r0, __S333_names2+3
     move    r0, __W3124+1
-    store   r0, __S333_names2+9
+    store   r0, __S333_names2+4
     move    r0, __W3125+1
-    store   r0, __S333_names2+10
+    store   r0, __S333_names2+5
     move    r0, __W3126+1
-    store   r0, __S333_names2+11
+    store   r0, __S333_names2+6
     move    r0, __W3127+1
+    store   r0, __S333_names2+7
+    move    r0, __W3128+1
+    store   r0, __S333_names2+8
+    move    r0, __W3129+1
+    store   r0, __S333_names2+9
+    move    r0, __W3130+1
+    store   r0, __S333_names2+10
+    move    r0, __W3131+1
+    store   r0, __S333_names2+11
+    move    r0, __W3132+1
     store   r0, __S333_names2+12
-    move    r0, __W3428+1
-    store   r0, __G551_project_imports+1
-    move    r0, __W3429+1
-    store   r0, __G551_project_imports+2
-    move    r0, __W3430+1
-    store   r0, __G551_project_imports+3
-    move    r0, __W3431+1
-    store   r0, __G551_project_imports+4
-    move    r0, __W3432+1
-    store   r0, __G551_project_imports+5
     move    r0, __W3433+1
+    store   r0, __G551_project_imports+1
+    move    r0, __W3434+1
+    store   r0, __G551_project_imports+2
+    move    r0, __W3435+1
+    store   r0, __G551_project_imports+3
+    move    r0, __W3436+1
+    store   r0, __G551_project_imports+4
+    move    r0, __W3437+1
+    store   r0, __G551_project_imports+5
+    move    r0, __W3438+1
     store   r0, __G551_project_imports+6
-    move    r0, __W4572+1
+    move    r0, __W4577+1
     store   r0, __S809_lib_files+1
-    move    r0, __W4573+1
+    move    r0, __W4578+1
     store   r0, __S809_lib_files+2
-    move    r0, __W4574+1
+    move    r0, __W4579+1
     store   r0, __S809_lib_files+3
-    move    r0, __W4575+1
+    move    r0, __W4580+1
     store   r0, __S809_lib_files+4
     return
 
@@ -145539,1683 +145561,1688 @@ __W2914: .dcw "v|f:l\u{0}"
 __W2915: .dcw "file_close\u{0}"
 __W2916: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W2917: .dcw "Utils\u{0}"
-__W2918: .dcw "CloneObject\u{0}"
-__W2919: .dcw "o|obj:o\u{0}"
-__W2920: .dcw "clone\u{0}"
+__W2918: .dcw "CodepointToChar\u{0}"
+__W2919: .dcw "c|code:i\u{0}"
+__W2920: .dcw "@id\u{0}"
 __W2921: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W2922: .dcw "Utils\u{0}"
-__W2923: .dcw "TickSeed\u{0}"
-__W2924: .dcw "i\u{0}"
-__W2925: .dcw "tick_seed\u{0}"
+__W2923: .dcw "CloneObject\u{0}"
+__W2924: .dcw "o|obj:o\u{0}"
+__W2925: .dcw "clone\u{0}"
 __W2926: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W2927: .dcw "Utils\u{0}"
-__W2928: .dcw "CompareObjects\u{0}"
-__W2929: .dcw "i|a:o|b:o\u{0}"
-__W2930: .dcw "obj_compare\u{0}"
-__W2931: .dcw "System\u{0}"
-__W2932: .dcw "GC\u{0}"
-__W2933: .dcw "Collect\u{0}"
-__W2934: .dcw "v\u{0}"
-__W2935: .dcw "gc_collect\u{0}"
+__W2928: .dcw "TickSeed\u{0}"
+__W2929: .dcw "i\u{0}"
+__W2930: .dcw "tick_seed\u{0}"
+__W2931: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
+__W2932: .dcw "Utils\u{0}"
+__W2933: .dcw "CompareObjects\u{0}"
+__W2934: .dcw "i|a:o|b:o\u{0}"
+__W2935: .dcw "obj_compare\u{0}"
 __W2936: .dcw "System\u{0}"
 __W2937: .dcw "GC\u{0}"
-__W2938: .dcw "GetTotalMemory\u{0}"
-__W2939: .dcw "l|forceFullCollection:b\u{0}"
-__W2940: .dcw "gc_total\u{0}"
+__W2938: .dcw "Collect\u{0}"
+__W2939: .dcw "v\u{0}"
+__W2940: .dcw "gc_collect\u{0}"
 __W2941: .dcw "System\u{0}"
 __W2942: .dcw "GC\u{0}"
-__W2943: .dcw "CollectionCount\u{0}"
-__W2944: .dcw "i|generation:i\u{0}"
-__W2945: .dcw "gc_count_gen\u{0}"
+__W2943: .dcw "GetTotalMemory\u{0}"
+__W2944: .dcw "l|forceFullCollection:b\u{0}"
+__W2945: .dcw "gc_total\u{0}"
 __W2946: .dcw "System\u{0}"
-__W2947: .dcw "Environment\u{0}"
-__W2948: .dcw "ProcessorCount\u{0}"
-__W2949: .dcw "i\u{0}"
-__W2950: .dcw "env_cores\u{0}"
+__W2947: .dcw "GC\u{0}"
+__W2948: .dcw "CollectionCount\u{0}"
+__W2949: .dcw "i|generation:i\u{0}"
+__W2950: .dcw "gc_count_gen\u{0}"
 __W2951: .dcw "System\u{0}"
 __W2952: .dcw "Environment\u{0}"
-__W2953: .dcw "GetEnvironmentVariable\u{0}"
-__W2954: .dcw "s|variable:s\u{0}"
-__W2955: .dcw "env_get\u{0}"
-__W2956: .dcw "System.Threading\u{0}"
-__W2957: .dcw "Interlocked\u{0}"
-__W2958: .dcw "Increment\u{0}"
-__W2959: .dcw "i|&location:i\u{0}"
-__W2960: .dcw "ilk_inc32\u{0}"
+__W2953: .dcw "ProcessorCount\u{0}"
+__W2954: .dcw "i\u{0}"
+__W2955: .dcw "env_cores\u{0}"
+__W2956: .dcw "System\u{0}"
+__W2957: .dcw "Environment\u{0}"
+__W2958: .dcw "GetEnvironmentVariable\u{0}"
+__W2959: .dcw "s|variable:s\u{0}"
+__W2960: .dcw "env_get\u{0}"
 __W2961: .dcw "System.Threading\u{0}"
 __W2962: .dcw "Interlocked\u{0}"
 __W2963: .dcw "Increment\u{0}"
-__W2964: .dcw "l|&location:l\u{0}"
-__W2965: .dcw "ilk_inc64\u{0}"
+__W2964: .dcw "i|&location:i\u{0}"
+__W2965: .dcw "ilk_inc32\u{0}"
 __W2966: .dcw "System.Threading\u{0}"
 __W2967: .dcw "Interlocked\u{0}"
-__W2968: .dcw "Decrement\u{0}"
-__W2969: .dcw "i|&location:i\u{0}"
-__W2970: .dcw "ilk_dec32\u{0}"
+__W2968: .dcw "Increment\u{0}"
+__W2969: .dcw "l|&location:l\u{0}"
+__W2970: .dcw "ilk_inc64\u{0}"
 __W2971: .dcw "System.Threading\u{0}"
 __W2972: .dcw "Interlocked\u{0}"
 __W2973: .dcw "Decrement\u{0}"
-__W2974: .dcw "l|&location:l\u{0}"
-__W2975: .dcw "ilk_dec64\u{0}"
+__W2974: .dcw "i|&location:i\u{0}"
+__W2975: .dcw "ilk_dec32\u{0}"
 __W2976: .dcw "System.Threading\u{0}"
 __W2977: .dcw "Interlocked\u{0}"
-__W2978: .dcw "Add\u{0}"
-__W2979: .dcw "i|&location1:i|value:i\u{0}"
-__W2980: .dcw "ilk_add:1\u{0}"
+__W2978: .dcw "Decrement\u{0}"
+__W2979: .dcw "l|&location:l\u{0}"
+__W2980: .dcw "ilk_dec64\u{0}"
 __W2981: .dcw "System.Threading\u{0}"
 __W2982: .dcw "Interlocked\u{0}"
 __W2983: .dcw "Add\u{0}"
-__W2984: .dcw "l|&location1:l|value:l\u{0}"
-__W2985: .dcw "ilk_add:0\u{0}"
+__W2984: .dcw "i|&location1:i|value:i\u{0}"
+__W2985: .dcw "ilk_add:1\u{0}"
 __W2986: .dcw "System.Threading\u{0}"
 __W2987: .dcw "Interlocked\u{0}"
-__W2988: .dcw "Exchange\u{0}"
-__W2989: .dcw "i|&location1:i|value:i\u{0}"
-__W2990: .dcw "ilk_exchange\u{0}"
+__W2988: .dcw "Add\u{0}"
+__W2989: .dcw "l|&location1:l|value:l\u{0}"
+__W2990: .dcw "ilk_add:0\u{0}"
 __W2991: .dcw "System.Threading\u{0}"
 __W2992: .dcw "Interlocked\u{0}"
 __W2993: .dcw "Exchange\u{0}"
-__W2994: .dcw "l|&location1:l|value:l\u{0}"
+__W2994: .dcw "i|&location1:i|value:i\u{0}"
 __W2995: .dcw "ilk_exchange\u{0}"
 __W2996: .dcw "System.Threading\u{0}"
 __W2997: .dcw "Interlocked\u{0}"
-__W2998: .dcw "CompareExchange\u{0}"
-__W2999: .dcw "i|&location1:i|value:i|comparand:i\u{0}"
-__W3000: .dcw "ilk_cmpxchg\u{0}"
+__W2998: .dcw "Exchange\u{0}"
+__W2999: .dcw "l|&location1:l|value:l\u{0}"
+__W3000: .dcw "ilk_exchange\u{0}"
 __W3001: .dcw "System.Threading\u{0}"
 __W3002: .dcw "Interlocked\u{0}"
 __W3003: .dcw "CompareExchange\u{0}"
-__W3004: .dcw "l|&location1:l|value:l|comparand:l\u{0}"
+__W3004: .dcw "i|&location1:i|value:i|comparand:i\u{0}"
 __W3005: .dcw "ilk_cmpxchg\u{0}"
 __W3006: .dcw "System.Threading\u{0}"
 __W3007: .dcw "Interlocked\u{0}"
-__W3008: .dcw "Read\u{0}"
-__W3009: .dcw "l|&location:l\u{0}"
-__W3010: .dcw "ilk_read\u{0}"
+__W3008: .dcw "CompareExchange\u{0}"
+__W3009: .dcw "l|&location1:l|value:l|comparand:l\u{0}"
+__W3010: .dcw "ilk_cmpxchg\u{0}"
 __W3011: .dcw "System.Threading\u{0}"
-__W3012: .dcw "Monitor\u{0}"
-__W3013: .dcw "Enter\u{0}"
-__W3014: .dcw "v|obj:o\u{0}"
-__W3015: .dcw "mon_enter\u{0}"
+__W3012: .dcw "Interlocked\u{0}"
+__W3013: .dcw "Read\u{0}"
+__W3014: .dcw "l|&location:l\u{0}"
+__W3015: .dcw "ilk_read\u{0}"
 __W3016: .dcw "System.Threading\u{0}"
 __W3017: .dcw "Monitor\u{0}"
-__W3018: .dcw "Exit\u{0}"
+__W3018: .dcw "Enter\u{0}"
 __W3019: .dcw "v|obj:o\u{0}"
-__W3020: .dcw "mon_exit\u{0}"
+__W3020: .dcw "mon_enter\u{0}"
 __W3021: .dcw "System.Threading\u{0}"
 __W3022: .dcw "Monitor\u{0}"
-__W3023: .dcw "TryEnter\u{0}"
-__W3024: .dcw "b|obj:o\u{0}"
-__W3025: .dcw "mon_tryenter\u{0}"
-__W3026: .dcw "CPUSim64\u{0}"
-__W3027: .dcw "Process\u{0}"
-__W3028: .dcw "Fork\u{0}"
-__W3029: .dcw "i\u{0}"
-__W3030: .dcw "proc_fork\u{0}"
+__W3023: .dcw "Exit\u{0}"
+__W3024: .dcw "v|obj:o\u{0}"
+__W3025: .dcw "mon_exit\u{0}"
+__W3026: .dcw "System.Threading\u{0}"
+__W3027: .dcw "Monitor\u{0}"
+__W3028: .dcw "TryEnter\u{0}"
+__W3029: .dcw "b|obj:o\u{0}"
+__W3030: .dcw "mon_tryenter\u{0}"
 __W3031: .dcw "CPUSim64\u{0}"
 __W3032: .dcw "Process\u{0}"
-__W3033: .dcw "Wait\u{0}"
-__W3034: .dcw "v|pid:i\u{0}"
-__W3035: .dcw "proc_wait\u{0}"
+__W3033: .dcw "Fork\u{0}"
+__W3034: .dcw "i\u{0}"
+__W3035: .dcw "proc_fork\u{0}"
 __W3036: .dcw "CPUSim64\u{0}"
 __W3037: .dcw "Process\u{0}"
-__W3038: .dcw "WaitAll\u{0}"
-__W3039: .dcw "v\u{0}"
-__W3040: .dcw "proc_waitall\u{0}"
-__W3041: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
-__W3042: .dcw "Utils\u{0}"
-__W3043: .dcw "ThreadStart\u{0}"
-__W3044: .dcw "i|d:o|arg:o|hasArg:b\u{0}"
-__W3045: .dcw "thr_start\u{0}"
+__W3038: .dcw "Wait\u{0}"
+__W3039: .dcw "v|pid:i\u{0}"
+__W3040: .dcw "proc_wait\u{0}"
+__W3041: .dcw "CPUSim64\u{0}"
+__W3042: .dcw "Process\u{0}"
+__W3043: .dcw "WaitAll\u{0}"
+__W3044: .dcw "v\u{0}"
+__W3045: .dcw "proc_waitall\u{0}"
 __W3046: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W3047: .dcw "Utils\u{0}"
-__W3048: .dcw "ThreadJoin\u{0}"
-__W3049: .dcw "v|id:i\u{0}"
-__W3050: .dcw "thr_join\u{0}"
+__W3048: .dcw "ThreadStart\u{0}"
+__W3049: .dcw "i|d:o|arg:o|hasArg:b\u{0}"
+__W3050: .dcw "thr_start\u{0}"
 __W3051: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W3052: .dcw "Utils\u{0}"
-__W3053: .dcw "ThreadSleep\u{0}"
-__W3054: .dcw "v|ms:i\u{0}"
-__W3055: .dcw "thr_sleep\u{0}"
+__W3053: .dcw "ThreadJoin\u{0}"
+__W3054: .dcw "v|id:i\u{0}"
+__W3055: .dcw "thr_join\u{0}"
 __W3056: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W3057: .dcw "Utils\u{0}"
-__W3058: .dcw "ThreadId\u{0}"
-__W3059: .dcw "i\u{0}"
-__W3060: .dcw "thr_id\u{0}"
+__W3058: .dcw "ThreadSleep\u{0}"
+__W3059: .dcw "v|ms:i\u{0}"
+__W3060: .dcw "thr_sleep\u{0}"
 __W3061: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W3062: .dcw "Utils\u{0}"
-__W3063: .dcw "FileReadBytes\u{0}"
-__W3064: .dcw "y[|path:s\u{0}"
-__W3065: .dcw "file_readbytes\u{0}"
+__W3063: .dcw "ThreadId\u{0}"
+__W3064: .dcw "i\u{0}"
+__W3065: .dcw "thr_id\u{0}"
 __W3066: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
 __W3067: .dcw "Utils\u{0}"
-__W3068: .dcw "FileWriteBytes\u{0}"
-__W3069: .dcw "v|path:s|bytes:y[\u{0}"
-__W3070: .dcw "file_writebytes\u{0}"
-__W3071: .dcw "System\u{0}"
-__W3072: .dcw "Object\u{0}"
-__W3073: .dcw "Equals\u{0}"
-__W3074: .dcw "b|obj:o\u{0}"
-__W3075: .dcw "obj_equals\u{0}"
+__W3068: .dcw "FileReadBytes\u{0}"
+__W3069: .dcw "y[|path:s\u{0}"
+__W3070: .dcw "file_readbytes\u{0}"
+__W3071: .dcw "Microsoft.VisualBasic.CompilerServices\u{0}"
+__W3072: .dcw "Utils\u{0}"
+__W3073: .dcw "FileWriteBytes\u{0}"
+__W3074: .dcw "v|path:s|bytes:y[\u{0}"
+__W3075: .dcw "file_writebytes\u{0}"
 __W3076: .dcw "System\u{0}"
 __W3077: .dcw "Object\u{0}"
-__W3078: .dcw "GetHashCode\u{0}"
-__W3079: .dcw "i\u{0}"
-__W3080: .dcw "obj_hash\u{0}"
+__W3078: .dcw "Equals\u{0}"
+__W3079: .dcw "b|obj:o\u{0}"
+__W3080: .dcw "obj_equals\u{0}"
 __W3081: .dcw "System\u{0}"
 __W3082: .dcw "Object\u{0}"
-__W3083: .dcw "ReferenceEquals\u{0}"
-__W3084: .dcw "b|objA:o|objB:o\u{0}"
-__W3085: .dcw "ref_equals\u{0}"
-__W3086: .dcw "Microsoft.VisualBasic\u{0}"
-__W3087: .dcw "ControlChars\u{0}"
-__W3088: .dcw "Boolean\u{0}"
-__W3089: .dcw "SByte\u{0}"
-__W3090: .dcw "Byte\u{0}"
-__W3091: .dcw "Int16\u{0}"
-__W3092: .dcw "UInt16\u{0}"
-__W3093: .dcw "Int32\u{0}"
-__W3094: .dcw "UInt32\u{0}"
-__W3095: .dcw "Int64\u{0}"
-__W3096: .dcw "UInt64\u{0}"
-__W3097: .dcw "Single\u{0}"
-__W3098: .dcw "Double\u{0}"
-__W3099: .dcw "Char\u{0}"
-__W3100: .dcw "String\u{0}"
-__W3101: .dcw "Object\u{0}"
-__W3102: .dcw "System\u{0}"
-__W3103: .dcw "System\u{0}"
-__W3104: .dcw "ToString\u{0}"
-__W3105: .dcw "s\u{0}"
-__W3106: .dcw "@tostr\u{0}"
-__W3107: .dcw "String\u{0}"
-__W3108: .dcw "Object\u{0}"
-__W3109: .dcw "Boolean\u{0}"
-__W3110: .dcw "Char\u{0}"
-__W3111: .dcw "s|format:s\u{0}"
-__W3112: .dcw "@tostrf\u{0}"
-__W3113: .dcw "String\u{0}"
-__W3114: .dcw "Object\u{0}"
-__W3115: .dcw "bYyhHiIlLfdc\u{0}"
-__W3116: .dcw "Boolean\u{0}"
-__W3117: .dcw "SByte\u{0}"
-__W3118: .dcw "Byte\u{0}"
-__W3119: .dcw "Int16\u{0}"
-__W3120: .dcw "UInt16\u{0}"
-__W3121: .dcw "Int32\u{0}"
-__W3122: .dcw "UInt32\u{0}"
-__W3123: .dcw "Int64\u{0}"
-__W3124: .dcw "UInt64\u{0}"
-__W3125: .dcw "Single\u{0}"
-__W3126: .dcw "Double\u{0}"
-__W3127: .dcw "Char\u{0}"
-__W3128: .dcw "CompareTo\u{0}"
-__W3129: .dcw "i|value:%c\u{0}"
-__W3130: .dcw "cmp_d\u{0}"
-__W3131: .dcw "ul_cmp\u{0}"
-__W3132: .dcw "cmp_i\u{0}"
-__W3133: .dcw "Equals\u{0}"
-__W3134: .dcw "b|obj:%c\u{0}"
-__W3135: .dcw "eq_d\u{0}"
-__W3136: .dcw "eq_i\u{0}"
-__W3137: .dcw "System.Collections.Generic\u{0}"
-__W3138: .dcw "System.Collections\u{0}"
-__W3139: .dcw "System.Diagnostics\u{0}"
-__W3140: .dcw "System.Linq\u{0}"
-__W3141: .dcw "System.Text\u{0}"
-__W3142: .dcw "System.IO\u{0}"
-__W3143: .dcw "Microsoft.VisualBasic\u{0}"
-__W3144: .dcw "Global\u{0}"
-__W3145: .dcw "Constant expression not representable in type '%s'.\u{0}"
-__W3146: .dcw "True\u{0}"
-__W3147: .dcw "False\u{0}"
-__W3148: .dcw "Overflow.\u{0}"
-__W3149: .dcw "Overflow.\u{0}"
-__W3150: .dcw "Operator '%s' is not defined for types '%s' and '%s'.\u{0}"
-__W3151: .dcw "Operator '%s' is not defined for type '%s'.\u{0}"
-__W3152: .dcw "Late binding is not supported: operator '%s' with an operand of type 'Object'.\u{0}"
-__W3153: .dcw "Type 'Decimal' is not supported.\u{0}"
-__W3154: .dcw "Type 'Date' is not supported.\u{0}"
-__W3155: .dcw "Option Strict On disallows implicit conversions from '%s' to 'Double'.\u{0}"
-__W3156: .dcw "Option Strict On disallows implicit conversions from 'String' to 'Long'.\u{0}"
-__W3157: .dcw "'%s' operator does not accept operands of type '%s'. Operands must be reference or nullable types.\u{0}"
-__W3158: .dcw "Option Strict On disallows implicit conversions from 'String' to '%s'.\u{0}"
-__W3159: .dcw "Long\u{0}"
-__W3160: .dcw "Double\u{0}"
-__W3161: .dcw "Division by zero occurred while evaluating this expression.\u{0}"
-__W3162: .dcw "\u{0}"
-__W3163: .dcw "\u{0}"
-__W3164: .dcw "\u{0}"
-__W3165: .dcw "\u{0}"
-__W3166: .dcw "'%s' is not accessible in this context because it is '%s'.\u{0}"
-__W3167: .dcw "Private\u{0}"
-__W3168: .dcw "Protected\u{0}"
-__W3169: .dcw "'%s' is ambiguous between declarations in Modules '%s' and '%s'.\u{0}"
-__W3170: .dcw "'%s' is ambiguous, imported from the namespaces or types '%s' and '%s'.\u{0}"
-__W3171: .dcw "Type '%s' is not defined.\u{0}"
-__W3172: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
-__W3173: .dcw "System\u{0}"
-__W3174: .dcw "nullable\u{0}"
-__W3175: .dcw "lib/Collections.vb has no System.Nullable(Of T).\u{0}"
-__W3176: .dcw "lib/Collections.vb has no System.Nullable(Of T).\u{0}"
-__W3177: .dcw "'?' cannot be used on a type that is not a value type ('%s').\u{0}"
-__W3178: .dcw "nullable\u{0}"
-__W3179: .dcw "System\u{0}"
-__W3180: .dcw "Type 'Decimal' is not supported.\u{0}"
-__W3181: .dcw "Type 'Date' is not supported.\u{0}"
-__W3182: .dcw "'%s' is a namespace and cannot be used as a type.\u{0}"
-__W3183: .dcw "Module '%s' cannot be used as a type.\u{0}"
-__W3184: .dcw "Type '%s' is not supported yet.\u{0}"
+__W3083: .dcw "GetHashCode\u{0}"
+__W3084: .dcw "i\u{0}"
+__W3085: .dcw "obj_hash\u{0}"
+__W3086: .dcw "System\u{0}"
+__W3087: .dcw "Object\u{0}"
+__W3088: .dcw "ReferenceEquals\u{0}"
+__W3089: .dcw "b|objA:o|objB:o\u{0}"
+__W3090: .dcw "ref_equals\u{0}"
+__W3091: .dcw "Microsoft.VisualBasic\u{0}"
+__W3092: .dcw "ControlChars\u{0}"
+__W3093: .dcw "Boolean\u{0}"
+__W3094: .dcw "SByte\u{0}"
+__W3095: .dcw "Byte\u{0}"
+__W3096: .dcw "Int16\u{0}"
+__W3097: .dcw "UInt16\u{0}"
+__W3098: .dcw "Int32\u{0}"
+__W3099: .dcw "UInt32\u{0}"
+__W3100: .dcw "Int64\u{0}"
+__W3101: .dcw "UInt64\u{0}"
+__W3102: .dcw "Single\u{0}"
+__W3103: .dcw "Double\u{0}"
+__W3104: .dcw "Char\u{0}"
+__W3105: .dcw "String\u{0}"
+__W3106: .dcw "Object\u{0}"
+__W3107: .dcw "System\u{0}"
+__W3108: .dcw "System\u{0}"
+__W3109: .dcw "ToString\u{0}"
+__W3110: .dcw "s\u{0}"
+__W3111: .dcw "@tostr\u{0}"
+__W3112: .dcw "String\u{0}"
+__W3113: .dcw "Object\u{0}"
+__W3114: .dcw "Boolean\u{0}"
+__W3115: .dcw "Char\u{0}"
+__W3116: .dcw "s|format:s\u{0}"
+__W3117: .dcw "@tostrf\u{0}"
+__W3118: .dcw "String\u{0}"
+__W3119: .dcw "Object\u{0}"
+__W3120: .dcw "bYyhHiIlLfdc\u{0}"
+__W3121: .dcw "Boolean\u{0}"
+__W3122: .dcw "SByte\u{0}"
+__W3123: .dcw "Byte\u{0}"
+__W3124: .dcw "Int16\u{0}"
+__W3125: .dcw "UInt16\u{0}"
+__W3126: .dcw "Int32\u{0}"
+__W3127: .dcw "UInt32\u{0}"
+__W3128: .dcw "Int64\u{0}"
+__W3129: .dcw "UInt64\u{0}"
+__W3130: .dcw "Single\u{0}"
+__W3131: .dcw "Double\u{0}"
+__W3132: .dcw "Char\u{0}"
+__W3133: .dcw "CompareTo\u{0}"
+__W3134: .dcw "i|value:%c\u{0}"
+__W3135: .dcw "cmp_d\u{0}"
+__W3136: .dcw "ul_cmp\u{0}"
+__W3137: .dcw "cmp_i\u{0}"
+__W3138: .dcw "Equals\u{0}"
+__W3139: .dcw "b|obj:%c\u{0}"
+__W3140: .dcw "eq_d\u{0}"
+__W3141: .dcw "eq_i\u{0}"
+__W3142: .dcw "System.Collections.Generic\u{0}"
+__W3143: .dcw "System.Collections\u{0}"
+__W3144: .dcw "System.Diagnostics\u{0}"
+__W3145: .dcw "System.Linq\u{0}"
+__W3146: .dcw "System.Text\u{0}"
+__W3147: .dcw "System.IO\u{0}"
+__W3148: .dcw "Microsoft.VisualBasic\u{0}"
+__W3149: .dcw "Global\u{0}"
+__W3150: .dcw "Constant expression not representable in type '%s'.\u{0}"
+__W3151: .dcw "True\u{0}"
+__W3152: .dcw "False\u{0}"
+__W3153: .dcw "Overflow.\u{0}"
+__W3154: .dcw "Overflow.\u{0}"
+__W3155: .dcw "Operator '%s' is not defined for types '%s' and '%s'.\u{0}"
+__W3156: .dcw "Operator '%s' is not defined for type '%s'.\u{0}"
+__W3157: .dcw "Late binding is not supported: operator '%s' with an operand of type 'Object'.\u{0}"
+__W3158: .dcw "Type 'Decimal' is not supported.\u{0}"
+__W3159: .dcw "Type 'Date' is not supported.\u{0}"
+__W3160: .dcw "Option Strict On disallows implicit conversions from '%s' to 'Double'.\u{0}"
+__W3161: .dcw "Option Strict On disallows implicit conversions from 'String' to 'Long'.\u{0}"
+__W3162: .dcw "'%s' operator does not accept operands of type '%s'. Operands must be reference or nullable types.\u{0}"
+__W3163: .dcw "Option Strict On disallows implicit conversions from 'String' to '%s'.\u{0}"
+__W3164: .dcw "Long\u{0}"
+__W3165: .dcw "Double\u{0}"
+__W3166: .dcw "Division by zero occurred while evaluating this expression.\u{0}"
+__W3167: .dcw "\u{0}"
+__W3168: .dcw "\u{0}"
+__W3169: .dcw "\u{0}"
+__W3170: .dcw "\u{0}"
+__W3171: .dcw "'%s' is not accessible in this context because it is '%s'.\u{0}"
+__W3172: .dcw "Private\u{0}"
+__W3173: .dcw "Protected\u{0}"
+__W3174: .dcw "'%s' is ambiguous between declarations in Modules '%s' and '%s'.\u{0}"
+__W3175: .dcw "'%s' is ambiguous, imported from the namespaces or types '%s' and '%s'.\u{0}"
+__W3176: .dcw "Type '%s' is not defined.\u{0}"
+__W3177: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
+__W3178: .dcw "System\u{0}"
+__W3179: .dcw "nullable\u{0}"
+__W3180: .dcw "lib/Collections.vb has no System.Nullable(Of T).\u{0}"
+__W3181: .dcw "lib/Collections.vb has no System.Nullable(Of T).\u{0}"
+__W3182: .dcw "'?' cannot be used on a type that is not a value type ('%s').\u{0}"
+__W3183: .dcw "nullable\u{0}"
+__W3184: .dcw "System\u{0}"
 __W3185: .dcw "Type 'Decimal' is not supported.\u{0}"
-__W3186: .dcw "Lambda expression cannot be converted to '%s' because '%s' is not a delegate type.\u{0}"
-__W3187: .dcw "'AddressOf' expression cannot be converted to '%s' because '%s' is not a delegate type.\u{0}"
-__W3188: .dcw "value\u{0}"
-__W3189: .dcw "hasvalue\u{0}"
-__W3190: .dcw "Value of type '%s' cannot be converted to '%s' because the array types have different numbers of dimensions.\u{0}"
-__W3191: .dcw "Value of type '%s' cannot be converted to '%s'.\u{0}"
-__W3192: .dcw "System.Collections.Generic\u{0}"
-__W3193: .dcw "arraywrapper\u{0}"
-__W3194: .dcw "lib/Collections.vb has no ArrayWrapper(Of T)\u{0}"
-__W3195: .dcw "Option Strict On disallows implicit conversions from '%s' to '%s'.\u{0}"
-__W3196: .dcw "Private \u{0}"
-__W3197: .dcw "Friend \u{0}"
-__W3198: .dcw "Public \u{0}"
-__W3199: .dcw "Shared \u{0}"
-__W3200: .dcw "Function \u{0}"
-__W3201: .dcw "Sub \u{0}"
-__W3202: .dcw ", \u{0}"
-__W3203: .dcw "ByRef \u{0}"
-__W3204: .dcw "Optional \u{0}"
-__W3205: .dcw "ParamArray \u{0}"
-__W3206: .dcw "%s As %s\u{0}"
-__W3207: .dcw " As %s\u{0}"
-__W3208: .dcw "Too many arguments to '%s'.\u{0}"
-__W3209: .dcw "Argument not specified for parameter '%s' of '%s'.\u{0}"
-__W3210: .dcw "Omitted argument cannot match a ParamArray parameter.\u{0}"
-__W3211: .dcw "'%s' is not a parameter of '%s'.\u{0}"
-__W3212: .dcw "Parameter '%s' already has a matching argument.\u{0}"
-__W3213: .dcw "Overload resolution failed.\u{0}"
-__W3214: .dcw "Array bounds cannot appear here.\u{0}"
-__W3215: .dcw "System\u{0}"
-__W3216: .dcw "%s_members\u{0}"
-__W3217: .dcw "System\u{0}"
-__W3218: .dcw "'%s' is not accessible in this context.\u{0}"
-__W3219: .dcw "Overload resolution failed because no accessible '%s' accepts this number of arguments.\u{0}"
-__W3220: .dcw "Overload resolution failed because no accessible '%s' can be called with these arguments.\u{0}"
-__W3221: .dcw "Overload resolution failed because no accessible '%s' is most specific for these arguments.\u{0}"
-__W3222: .dcw "operator \u{0}"
-__W3223: .dcw "operator ctype\u{0}"
-__W3224: .dcw "'%s' is not declared. It may be inaccessible due to its protection level.\u{0}"
-__W3225: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
-__W3226: .dcw "Cannot refer to an instance member of a class from within a shared method or shared member initializer without an explicit instance of the class.\u{0}"
-__W3227: .dcw "Type character '%c' does not match declared data type '%s'.\u{0}"
-__W3228: .dcw "'%s' is an event, and cannot be called directly. Use a 'RaiseEvent' statement to raise an event.\u{0}"
-__W3229: .dcw "Property '%s' is 'WriteOnly'.\u{0}"
-__W3230: .dcw "Expression does not produce a value.\u{0}"
-__W3231: .dcw "'%s' is a module and cannot be referenced as an expression.\u{0}"
-__W3232: .dcw "'%s' is a type and cannot be used as an expression.\u{0}"
-__W3233: .dcw "'%s' is a namespace and cannot be used as an expression.\u{0}"
-__W3234: .dcw "Expression does not produce a value.\u{0}"
-__W3235: .dcw "length\u{0}"
-__W3236: .dcw "length\u{0}"
-__W3237: .dcw "Length\u{0}"
-__W3238: .dcw "'%s' is not a member of '%s'.\u{0}"
-__W3239: .dcw "'%s' is a type and cannot be used as an expression.\u{0}"
-__W3240: .dcw "'%s' is valid only within an instance method.\u{0}"
-__W3241: .dcw "MyBase\u{0}"
-__W3242: .dcw "MyClass\u{0}"
-__W3243: .dcw "new\u{0}"
-__W3244: .dcw "'%s' is not a member of '%s'.\u{0}"
-__W3245: .dcw "Object\u{0}"
-__W3246: .dcw "new\u{0}"
-__W3247: .dcw "'%s' is not a member of '%s'.\u{0}"
-__W3248: .dcw "Reference to a non-shared member requires an object reference.\u{0}"
-__W3249: .dcw "Array index expected.\u{0}"
-__W3250: .dcw "Named arguments are not valid as array subscripts.\u{0}"
-__W3251: .dcw "Array bounds cannot appear here.\u{0}"
-__W3252: .dcw "Too many arguments to 'Public ReadOnly Default Property Chars(index As Integer) As Char'.\u{0}"
-__W3253: .dcw "Expression is not an array or a method, and cannot have an argument list.\u{0}"
-__W3254: .dcw "Number of indices is less than the number of dimensions of the indexed array.\u{0}"
-__W3255: .dcw "Number of indices exceeds the number of dimensions of the indexed array.\u{0}"
-__W3256: .dcw "%s '%s' cannot be indexed because it has no default property.\u{0}"
-__W3257: .dcw "Structure\u{0}"
-__W3258: .dcw "Interface\u{0}"
-__W3259: .dcw "Class\u{0}"
-__W3260: .dcw "tostring\u{0}"
-__W3261: .dcw "'%s' operator does not accept operands of type '%s'. Operands must be reference or nullable types.\u{0}"
-__W3262: .dcw "hasvalue\u{0}"
-__W3263: .dcw "Operators on nullable values ('lifted' operators) are\u{0}"
-__W3264: .dcw "Type 'Decimal' is not supported.\u{0}"
-__W3265: .dcw "Type 'Date' is not supported.\u{0}"
-__W3266: .dcw "'TryCast' operands must be class-constrained type parameter or reference type, but '%s' is a value type.\u{0}"
-__W3267: .dcw "Cannot infer a common type for the second and third operands of the 'If' operator. One must have a widening conversion to the other.\u{0}"
-__W3268: .dcw "hasvalue\u{0}"
-__W3269: .dcw "'If(nullable, nullable)' is\u{0}"
-__W3270: .dcw "getvalueordefault\u{0}"
-__W3271: .dcw "First operand in a binary 'If' expression must be a nullable value type, a reference type, or an unconstrained generic type.\u{0}"
-__W3272: .dcw "Cannot infer a common type for the first and second operands of the binary 'If' operator. One must have a widening conversion to the other.\u{0}"
-__W3273: .dcw "Array initializer has too few dimensions.\u{0}"
-__W3274: .dcw "Array initializer is missing %d elements.\u{0}"
-__W3275: .dcw "Array initializer has %d too many elements.\u{0}"
-__W3276: .dcw "Cannot infer an element type, and Option Strict On does not allow 'Object' to be assumed.\u{0}"
-__W3277: .dcw "Array lower bounds can be only '0'.\u{0}"
-__W3278: .dcw "Array initializer is missing %d elements.\u{0}"
-__W3279: .dcw "Array initializer has %d too many elements.\u{0}"
-__W3280: .dcw "Constant expression is required.\u{0}"
-__W3281: .dcw "Too many arguments to 'Public Sub New()'.\u{0}"
-__W3282: .dcw "'New' cannot be used with the type '%s'.\u{0}"
-__W3283: .dcw "Delegate '%s' requires an 'AddressOf' expression or lambda expression as the only argument to its constructor.\u{0}"
-__W3284: .dcw "'New' cannot be used on a class that is declared 'MustInherit'.\u{0}"
-__W3285: .dcw "Too many arguments to 'Public Sub New()'.\u{0}"
-__W3286: .dcw "add\u{0}"
-__W3287: .dcw "Add\u{0}"
-__W3288: .dcw "Type '%s' cannot be initialized with a collection initializer because it does not have an accessible 'Add' method.\u{0}"
-__W3289: .dcw "'%s' is not a member of '%s'.\u{0}"
-__W3290: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
-__W3291: .dcw "value\u{0}"
-__W3292: .dcw "'?' cannot be applied to an operand of type '%s'; it requires a reference or nullable type.\u{0}"
-__W3293: .dcw "Type 'Decimal' is not supported.\u{0}"
-__W3294: .dcw "Global\u{0}"
-__W3295: .dcw "This expression does not have a name.\u{0}"
-__W3296: .dcw "Constant expression is required.\u{0}"
-__W3297: .dcw "Array bounds cannot appear here.\u{0}"
-__W3298: .dcw "'AddressOf' operand must be the name of a method (without parentheses).\u{0}"
-__W3299: .dcw "'TypeOf ... Is' requires its left operand to have a reference type, but this operand has the value type '%s'.\u{0}"
-__W3300: .dcw "Expression of type '%s' can never be of type '%s'.\u{0}"
-__W3301: .dcw "'GetType' is\u{0}"
-__W3302: .dcw "'Me' is valid only within an instance method.\u{0}"
-__W3303: .dcw "'MyBase' and 'MyClass' are\u{0}"
-__W3304: .dcw "Dictionary access ('!') is\u{0}"
-__W3305: .dcw "Expression expected.\u{0}"
-__W3306: .dcw "Statements are nested too deeply.\u{0}"
-__W3307: .dcw "%llu\u{0}"
-__W3308: .dcw "Label '%s' is not defined.\u{0}"
-__W3309: .dcw "a 'Try', 'Catch' or 'Finally'\u{0}"
-__W3310: .dcw "a 'Using'\u{0}"
-__W3311: .dcw "a 'With'\u{0}"
-__W3312: .dcw "a 'SyncLock'\u{0}"
-__W3313: .dcw "a 'For' or 'For Each'\u{0}"
-__W3314: .dcw "'GoTo %s' is not valid because '%s' is inside %s statement that does not contain this statement.\u{0}"
-__W3315: .dcw "'%s' is already declared as a parameter of this method.\u{0}"
-__W3316: .dcw "Local variable cannot have the same name as the function containing it.\u{0}"
-__W3317: .dcw "Local variable '%s' is already declared in the current block.\u{0}"
-__W3318: .dcw "Variable '%s' hides a variable in an enclosing block.\u{0}"
-__W3319: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
-__W3320: .dcw "Array lower bounds can be only '0'.\u{0}"
-__W3321: .dcw "Constants must have a value.\u{0}"
-__W3322: .dcw "Constant expression is required.\u{0}"
-__W3323: .dcw "Constants must be of an intrinsic or enumerated type, not a class, structure, type parameter, or array type.\u{0}"
-__W3324: .dcw "Constant expression is required.\u{0}"
-__W3325: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
-__W3326: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
-__W3327: .dcw "Arrays cannot be declared with 'New'.\u{0}"
+__W3186: .dcw "Type 'Date' is not supported.\u{0}"
+__W3187: .dcw "'%s' is a namespace and cannot be used as a type.\u{0}"
+__W3188: .dcw "Module '%s' cannot be used as a type.\u{0}"
+__W3189: .dcw "Type '%s' is not supported yet.\u{0}"
+__W3190: .dcw "Type 'Decimal' is not supported.\u{0}"
+__W3191: .dcw "Lambda expression cannot be converted to '%s' because '%s' is not a delegate type.\u{0}"
+__W3192: .dcw "'AddressOf' expression cannot be converted to '%s' because '%s' is not a delegate type.\u{0}"
+__W3193: .dcw "value\u{0}"
+__W3194: .dcw "hasvalue\u{0}"
+__W3195: .dcw "Value of type '%s' cannot be converted to '%s' because the array types have different numbers of dimensions.\u{0}"
+__W3196: .dcw "Value of type '%s' cannot be converted to '%s'.\u{0}"
+__W3197: .dcw "System.Collections.Generic\u{0}"
+__W3198: .dcw "arraywrapper\u{0}"
+__W3199: .dcw "lib/Collections.vb has no ArrayWrapper(Of T)\u{0}"
+__W3200: .dcw "Option Strict On disallows implicit conversions from '%s' to '%s'.\u{0}"
+__W3201: .dcw "Private \u{0}"
+__W3202: .dcw "Friend \u{0}"
+__W3203: .dcw "Public \u{0}"
+__W3204: .dcw "Shared \u{0}"
+__W3205: .dcw "Function \u{0}"
+__W3206: .dcw "Sub \u{0}"
+__W3207: .dcw ", \u{0}"
+__W3208: .dcw "ByRef \u{0}"
+__W3209: .dcw "Optional \u{0}"
+__W3210: .dcw "ParamArray \u{0}"
+__W3211: .dcw "%s As %s\u{0}"
+__W3212: .dcw " As %s\u{0}"
+__W3213: .dcw "Too many arguments to '%s'.\u{0}"
+__W3214: .dcw "Argument not specified for parameter '%s' of '%s'.\u{0}"
+__W3215: .dcw "Omitted argument cannot match a ParamArray parameter.\u{0}"
+__W3216: .dcw "'%s' is not a parameter of '%s'.\u{0}"
+__W3217: .dcw "Parameter '%s' already has a matching argument.\u{0}"
+__W3218: .dcw "Overload resolution failed.\u{0}"
+__W3219: .dcw "Array bounds cannot appear here.\u{0}"
+__W3220: .dcw "System\u{0}"
+__W3221: .dcw "%s_members\u{0}"
+__W3222: .dcw "System\u{0}"
+__W3223: .dcw "'%s' is not accessible in this context.\u{0}"
+__W3224: .dcw "Overload resolution failed because no accessible '%s' accepts this number of arguments.\u{0}"
+__W3225: .dcw "Overload resolution failed because no accessible '%s' can be called with these arguments.\u{0}"
+__W3226: .dcw "Overload resolution failed because no accessible '%s' is most specific for these arguments.\u{0}"
+__W3227: .dcw "operator \u{0}"
+__W3228: .dcw "operator ctype\u{0}"
+__W3229: .dcw "'%s' is not declared. It may be inaccessible due to its protection level.\u{0}"
+__W3230: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
+__W3231: .dcw "Cannot refer to an instance member of a class from within a shared method or shared member initializer without an explicit instance of the class.\u{0}"
+__W3232: .dcw "Type character '%c' does not match declared data type '%s'.\u{0}"
+__W3233: .dcw "'%s' is an event, and cannot be called directly. Use a 'RaiseEvent' statement to raise an event.\u{0}"
+__W3234: .dcw "Property '%s' is 'WriteOnly'.\u{0}"
+__W3235: .dcw "Expression does not produce a value.\u{0}"
+__W3236: .dcw "'%s' is a module and cannot be referenced as an expression.\u{0}"
+__W3237: .dcw "'%s' is a type and cannot be used as an expression.\u{0}"
+__W3238: .dcw "'%s' is a namespace and cannot be used as an expression.\u{0}"
+__W3239: .dcw "Expression does not produce a value.\u{0}"
+__W3240: .dcw "length\u{0}"
+__W3241: .dcw "length\u{0}"
+__W3242: .dcw "Length\u{0}"
+__W3243: .dcw "'%s' is not a member of '%s'.\u{0}"
+__W3244: .dcw "'%s' is a type and cannot be used as an expression.\u{0}"
+__W3245: .dcw "'%s' is valid only within an instance method.\u{0}"
+__W3246: .dcw "MyBase\u{0}"
+__W3247: .dcw "MyClass\u{0}"
+__W3248: .dcw "new\u{0}"
+__W3249: .dcw "'%s' is not a member of '%s'.\u{0}"
+__W3250: .dcw "Object\u{0}"
+__W3251: .dcw "new\u{0}"
+__W3252: .dcw "'%s' is not a member of '%s'.\u{0}"
+__W3253: .dcw "Reference to a non-shared member requires an object reference.\u{0}"
+__W3254: .dcw "Array index expected.\u{0}"
+__W3255: .dcw "Named arguments are not valid as array subscripts.\u{0}"
+__W3256: .dcw "Array bounds cannot appear here.\u{0}"
+__W3257: .dcw "Too many arguments to 'Public ReadOnly Default Property Chars(index As Integer) As Char'.\u{0}"
+__W3258: .dcw "Expression is not an array or a method, and cannot have an argument list.\u{0}"
+__W3259: .dcw "Number of indices is less than the number of dimensions of the indexed array.\u{0}"
+__W3260: .dcw "Number of indices exceeds the number of dimensions of the indexed array.\u{0}"
+__W3261: .dcw "%s '%s' cannot be indexed because it has no default property.\u{0}"
+__W3262: .dcw "Structure\u{0}"
+__W3263: .dcw "Interface\u{0}"
+__W3264: .dcw "Class\u{0}"
+__W3265: .dcw "tostring\u{0}"
+__W3266: .dcw "'%s' operator does not accept operands of type '%s'. Operands must be reference or nullable types.\u{0}"
+__W3267: .dcw "hasvalue\u{0}"
+__W3268: .dcw "Operators on nullable values ('lifted' operators) are\u{0}"
+__W3269: .dcw "Type 'Decimal' is not supported.\u{0}"
+__W3270: .dcw "Type 'Date' is not supported.\u{0}"
+__W3271: .dcw "'TryCast' operands must be class-constrained type parameter or reference type, but '%s' is a value type.\u{0}"
+__W3272: .dcw "Cannot infer a common type for the second and third operands of the 'If' operator. One must have a widening conversion to the other.\u{0}"
+__W3273: .dcw "hasvalue\u{0}"
+__W3274: .dcw "'If(nullable, nullable)' is\u{0}"
+__W3275: .dcw "getvalueordefault\u{0}"
+__W3276: .dcw "First operand in a binary 'If' expression must be a nullable value type, a reference type, or an unconstrained generic type.\u{0}"
+__W3277: .dcw "Cannot infer a common type for the first and second operands of the binary 'If' operator. One must have a widening conversion to the other.\u{0}"
+__W3278: .dcw "Array initializer has too few dimensions.\u{0}"
+__W3279: .dcw "Array initializer is missing %d elements.\u{0}"
+__W3280: .dcw "Array initializer has %d too many elements.\u{0}"
+__W3281: .dcw "Cannot infer an element type, and Option Strict On does not allow 'Object' to be assumed.\u{0}"
+__W3282: .dcw "Array lower bounds can be only '0'.\u{0}"
+__W3283: .dcw "Array initializer is missing %d elements.\u{0}"
+__W3284: .dcw "Array initializer has %d too many elements.\u{0}"
+__W3285: .dcw "Constant expression is required.\u{0}"
+__W3286: .dcw "Too many arguments to 'Public Sub New()'.\u{0}"
+__W3287: .dcw "'New' cannot be used with the type '%s'.\u{0}"
+__W3288: .dcw "Delegate '%s' requires an 'AddressOf' expression or lambda expression as the only argument to its constructor.\u{0}"
+__W3289: .dcw "'New' cannot be used on a class that is declared 'MustInherit'.\u{0}"
+__W3290: .dcw "Too many arguments to 'Public Sub New()'.\u{0}"
+__W3291: .dcw "add\u{0}"
+__W3292: .dcw "Add\u{0}"
+__W3293: .dcw "Type '%s' cannot be initialized with a collection initializer because it does not have an accessible 'Add' method.\u{0}"
+__W3294: .dcw "'%s' is not a member of '%s'.\u{0}"
+__W3295: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
+__W3296: .dcw "value\u{0}"
+__W3297: .dcw "'?' cannot be applied to an operand of type '%s'; it requires a reference or nullable type.\u{0}"
+__W3298: .dcw "Type 'Decimal' is not supported.\u{0}"
+__W3299: .dcw "Global\u{0}"
+__W3300: .dcw "This expression does not have a name.\u{0}"
+__W3301: .dcw "Constant expression is required.\u{0}"
+__W3302: .dcw "Array bounds cannot appear here.\u{0}"
+__W3303: .dcw "'AddressOf' operand must be the name of a method (without parentheses).\u{0}"
+__W3304: .dcw "'TypeOf ... Is' requires its left operand to have a reference type, but this operand has the value type '%s'.\u{0}"
+__W3305: .dcw "Expression of type '%s' can never be of type '%s'.\u{0}"
+__W3306: .dcw "'GetType' is\u{0}"
+__W3307: .dcw "'Me' is valid only within an instance method.\u{0}"
+__W3308: .dcw "'MyBase' and 'MyClass' are\u{0}"
+__W3309: .dcw "Dictionary access ('!') is\u{0}"
+__W3310: .dcw "Expression expected.\u{0}"
+__W3311: .dcw "Statements are nested too deeply.\u{0}"
+__W3312: .dcw "%llu\u{0}"
+__W3313: .dcw "Label '%s' is not defined.\u{0}"
+__W3314: .dcw "a 'Try', 'Catch' or 'Finally'\u{0}"
+__W3315: .dcw "a 'Using'\u{0}"
+__W3316: .dcw "a 'With'\u{0}"
+__W3317: .dcw "a 'SyncLock'\u{0}"
+__W3318: .dcw "a 'For' or 'For Each'\u{0}"
+__W3319: .dcw "'GoTo %s' is not valid because '%s' is inside %s statement that does not contain this statement.\u{0}"
+__W3320: .dcw "'%s' is already declared as a parameter of this method.\u{0}"
+__W3321: .dcw "Local variable cannot have the same name as the function containing it.\u{0}"
+__W3322: .dcw "Local variable '%s' is already declared in the current block.\u{0}"
+__W3323: .dcw "Variable '%s' hides a variable in an enclosing block.\u{0}"
+__W3324: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
+__W3325: .dcw "Array lower bounds can be only '0'.\u{0}"
+__W3326: .dcw "Constants must have a value.\u{0}"
+__W3327: .dcw "Constant expression is required.\u{0}"
 __W3328: .dcw "Constants must be of an intrinsic or enumerated type, not a class, structure, type parameter, or array type.\u{0}"
-__W3329: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3330: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3331: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3332: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
-__W3333: .dcw "'ReadOnly' variable cannot be the target of an assignment.\u{0}"
-__W3334: .dcw "Expression is a value and therefore cannot be the target of an assignment.\u{0}"
-__W3335: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
-__W3336: .dcw "Expression is a value and therefore cannot be the target of an assignment.\u{0}"
-__W3337: .dcw "Constant cannot be the target of an assignment.\u{0}"
-__W3338: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
+__W3329: .dcw "Constant expression is required.\u{0}"
+__W3330: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
+__W3331: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
+__W3332: .dcw "Arrays cannot be declared with 'New'.\u{0}"
+__W3333: .dcw "Constants must be of an intrinsic or enumerated type, not a class, structure, type parameter, or array type.\u{0}"
+__W3334: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3335: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3336: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3337: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
+__W3338: .dcw "'ReadOnly' variable cannot be the target of an assignment.\u{0}"
 __W3339: .dcw "Expression is a value and therefore cannot be the target of an assignment.\u{0}"
-__W3340: .dcw "Constructor call is valid only as the first statement in an instance constructor.\u{0}"
-__W3341: .dcw "Expression is not a method.\u{0}"
-__W3342: .dcw "Constructor call is valid only as the first statement in an instance constructor.\u{0}"
-__W3343: .dcw "Next control variable does not match For loop control variable '%s'.\u{0}"
-__W3344: .dcw "\u{0}"
-__W3345: .dcw "'For' loop control variable cannot be of type '%s' because the type does not support the required operators.\u{0}"
-__W3346: .dcw "'For' loops with an 'Object' control variable are\u{0}"
-__W3347: .dcw "$t%d\u{0}"
-__W3348: .dcw "System\u{0}"
-__W3349: .dcw "idisposable\u{0}"
-__W3350: .dcw "The type 'System.IDisposable' is not defined (lib/System.vb is missing).\u{0}"
-__W3351: .dcw "dispose\u{0}"
-__W3352: .dcw "GetEnumerator\u{0}"
-__W3353: .dcw "System.Collections\u{0}"
-__W3354: .dcw "ienumerable\u{0}"
-__W3355: .dcw "GetEnumerator\u{0}"
-__W3356: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
-__W3357: .dcw "MoveNext\u{0}"
-__W3358: .dcw "Current\u{0}"
-__W3359: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
-__W3360: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
-__W3361: .dcw "Continue\u{0}"
-__W3362: .dcw "Exit\u{0}"
-__W3363: .dcw "Branching out of a 'Finally' is not valid.\u{0}"
-__W3364: .dcw "'Exit Sub' is not valid in a Function or Property.\u{0}"
-__W3365: .dcw "'Exit Function' is not valid in a Sub or Property.\u{0}"
-__W3366: .dcw "'Exit Property' is not valid in a Function or Sub.\u{0}"
-__W3367: .dcw "'Exit Select' can only appear inside a 'Select' statement.\u{0}"
-__W3368: .dcw "'%s %s' can only appear inside a '%s' statement.\u{0}"
-__W3369: .dcw "Branching out of a 'Finally' is not valid.\u{0}"
-__W3370: .dcw "'Return' statement in a Sub or a Set cannot return a value.\u{0}"
-__W3371: .dcw "'Return' statement in a Function, Get, or Operator must return a value.\u{0}"
-__W3372: .dcw "'ReDim' statement requires an array.\u{0}"
-__W3373: .dcw "'ReDim' cannot change the number of dimensions of an array.\u{0}"
-__W3374: .dcw "'Erase' statement requires an array.\u{0}"
-__W3375: .dcw "System\u{0}"
-__W3376: .dcw "exception\u{0}"
-__W3377: .dcw "The type 'System.Exception' is not defined (lib/System.vb is missing).\u{0}"
-__W3378: .dcw "'Catch' cannot catch type '%s' because it is not 'System.Exception' or a class that inherits from 'System.Exception'.\u{0}"
-__W3379: .dcw "'Catch' cannot catch type '%s' because it is not 'System.Exception' or a class that inherits from 'System.Exception'.\u{0}"
-__W3380: .dcw "'Throw' statement cannot omit operand outside a 'Catch' statement or inside a 'Finally' statement.\u{0}"
-__W3381: .dcw "Value of type '%s' cannot be converted to 'System.Exception'.\u{0}"
-__W3382: .dcw "Leading '.' or '!' can only appear inside a 'With' statement.\u{0}"
-__W3383: .dcw "'With' statements are nested too deeply.\u{0}"
-__W3384: .dcw "System.Threading\u{0}"
-__W3385: .dcw "monitor\u{0}"
-__W3386: .dcw "System.Threading.Monitor.%s is missing.\u{0}"
-__W3387: .dcw "'SyncLock' operand cannot be of type '%s' because '%s' is not a reference type.\u{0}"
-__W3388: .dcw "enter\u{0}"
-__W3389: .dcw "exit\u{0}"
-__W3390: .dcw "'Using' operand of type '%s' must implement 'System.IDisposable'.\u{0}"
-__W3391: .dcw "'Using' resource variable must have an explicit initialization.\u{0}"
-__W3392: .dcw "System\u{0}"
-__W3393: .dcw "delegate\u{0}"
-__W3394: .dcw "'AddHandler' or 'RemoveHandler' statement event operand must be a dot-qualified expression or a simple name.\u{0}"
-__W3395: .dcw "combine\u{0}"
-__W3396: .dcw "remove\u{0}"
-__W3397: .dcw "'%s' is not an event of '%s'.\u{0}"
-__W3398: .dcw "\u{0}"
-__W3399: .dcw "Label '%s' is already defined in the current method.\u{0}"
-__W3400: .dcw "Statement is not supported.\u{0}"
-__W3401: .dcw "'%s' is already declared as a type in this %s.\u{0}"
-__W3402: .dcw "namespace\u{0}"
-__W3403: .dcw "type\u{0}"
-__W3404: .dcw "'%s' is already declared as %s in this %s.\u{0}"
-__W3405: .dcw "a type\u{0}"
-__W3406: .dcw "a member\u{0}"
+__W3340: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
+__W3341: .dcw "Expression is a value and therefore cannot be the target of an assignment.\u{0}"
+__W3342: .dcw "Constant cannot be the target of an assignment.\u{0}"
+__W3343: .dcw "Property '%s' is 'ReadOnly'.\u{0}"
+__W3344: .dcw "Expression is a value and therefore cannot be the target of an assignment.\u{0}"
+__W3345: .dcw "Constructor call is valid only as the first statement in an instance constructor.\u{0}"
+__W3346: .dcw "Expression is not a method.\u{0}"
+__W3347: .dcw "Constructor call is valid only as the first statement in an instance constructor.\u{0}"
+__W3348: .dcw "Next control variable does not match For loop control variable '%s'.\u{0}"
+__W3349: .dcw "\u{0}"
+__W3350: .dcw "'For' loop control variable cannot be of type '%s' because the type does not support the required operators.\u{0}"
+__W3351: .dcw "'For' loops with an 'Object' control variable are\u{0}"
+__W3352: .dcw "$t%d\u{0}"
+__W3353: .dcw "System\u{0}"
+__W3354: .dcw "idisposable\u{0}"
+__W3355: .dcw "The type 'System.IDisposable' is not defined (lib/System.vb is missing).\u{0}"
+__W3356: .dcw "dispose\u{0}"
+__W3357: .dcw "GetEnumerator\u{0}"
+__W3358: .dcw "System.Collections\u{0}"
+__W3359: .dcw "ienumerable\u{0}"
+__W3360: .dcw "GetEnumerator\u{0}"
+__W3361: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
+__W3362: .dcw "MoveNext\u{0}"
+__W3363: .dcw "Current\u{0}"
+__W3364: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
+__W3365: .dcw "Expression is of type '%s', which is not a collection type.\u{0}"
+__W3366: .dcw "Continue\u{0}"
+__W3367: .dcw "Exit\u{0}"
+__W3368: .dcw "Branching out of a 'Finally' is not valid.\u{0}"
+__W3369: .dcw "'Exit Sub' is not valid in a Function or Property.\u{0}"
+__W3370: .dcw "'Exit Function' is not valid in a Sub or Property.\u{0}"
+__W3371: .dcw "'Exit Property' is not valid in a Function or Sub.\u{0}"
+__W3372: .dcw "'Exit Select' can only appear inside a 'Select' statement.\u{0}"
+__W3373: .dcw "'%s %s' can only appear inside a '%s' statement.\u{0}"
+__W3374: .dcw "Branching out of a 'Finally' is not valid.\u{0}"
+__W3375: .dcw "'Return' statement in a Sub or a Set cannot return a value.\u{0}"
+__W3376: .dcw "'Return' statement in a Function, Get, or Operator must return a value.\u{0}"
+__W3377: .dcw "'ReDim' statement requires an array.\u{0}"
+__W3378: .dcw "'ReDim' cannot change the number of dimensions of an array.\u{0}"
+__W3379: .dcw "'Erase' statement requires an array.\u{0}"
+__W3380: .dcw "System\u{0}"
+__W3381: .dcw "exception\u{0}"
+__W3382: .dcw "The type 'System.Exception' is not defined (lib/System.vb is missing).\u{0}"
+__W3383: .dcw "'Catch' cannot catch type '%s' because it is not 'System.Exception' or a class that inherits from 'System.Exception'.\u{0}"
+__W3384: .dcw "'Catch' cannot catch type '%s' because it is not 'System.Exception' or a class that inherits from 'System.Exception'.\u{0}"
+__W3385: .dcw "'Throw' statement cannot omit operand outside a 'Catch' statement or inside a 'Finally' statement.\u{0}"
+__W3386: .dcw "Value of type '%s' cannot be converted to 'System.Exception'.\u{0}"
+__W3387: .dcw "Leading '.' or '!' can only appear inside a 'With' statement.\u{0}"
+__W3388: .dcw "'With' statements are nested too deeply.\u{0}"
+__W3389: .dcw "System.Threading\u{0}"
+__W3390: .dcw "monitor\u{0}"
+__W3391: .dcw "System.Threading.Monitor.%s is missing.\u{0}"
+__W3392: .dcw "'SyncLock' operand cannot be of type '%s' because '%s' is not a reference type.\u{0}"
+__W3393: .dcw "enter\u{0}"
+__W3394: .dcw "exit\u{0}"
+__W3395: .dcw "'Using' operand of type '%s' must implement 'System.IDisposable'.\u{0}"
+__W3396: .dcw "'Using' resource variable must have an explicit initialization.\u{0}"
+__W3397: .dcw "System\u{0}"
+__W3398: .dcw "delegate\u{0}"
+__W3399: .dcw "'AddHandler' or 'RemoveHandler' statement event operand must be a dot-qualified expression or a simple name.\u{0}"
+__W3400: .dcw "combine\u{0}"
+__W3401: .dcw "remove\u{0}"
+__W3402: .dcw "'%s' is not an event of '%s'.\u{0}"
+__W3403: .dcw "\u{0}"
+__W3404: .dcw "Label '%s' is already defined in the current method.\u{0}"
+__W3405: .dcw "Statement is not supported.\u{0}"
+__W3406: .dcw "'%s' is already declared as a type in this %s.\u{0}"
 __W3407: .dcw "namespace\u{0}"
-__W3408: .dcw "module\u{0}"
-__W3409: .dcw "type\u{0}"
-__W3410: .dcw "'%s' is already declared in this enum.\u{0}"
-__W3411: .dcw "a method\u{0}"
-__W3412: .dcw "a variable\u{0}"
-__W3413: .dcw "a constant\u{0}"
-__W3414: .dcw "a module\u{0}"
-__W3415: .dcw "a namespace\u{0}"
-__W3416: .dcw "a member\u{0}"
-__W3417: .dcw "'%s' is already declared as %s in this %s.\u{0}"
-__W3418: .dcw "module\u{0}"
-__W3419: .dcw "namespace\u{0}"
-__W3420: .dcw "module '%s' and module '%s' conflict in namespace '%s'.\u{0}"
-__W3421: .dcw "<Default>\u{0}"
-__W3422: .dcw "'%s' is already declared as %s in this namespace.\u{0}"
-__W3423: .dcw "Properties are\u{0}"
-__W3424: .dcw "Constructors are\u{0}"
-__W3425: .dcw "Operators are\u{0}"
-__W3426: .dcw "Nested types are\u{0}"
+__W3408: .dcw "type\u{0}"
+__W3409: .dcw "'%s' is already declared as %s in this %s.\u{0}"
+__W3410: .dcw "a type\u{0}"
+__W3411: .dcw "a member\u{0}"
+__W3412: .dcw "namespace\u{0}"
+__W3413: .dcw "module\u{0}"
+__W3414: .dcw "type\u{0}"
+__W3415: .dcw "'%s' is already declared in this enum.\u{0}"
+__W3416: .dcw "a method\u{0}"
+__W3417: .dcw "a variable\u{0}"
+__W3418: .dcw "a constant\u{0}"
+__W3419: .dcw "a module\u{0}"
+__W3420: .dcw "a namespace\u{0}"
+__W3421: .dcw "a member\u{0}"
+__W3422: .dcw "'%s' is already declared as %s in this %s.\u{0}"
+__W3423: .dcw "module\u{0}"
+__W3424: .dcw "namespace\u{0}"
+__W3425: .dcw "module '%s' and module '%s' conflict in namespace '%s'.\u{0}"
+__W3426: .dcw "<Default>\u{0}"
 __W3427: .dcw "'%s' is already declared as %s in this namespace.\u{0}"
-__W3428: .dcw "Microsoft.VisualBasic\u{0}"
-__W3429: .dcw "System\u{0}"
-__W3430: .dcw "System.Collections\u{0}"
-__W3431: .dcw "System.Collections.Generic\u{0}"
-__W3432: .dcw "System.Diagnostics\u{0}"
-__W3433: .dcw "System.Linq\u{0}"
-__W3434: .dcw "strict\u{0}"
-__W3435: .dcw "explicit\u{0}"
-__W3436: .dcw "infer\u{0}"
-__W3437: .dcw "On\u{0}"
-__W3438: .dcw "Text\u{0}"
-__W3439: .dcw "Strict\u{0}"
-__W3440: .dcw "Explicit\u{0}"
-__W3441: .dcw "Infer\u{0}"
-__W3442: .dcw "Compare\u{0}"
-__W3443: .dcw "'Option %s' statement can only appear once per file.\u{0}"
-__W3444: .dcw "'Imports' of a module is not supported; import its namespace.\u{0}"
-__W3445: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
-__W3446: .dcw "Array bounds cannot appear in type specifiers.\u{0}"
-__W3447: .dcw "Option Strict On requires that all method parameters have an 'As' clause.\u{0}"
-__W3448: .dcw "Parameter already declared with name '%s'.\u{0}"
-__W3449: .dcw "End of parameter list expected. Cannot define parameters after a paramarray parameter.\u{0}"
-__W3450: .dcw "ParamArray parameter must be a one-dimensional array.\u{0}"
-__W3451: .dcw "ParamArray parameters must be declared 'ByVal'.\u{0}"
-__W3452: .dcw "ParamArray parameters cannot be combined with Optional parameters.\u{0}"
-__W3453: .dcw "Optional parameters must specify a default value.\u{0}"
-__W3454: .dcw "Only 'Optional' parameters can have default values.\u{0}"
-__W3455: .dcw "'Optional' expected.\u{0}"
-__W3456: .dcw "Generic methods are\u{0}"
-__W3457: .dcw "'Extension' attribute can be applied only to 'Module', 'Sub', or 'Function' declarations.\u{0}"
-__W3458: .dcw "Extension method '%s' has no parameters or its first parameter is 'Optional' or 'ParamArray'.\u{0}"
-__W3459: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
-__W3460: .dcw "Option Strict On requires all Function, Property, and Operator declarations to have an 'As' clause.\u{0}"
-__W3461: .dcw "'%s' and '%s' cannot overload each other because they differ only by return types.\u{0}"
-__W3462: .dcw "'%s' has multiple definitions with identical signatures.\u{0}"
-__W3463: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
-__W3464: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
-__W3465: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3466: .dcw "The constant '%s' cannot depend on its own value.\u{0}"
-__W3467: .dcw "Constant expression is required.\u{0}"
-__W3468: .dcw "Constants must be of an intrinsic or enumerated type, not a class, structure, type parameter, or array type.\u{0}"
-__W3469: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3470: .dcw "First statement of this 'Sub New' must be a call to 'MyBase.New' or 'MyClass.New' because base class '%s' of '%s' does not have an accessible 'Sub New' that can be called with no arguments.\u{0}"
-__W3471: .dcw "new\u{0}"
-__W3472: .dcw "'%s' is already declared as %s in this %s.\u{0}"
-__W3473: .dcw "structure\u{0}"
-__W3474: .dcw "class\u{0}"
-__W3475: .dcw "Properties with no required parameters cannot be declared 'Default'.\u{0}"
-__W3476: .dcw "Overridable auto-implemented properties are\u{0}"
-__W3477: .dcw "Auto-implemented properties cannot have parameters.\u{0}"
-__W3478: .dcw "'%s' is already declared in this class.\u{0}"
-__W3479: .dcw "'Get' is already declared.\u{0}"
-__W3480: .dcw "'Set' is already declared.\u{0}"
-__W3481: .dcw "Properties declared 'ReadOnly' cannot have a 'Set'.\u{0}"
-__W3482: .dcw "Properties declared 'WriteOnly' cannot have a 'Get'.\u{0}"
-__W3483: .dcw "Property declared 'ReadOnly' must have a 'Get'.\u{0}"
-__W3484: .dcw "Property declared 'WriteOnly' must have a 'Set'.\u{0}"
-__W3485: .dcw "Property without a 'ReadOnly' or 'WriteOnly' specifier must provide both a 'Get' and a 'Set'.\u{0}"
-__W3486: .dcw "operator \u{0}"
-__W3487: .dcw "invoke\u{0}"
-__W3488: .dcw "Invoke\u{0}"
-__W3489: .dcw "@invoke\u{0}"
-__W3490: .dcw "Custom events are\u{0}"
-__W3491: .dcw "EventHandler\u{0}"
-__W3492: .dcw "Event\u{0}"
-__W3493: .dcw "'%s' is already declared in this class.\u{0}"
-__W3494: .dcw "Event '%s' cannot be of type '%s' because it is not a delegate type.\u{0}"
-__W3495: .dcw "Overridable and interface generic methods are\u{0}"
-__W3496: .dcw "new\u{0}"
-__W3497: .dcw "New\u{0}"
-__W3498: .dcw "Shared 'Sub New' cannot have any parameters.\u{0}"
-__W3499: .dcw "Shared 'Sub New' is already declared.\u{0}"
-__W3500: .dcw "Structures cannot declare a non-shared 'Sub New' with no parameters.\u{0}"
-__W3501: .dcw "Interface events are\u{0}"
-__W3502: .dcw "Operators must be declared 'Public' and 'Shared'.\u{0}"
-__W3503: .dcw "Statement is not valid in an interface.\u{0}"
-__W3504: .dcw "This kind of member is\u{0}"
-__W3505: .dcw "new\u{0}"
-__W3506: .dcw "New\u{0}"
-__W3507: .dcw "System\u{0}"
-__W3508: .dcw "multicastdelegate\u{0}"
-__W3509: .dcw "lib/System.vb has no System.MulticastDelegate\u{0}"
-__W3510: .dcw "'Inherits' can appear only once within a 'Class' statement and can only be followed by 'Implements'.\u{0}"
-__W3511: .dcw "Classes can inherit only from other classes.\u{0}"
-__W3512: .dcw "'%s' cannot inherit from class '%s' because '%s' is declared 'NotInheritable'.\u{0}"
-__W3513: .dcw "Class '%s' cannot inherit from itself.\u{0}"
-__W3514: .dcw "Interface can inherit only from another interface.\u{0}"
-__W3515: .dcw "Implemented type must be an interface.\u{0}"
-__W3516: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
-__W3517: .dcw "Option Strict On requires all Function, Property, and Operator declarations to have an 'As' clause.\u{0}"
-__W3518: .dcw "'Set' parameter must be the only parameter.\u{0}"
-__W3519: .dcw "'Set' parameter must have the same type as the containing property.\u{0}"
-__W3520: .dcw "value\u{0}"
-__W3521: .dcw "Value\u{0}"
-__W3522: .dcw "'As New' properties are\u{0}"
-__W3523: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
-__W3524: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
-__W3525: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
-__W3526: .dcw "Initializers on structure members are valid only for 'Shared' members and constants.\u{0}"
-__W3527: .dcw "$init\u{0}"
-__W3528: .dcw "$init\u{0}"
-__W3529: .dcw "Handles clause requires a WithEvents variable defined in the containing type or one of its base types.\u{0}"
-__W3530: .dcw "Events of shared WithEvents variables cannot be handled by non-shared methods.\u{0}"
-__W3531: .dcw "Structure '%s' must contain at least one instance member variable or at least one instance event declaration not marked 'Custom'.\u{0}"
-__W3532: .dcw "property\u{0}"
-__W3533: .dcw "function\u{0}"
-__W3534: .dcw "sub\u{0}"
-__W3535: .dcw "tostring\u{0}"
-__W3536: .dcw "equals\u{0}"
-__W3537: .dcw "gethashcode\u{0}"
-__W3538: .dcw "%s '%s' cannot be declared 'Overrides' because it does not override a %s in a base class.\u{0}"
-__W3539: .dcw "'%s' cannot override '%s' because it is not declared 'Overridable'.\u{0}"
-__W3540: .dcw "'%s' cannot override '%s' because it is declared 'NotOverridable'.\u{0}"
-__W3541: .dcw "'%s' cannot override '%s' because they differ by their return types.\u{0}"
-__W3542: .dcw "'NotOverridable' cannot be specified for methods that do not override another method.\u{0}"
-__W3543: .dcw "Class '%s' must be declared 'MustInherit' because it contains methods declared 'MustOverride'.\u{0}"
-__W3544: .dcw "Class '%s' must either be declared 'MustInherit' or override the following inherited 'MustOverride' member(s): %s.\u{0}"
-__W3545: .dcw "'%s' cannot implement '%s' because there is no matching %s on interface '%s'.\u{0}"
-__W3546: .dcw "%s '%s' must implement '%s' for interface '%s'.\u{0}"
-__W3547: .dcw "Structure\u{0}"
-__W3548: .dcw "Class\u{0}"
-__W3549: .dcw "(Of \u{0}"
-__W3550: .dcw ", \u{0}"
-__W3551: .dcw "(Of \u{0}"
-__W3552: .dcw ", \u{0}"
-__W3553: .dcw "Partial generic types are\u{0}"
-__W3554: .dcw "'%s' is already declared as %s in this %s.\u{0}"
-__W3555: .dcw "namespace\u{0}"
-__W3556: .dcw "module\u{0}"
-__W3557: .dcw "type\u{0}"
-__W3558: .dcw "'%s' is already declared in this %s.\u{0}"
-__W3559: .dcw "namespace\u{0}"
-__W3560: .dcw "type\u{0}"
-__W3561: .dcw "icomparable\u{0}"
-__W3562: .dcw "iequatable\u{0}"
-__W3563: .dcw "icomparable\u{0}"
-__W3564: .dcw "System\u{0}"
-__W3565: .dcw "Type argument '%s' does not satisfy the 'Class' constraint for type parameter '%s'.\u{0}"
-__W3566: .dcw "Type argument '%s' does not satisfy the 'Structure' constraint for type parameter '%s'.\u{0}"
-__W3567: .dcw "Type argument '%s' must have a public parameterless instance constructor to satisfy the 'New' constraint for type parameter '%s'.\u{0}"
-__W3568: .dcw "Type argument '%s' does not inherit from or implement the constraint type '%s'.\u{0}"
-__W3569: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
-__W3570: .dcw "Too few type arguments to '%s'.\u{0}"
-__W3571: .dcw "Too many type arguments to '%s'.\u{0}"
-__W3572: .dcw "Type expected.\u{0}"
-__W3573: .dcw "ienumerable\u{0}"
-__W3574: .dcw "\u{0}"
-__W3575: .dcw "Type expected.\u{0}"
-__W3576: .dcw "Too %s type arguments to '%s'.\u{0}"
-__W3577: .dcw "few\u{0}"
-__W3578: .dcw "many\u{0}"
-__W3579: .dcw "Data type(s) of the type parameter(s) in method '%s' cannot be inferred from these arguments. Specifying the data type(s) explicitly might correct this error.\u{0}"
-__W3580: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
-__W3581: .dcw "Delegate %s %s(\u{0}"
-__W3582: .dcw "Function\u{0}"
-__W3583: .dcw "Sub\u{0}"
-__W3584: .dcw ", \u{0}"
-__W3585: .dcw "ByRef \u{0}"
-__W3586: .dcw "%s As %s\u{0}"
-__W3587: .dcw " As %s\u{0}"
-__W3588: .dcw "'ByRef' parameter '%s' cannot be used in a lambda expression.\u{0}"
-__W3589: .dcw "'Me' is valid only within an instance method.\u{0}"
-__W3590: .dcw "Instance members and 'Me' cannot be used within a lambda expression in structures.\u{0}"
-__W3591: .dcw "$me\u{0}"
-__W3592: .dcw "Me\u{0}"
-__W3593: .dcw "Me\u{0}"
-__W3594: .dcw "$lambda%d\u{0}"
-__W3595: .dcw "Lambda expressions are not valid here.\u{0}"
-__W3596: .dcw "Nested %s does not have a signature that is compatible with delegate '%s'.\u{0}"
-__W3597: .dcw "function\u{0}"
-__W3598: .dcw "sub\u{0}"
-__W3599: .dcw "Nested %s does not have a signature that is compatible with delegate '%s'.\u{0}"
-__W3600: .dcw "function\u{0}"
-__W3601: .dcw "sub\u{0}"
-__W3602: .dcw "Lambda parameter '%s' needs an 'As' clause: its type cannot be inferred.\u{0}"
-__W3603: .dcw "Nested function does not have a signature that is compatible with delegate '%s'.\u{0}"
-__W3604: .dcw "Nested sub does not have a signature that is compatible with delegate '%s'.\u{0}"
-__W3605: .dcw "$ret\u{0}"
-__W3606: .dcw "$ret\u{0}"
-__W3607: .dcw "Multi-line function lambdas without a target type or 'As' clause are\u{0}"
-__W3608: .dcw "$ret\u{0}"
-__W3609: .dcw "$ret\u{0}"
-__W3610: .dcw "System\u{0}"
-__W3611: .dcw "func\u{0}"
-__W3612: .dcw "action\u{0}"
-__W3613: .dcw "Lambdas with more than 3 parameters without a target type are\u{0}"
-__W3614: .dcw "lib/System.vb has no %s.\u{0}"
-__W3615: .dcw "lib/System.vb has no %s with %d type arguments.\u{0}"
-__W3616: .dcw "'AddressOf' of an instance member of a built-in type is\u{0}"
-__W3617: .dcw "$lambda%d\u{0}"
-__W3618: .dcw "$ret\u{0}"
-__W3619: .dcw "$ret\u{0}"
-__W3620: .dcw "Method '%s' does not have a signature compatible with delegate '%s'.\u{0}"
-__W3621: .dcw "Reference to a non-shared member requires an object reference.\u{0}"
-__W3622: .dcw "'AddressOf' expression cannot be converted to 'Object' because 'Object' is not a delegate type.\u{0}"
-__W3623: .dcw "func\u{0}"
-__W3624: .dcw "action\u{0}"
-__W3625: .dcw "predicate\u{0}"
-__W3626: .dcw "comparison\u{0}"
-__W3627: .dcw "predicate\u{0}"
-__W3628: .dcw "converter\u{0}"
-__W3629: .dcw "Friend NotInheritable Class VB_AnonymousType_%d(Of \u{0}"
-__W3630: .dcw "%sT%d\u{0}"
-__W3631: .dcw ", \u{0}"
-__W3632: .dcw "\u{0}"
-__W3633: .dcw ")\u{a}\u{0}"
-__W3634: .dcw "    Public %s As T%d\u{a}\u{0}"
-__W3635: .dcw "    Public Overrides Function ToString() As String\u{a}        Dim s = \"{ \"\u{a}\u{0}"
-__W3636: .dcw "        s &= \"%s%s = \"\u{a}\u{0}"
-__W3637: .dcw ", \u{0}"
-__W3638: .dcw "\u{0}"
-__W3639: .dcw "        If CObj(%s) IsNot Nothing Then s &= CObj(%s).ToString()\u{a}\u{0}"
-__W3640: .dcw "        Return s & \" }\"\u{a}    End Function\u{a}\u{0}"
-__W3641: .dcw "    Public Overrides Function Equals(obj As Object) As Boolean\u{a}\u{0}"
-__W3642: .dcw "        Dim o = TryCast(obj, VB_AnonymousType_\u{0}"
-__W3643: .dcw "%d(Of \u{0}"
-__W3644: .dcw "%sT%d\u{0}"
-__W3645: .dcw ", \u{0}"
-__W3646: .dcw "\u{0}"
-__W3647: .dcw "))\u{a}        If o Is Nothing Then Return False\u{a}\u{0}"
-__W3648: .dcw "        If Not System.Collections.Generic.CollectionHelpers.AreEqual(%s, o.%s) Then Return False\u{a}\u{0}"
-__W3649: .dcw "        Return True\u{a}    End Function\u{a}\u{0}"
-__W3650: .dcw "    Public Overrides Function GetHashCode() As Integer\u{a}        Dim h As Long = 17\u{a}\u{0}"
-__W3651: .dcw "        h = (h * 31 + System.Collections.Generic.CollectionHelpers.HashOf(%s)) And &H7FFFFFFF\u{a}\u{0}"
-__W3652: .dcw "        Return CInt(h)\u{a}    End Function\u{a}\u{0}"
-__W3653: .dcw "End Class\u{a}\u{0}"
-__W3654: .dcw "<anonymous type>\u{0}"
-__W3655: .dcw "Anonymous type member name can be inferred only from a simple or qualified name with no arguments.\u{0}"
-__W3656: .dcw "Anonymous type member or property '%s' is already declared.\u{0}"
-__W3657: .dcw "Range variable '%s' is already declared.\u{0}"
-__W3658: .dcw "Too many range variables.\u{0}"
-__W3659: .dcw "$it\u{0}"
-__W3660: .dcw "$it\u{0}"
-__W3661: .dcw "Range variable name can be inferred only from a simple or qualified name with no arguments.\u{0}"
-__W3662: .dcw "$value\u{0}"
-__W3663: .dcw "$value\u{0}"
-__W3664: .dcw "group\u{0}"
-__W3665: .dcw "group\u{0}"
-__W3666: .dcw "Group\u{0}"
-__W3667: .dcw "Aggregate function '%s' takes at most one argument.\u{0}"
-__W3668: .dcw "'Group' or an aggregate function (Count, Sum, Min, Max, Average, ...) expected.\u{0}"
-__W3669: .dcw "Cast\u{0}"
-__W3670: .dcw "SelectMany\u{0}"
-__W3671: .dcw "Key%d\u{0}"
-__W3672: .dcw "Nested 'Join' clauses are\u{0}"
-__W3673: .dcw "Join\u{0}"
-__W3674: .dcw "$group\u{0}"
-__W3675: .dcw "GroupJoin\u{0}"
-__W3676: .dcw "$group\u{0}"
-__W3677: .dcw "$group\u{0}"
-__W3678: .dcw "GroupBy\u{0}"
-__W3679: .dcw "GroupBy\u{0}"
-__W3680: .dcw "$group\u{0}"
-__W3681: .dcw "Key\u{0}"
+__W3428: .dcw "Properties are\u{0}"
+__W3429: .dcw "Constructors are\u{0}"
+__W3430: .dcw "Operators are\u{0}"
+__W3431: .dcw "Nested types are\u{0}"
+__W3432: .dcw "'%s' is already declared as %s in this namespace.\u{0}"
+__W3433: .dcw "Microsoft.VisualBasic\u{0}"
+__W3434: .dcw "System\u{0}"
+__W3435: .dcw "System.Collections\u{0}"
+__W3436: .dcw "System.Collections.Generic\u{0}"
+__W3437: .dcw "System.Diagnostics\u{0}"
+__W3438: .dcw "System.Linq\u{0}"
+__W3439: .dcw "strict\u{0}"
+__W3440: .dcw "explicit\u{0}"
+__W3441: .dcw "infer\u{0}"
+__W3442: .dcw "On\u{0}"
+__W3443: .dcw "Text\u{0}"
+__W3444: .dcw "Strict\u{0}"
+__W3445: .dcw "Explicit\u{0}"
+__W3446: .dcw "Infer\u{0}"
+__W3447: .dcw "Compare\u{0}"
+__W3448: .dcw "'Option %s' statement can only appear once per file.\u{0}"
+__W3449: .dcw "'Imports' of a module is not supported; import its namespace.\u{0}"
+__W3450: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
+__W3451: .dcw "Array bounds cannot appear in type specifiers.\u{0}"
+__W3452: .dcw "Option Strict On requires that all method parameters have an 'As' clause.\u{0}"
+__W3453: .dcw "Parameter already declared with name '%s'.\u{0}"
+__W3454: .dcw "End of parameter list expected. Cannot define parameters after a paramarray parameter.\u{0}"
+__W3455: .dcw "ParamArray parameter must be a one-dimensional array.\u{0}"
+__W3456: .dcw "ParamArray parameters must be declared 'ByVal'.\u{0}"
+__W3457: .dcw "ParamArray parameters cannot be combined with Optional parameters.\u{0}"
+__W3458: .dcw "Optional parameters must specify a default value.\u{0}"
+__W3459: .dcw "Only 'Optional' parameters can have default values.\u{0}"
+__W3460: .dcw "'Optional' expected.\u{0}"
+__W3461: .dcw "Generic methods are\u{0}"
+__W3462: .dcw "'Extension' attribute can be applied only to 'Module', 'Sub', or 'Function' declarations.\u{0}"
+__W3463: .dcw "Extension method '%s' has no parameters or its first parameter is 'Optional' or 'ParamArray'.\u{0}"
+__W3464: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
+__W3465: .dcw "Option Strict On requires all Function, Property, and Operator declarations to have an 'As' clause.\u{0}"
+__W3466: .dcw "'%s' and '%s' cannot overload each other because they differ only by return types.\u{0}"
+__W3467: .dcw "'%s' has multiple definitions with identical signatures.\u{0}"
+__W3468: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
+__W3469: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
+__W3470: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3471: .dcw "The constant '%s' cannot depend on its own value.\u{0}"
+__W3472: .dcw "Constant expression is required.\u{0}"
+__W3473: .dcw "Constants must be of an intrinsic or enumerated type, not a class, structure, type parameter, or array type.\u{0}"
+__W3474: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3475: .dcw "First statement of this 'Sub New' must be a call to 'MyBase.New' or 'MyClass.New' because base class '%s' of '%s' does not have an accessible 'Sub New' that can be called with no arguments.\u{0}"
+__W3476: .dcw "new\u{0}"
+__W3477: .dcw "'%s' is already declared as %s in this %s.\u{0}"
+__W3478: .dcw "structure\u{0}"
+__W3479: .dcw "class\u{0}"
+__W3480: .dcw "Properties with no required parameters cannot be declared 'Default'.\u{0}"
+__W3481: .dcw "Overridable auto-implemented properties are\u{0}"
+__W3482: .dcw "Auto-implemented properties cannot have parameters.\u{0}"
+__W3483: .dcw "'%s' is already declared in this class.\u{0}"
+__W3484: .dcw "'Get' is already declared.\u{0}"
+__W3485: .dcw "'Set' is already declared.\u{0}"
+__W3486: .dcw "Properties declared 'ReadOnly' cannot have a 'Set'.\u{0}"
+__W3487: .dcw "Properties declared 'WriteOnly' cannot have a 'Get'.\u{0}"
+__W3488: .dcw "Property declared 'ReadOnly' must have a 'Get'.\u{0}"
+__W3489: .dcw "Property declared 'WriteOnly' must have a 'Set'.\u{0}"
+__W3490: .dcw "Property without a 'ReadOnly' or 'WriteOnly' specifier must provide both a 'Get' and a 'Set'.\u{0}"
+__W3491: .dcw "operator \u{0}"
+__W3492: .dcw "invoke\u{0}"
+__W3493: .dcw "Invoke\u{0}"
+__W3494: .dcw "@invoke\u{0}"
+__W3495: .dcw "Custom events are\u{0}"
+__W3496: .dcw "EventHandler\u{0}"
+__W3497: .dcw "Event\u{0}"
+__W3498: .dcw "'%s' is already declared in this class.\u{0}"
+__W3499: .dcw "Event '%s' cannot be of type '%s' because it is not a delegate type.\u{0}"
+__W3500: .dcw "Overridable and interface generic methods are\u{0}"
+__W3501: .dcw "new\u{0}"
+__W3502: .dcw "New\u{0}"
+__W3503: .dcw "Shared 'Sub New' cannot have any parameters.\u{0}"
+__W3504: .dcw "Shared 'Sub New' is already declared.\u{0}"
+__W3505: .dcw "Structures cannot declare a non-shared 'Sub New' with no parameters.\u{0}"
+__W3506: .dcw "Interface events are\u{0}"
+__W3507: .dcw "Operators must be declared 'Public' and 'Shared'.\u{0}"
+__W3508: .dcw "Statement is not valid in an interface.\u{0}"
+__W3509: .dcw "This kind of member is\u{0}"
+__W3510: .dcw "new\u{0}"
+__W3511: .dcw "New\u{0}"
+__W3512: .dcw "System\u{0}"
+__W3513: .dcw "multicastdelegate\u{0}"
+__W3514: .dcw "lib/System.vb has no System.MulticastDelegate\u{0}"
+__W3515: .dcw "'Inherits' can appear only once within a 'Class' statement and can only be followed by 'Implements'.\u{0}"
+__W3516: .dcw "Classes can inherit only from other classes.\u{0}"
+__W3517: .dcw "'%s' cannot inherit from class '%s' because '%s' is declared 'NotInheritable'.\u{0}"
+__W3518: .dcw "Class '%s' cannot inherit from itself.\u{0}"
+__W3519: .dcw "Interface can inherit only from another interface.\u{0}"
+__W3520: .dcw "Implemented type must be an interface.\u{0}"
+__W3521: .dcw "Type character '%c' cannot be used in a declaration with an explicit type.\u{0}"
+__W3522: .dcw "Option Strict On requires all Function, Property, and Operator declarations to have an 'As' clause.\u{0}"
+__W3523: .dcw "'Set' parameter must be the only parameter.\u{0}"
+__W3524: .dcw "'Set' parameter must have the same type as the containing property.\u{0}"
+__W3525: .dcw "value\u{0}"
+__W3526: .dcw "Value\u{0}"
+__W3527: .dcw "'As New' properties are\u{0}"
+__W3528: .dcw "Explicit initialization is not permitted with multiple variables declared with a single type specifier.\u{0}"
+__W3529: .dcw "Explicit initialization is not permitted for arrays declared with explicit bounds.\u{0}"
+__W3530: .dcw "Option Strict On requires all variable declarations to have an 'As' clause.\u{0}"
+__W3531: .dcw "Initializers on structure members are valid only for 'Shared' members and constants.\u{0}"
+__W3532: .dcw "$init\u{0}"
+__W3533: .dcw "$init\u{0}"
+__W3534: .dcw "Handles clause requires a WithEvents variable defined in the containing type or one of its base types.\u{0}"
+__W3535: .dcw "Events of shared WithEvents variables cannot be handled by non-shared methods.\u{0}"
+__W3536: .dcw "Structure '%s' must contain at least one instance member variable or at least one instance event declaration not marked 'Custom'.\u{0}"
+__W3537: .dcw "property\u{0}"
+__W3538: .dcw "function\u{0}"
+__W3539: .dcw "sub\u{0}"
+__W3540: .dcw "tostring\u{0}"
+__W3541: .dcw "equals\u{0}"
+__W3542: .dcw "gethashcode\u{0}"
+__W3543: .dcw "%s '%s' cannot be declared 'Overrides' because it does not override a %s in a base class.\u{0}"
+__W3544: .dcw "'%s' cannot override '%s' because it is not declared 'Overridable'.\u{0}"
+__W3545: .dcw "'%s' cannot override '%s' because it is declared 'NotOverridable'.\u{0}"
+__W3546: .dcw "'%s' cannot override '%s' because they differ by their return types.\u{0}"
+__W3547: .dcw "'NotOverridable' cannot be specified for methods that do not override another method.\u{0}"
+__W3548: .dcw "Class '%s' must be declared 'MustInherit' because it contains methods declared 'MustOverride'.\u{0}"
+__W3549: .dcw "Class '%s' must either be declared 'MustInherit' or override the following inherited 'MustOverride' member(s): %s.\u{0}"
+__W3550: .dcw "'%s' cannot implement '%s' because there is no matching %s on interface '%s'.\u{0}"
+__W3551: .dcw "%s '%s' must implement '%s' for interface '%s'.\u{0}"
+__W3552: .dcw "Structure\u{0}"
+__W3553: .dcw "Class\u{0}"
+__W3554: .dcw "(Of \u{0}"
+__W3555: .dcw ", \u{0}"
+__W3556: .dcw "(Of \u{0}"
+__W3557: .dcw ", \u{0}"
+__W3558: .dcw "Partial generic types are\u{0}"
+__W3559: .dcw "'%s' is already declared as %s in this %s.\u{0}"
+__W3560: .dcw "namespace\u{0}"
+__W3561: .dcw "module\u{0}"
+__W3562: .dcw "type\u{0}"
+__W3563: .dcw "'%s' is already declared in this %s.\u{0}"
+__W3564: .dcw "namespace\u{0}"
+__W3565: .dcw "type\u{0}"
+__W3566: .dcw "icomparable\u{0}"
+__W3567: .dcw "iequatable\u{0}"
+__W3568: .dcw "icomparable\u{0}"
+__W3569: .dcw "System\u{0}"
+__W3570: .dcw "Type argument '%s' does not satisfy the 'Class' constraint for type parameter '%s'.\u{0}"
+__W3571: .dcw "Type argument '%s' does not satisfy the 'Structure' constraint for type parameter '%s'.\u{0}"
+__W3572: .dcw "Type argument '%s' must have a public parameterless instance constructor to satisfy the 'New' constraint for type parameter '%s'.\u{0}"
+__W3573: .dcw "Type argument '%s' does not inherit from or implement the constraint type '%s'.\u{0}"
+__W3574: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
+__W3575: .dcw "Too few type arguments to '%s'.\u{0}"
+__W3576: .dcw "Too many type arguments to '%s'.\u{0}"
+__W3577: .dcw "Type expected.\u{0}"
+__W3578: .dcw "ienumerable\u{0}"
+__W3579: .dcw "\u{0}"
+__W3580: .dcw "Type expected.\u{0}"
+__W3581: .dcw "Too %s type arguments to '%s'.\u{0}"
+__W3582: .dcw "few\u{0}"
+__W3583: .dcw "many\u{0}"
+__W3584: .dcw "Data type(s) of the type parameter(s) in method '%s' cannot be inferred from these arguments. Specifying the data type(s) explicitly might correct this error.\u{0}"
+__W3585: .dcw "'%s' has no type parameters and so cannot have type arguments.\u{0}"
+__W3586: .dcw "Delegate %s %s(\u{0}"
+__W3587: .dcw "Function\u{0}"
+__W3588: .dcw "Sub\u{0}"
+__W3589: .dcw ", \u{0}"
+__W3590: .dcw "ByRef \u{0}"
+__W3591: .dcw "%s As %s\u{0}"
+__W3592: .dcw " As %s\u{0}"
+__W3593: .dcw "'ByRef' parameter '%s' cannot be used in a lambda expression.\u{0}"
+__W3594: .dcw "'Me' is valid only within an instance method.\u{0}"
+__W3595: .dcw "Instance members and 'Me' cannot be used within a lambda expression in structures.\u{0}"
+__W3596: .dcw "$me\u{0}"
+__W3597: .dcw "Me\u{0}"
+__W3598: .dcw "Me\u{0}"
+__W3599: .dcw "$lambda%d\u{0}"
+__W3600: .dcw "Lambda expressions are not valid here.\u{0}"
+__W3601: .dcw "Nested %s does not have a signature that is compatible with delegate '%s'.\u{0}"
+__W3602: .dcw "function\u{0}"
+__W3603: .dcw "sub\u{0}"
+__W3604: .dcw "Nested %s does not have a signature that is compatible with delegate '%s'.\u{0}"
+__W3605: .dcw "function\u{0}"
+__W3606: .dcw "sub\u{0}"
+__W3607: .dcw "Lambda parameter '%s' needs an 'As' clause: its type cannot be inferred.\u{0}"
+__W3608: .dcw "Nested function does not have a signature that is compatible with delegate '%s'.\u{0}"
+__W3609: .dcw "Nested sub does not have a signature that is compatible with delegate '%s'.\u{0}"
+__W3610: .dcw "$ret\u{0}"
+__W3611: .dcw "$ret\u{0}"
+__W3612: .dcw "Multi-line function lambdas without a target type or 'As' clause are\u{0}"
+__W3613: .dcw "$ret\u{0}"
+__W3614: .dcw "$ret\u{0}"
+__W3615: .dcw "System\u{0}"
+__W3616: .dcw "func\u{0}"
+__W3617: .dcw "action\u{0}"
+__W3618: .dcw "Lambdas with more than 3 parameters without a target type are\u{0}"
+__W3619: .dcw "lib/System.vb has no %s.\u{0}"
+__W3620: .dcw "lib/System.vb has no %s with %d type arguments.\u{0}"
+__W3621: .dcw "'AddressOf' of an instance member of a built-in type is\u{0}"
+__W3622: .dcw "$lambda%d\u{0}"
+__W3623: .dcw "$ret\u{0}"
+__W3624: .dcw "$ret\u{0}"
+__W3625: .dcw "Method '%s' does not have a signature compatible with delegate '%s'.\u{0}"
+__W3626: .dcw "Reference to a non-shared member requires an object reference.\u{0}"
+__W3627: .dcw "'AddressOf' expression cannot be converted to 'Object' because 'Object' is not a delegate type.\u{0}"
+__W3628: .dcw "func\u{0}"
+__W3629: .dcw "action\u{0}"
+__W3630: .dcw "predicate\u{0}"
+__W3631: .dcw "comparison\u{0}"
+__W3632: .dcw "predicate\u{0}"
+__W3633: .dcw "converter\u{0}"
+__W3634: .dcw "Friend NotInheritable Class VB_AnonymousType_%d(Of \u{0}"
+__W3635: .dcw "%sT%d\u{0}"
+__W3636: .dcw ", \u{0}"
+__W3637: .dcw "\u{0}"
+__W3638: .dcw ")\u{a}\u{0}"
+__W3639: .dcw "    Public %s As T%d\u{a}\u{0}"
+__W3640: .dcw "    Public Overrides Function ToString() As String\u{a}        Dim s = \"{ \"\u{a}\u{0}"
+__W3641: .dcw "        s &= \"%s%s = \"\u{a}\u{0}"
+__W3642: .dcw ", \u{0}"
+__W3643: .dcw "\u{0}"
+__W3644: .dcw "        If CObj(%s) IsNot Nothing Then s &= CObj(%s).ToString()\u{a}\u{0}"
+__W3645: .dcw "        Return s & \" }\"\u{a}    End Function\u{a}\u{0}"
+__W3646: .dcw "    Public Overrides Function Equals(obj As Object) As Boolean\u{a}\u{0}"
+__W3647: .dcw "        Dim o = TryCast(obj, VB_AnonymousType_\u{0}"
+__W3648: .dcw "%d(Of \u{0}"
+__W3649: .dcw "%sT%d\u{0}"
+__W3650: .dcw ", \u{0}"
+__W3651: .dcw "\u{0}"
+__W3652: .dcw "))\u{a}        If o Is Nothing Then Return False\u{a}\u{0}"
+__W3653: .dcw "        If Not System.Collections.Generic.CollectionHelpers.AreEqual(%s, o.%s) Then Return False\u{a}\u{0}"
+__W3654: .dcw "        Return True\u{a}    End Function\u{a}\u{0}"
+__W3655: .dcw "    Public Overrides Function GetHashCode() As Integer\u{a}        Dim h As Long = 17\u{a}\u{0}"
+__W3656: .dcw "        h = (h * 31 + System.Collections.Generic.CollectionHelpers.HashOf(%s)) And &H7FFFFFFF\u{a}\u{0}"
+__W3657: .dcw "        Return CInt(h)\u{a}    End Function\u{a}\u{0}"
+__W3658: .dcw "End Class\u{a}\u{0}"
+__W3659: .dcw "<anonymous type>\u{0}"
+__W3660: .dcw "Anonymous type member name can be inferred only from a simple or qualified name with no arguments.\u{0}"
+__W3661: .dcw "Anonymous type member or property '%s' is already declared.\u{0}"
+__W3662: .dcw "Range variable '%s' is already declared.\u{0}"
+__W3663: .dcw "Too many range variables.\u{0}"
+__W3664: .dcw "$it\u{0}"
+__W3665: .dcw "$it\u{0}"
+__W3666: .dcw "Range variable name can be inferred only from a simple or qualified name with no arguments.\u{0}"
+__W3667: .dcw "$value\u{0}"
+__W3668: .dcw "$value\u{0}"
+__W3669: .dcw "group\u{0}"
+__W3670: .dcw "group\u{0}"
+__W3671: .dcw "Group\u{0}"
+__W3672: .dcw "Aggregate function '%s' takes at most one argument.\u{0}"
+__W3673: .dcw "'Group' or an aggregate function (Count, Sum, Min, Max, Average, ...) expected.\u{0}"
+__W3674: .dcw "Cast\u{0}"
+__W3675: .dcw "SelectMany\u{0}"
+__W3676: .dcw "Key%d\u{0}"
+__W3677: .dcw "Nested 'Join' clauses are\u{0}"
+__W3678: .dcw "Join\u{0}"
+__W3679: .dcw "$group\u{0}"
+__W3680: .dcw "GroupJoin\u{0}"
+__W3681: .dcw "$group\u{0}"
 __W3682: .dcw "$group\u{0}"
-__W3683: .dcw "Select\u{0}"
-__W3684: .dcw "From\u{0}"
-__W3685: .dcw "Where\u{0}"
-__W3686: .dcw "Where\u{0}"
-__W3687: .dcw "Select\u{0}"
+__W3683: .dcw "GroupBy\u{0}"
+__W3684: .dcw "GroupBy\u{0}"
+__W3685: .dcw "$group\u{0}"
+__W3686: .dcw "Key\u{0}"
+__W3687: .dcw "$group\u{0}"
 __W3688: .dcw "Select\u{0}"
-__W3689: .dcw "Let\u{0}"
-__W3690: .dcw "Select\u{0}"
-__W3691: .dcw "Order By\u{0}"
-__W3692: .dcw "OrderByDescending\u{0}"
-__W3693: .dcw "OrderBy\u{0}"
-__W3694: .dcw "ThenByDescending\u{0}"
-__W3695: .dcw "ThenBy\u{0}"
-__W3696: .dcw "Distinct\u{0}"
-__W3697: .dcw "Distinct\u{0}"
-__W3698: .dcw "Take\u{0}"
-__W3699: .dcw "Skip\u{0}"
-__W3700: .dcw "Take While\u{0}"
-__W3701: .dcw "Skip While\u{0}"
-__W3702: .dcw "TakeWhile\u{0}"
-__W3703: .dcw "SkipWhile\u{0}"
-__W3704: .dcw "Join\u{0}"
-__W3705: .dcw "Group Join\u{0}"
-__W3706: .dcw "Group By\u{0}"
-__W3707: .dcw "Aggregate\u{0}"
-__W3708: .dcw "'Aggregate' after the first clause of a query is\u{0}"
-__W3709: .dcw "Query operator '%s' is not supported.\u{0}"
-__W3710: .dcw "$it\u{0}"
-__W3711: .dcw "$group\u{0}"
+__W3689: .dcw "From\u{0}"
+__W3690: .dcw "Where\u{0}"
+__W3691: .dcw "Where\u{0}"
+__W3692: .dcw "Select\u{0}"
+__W3693: .dcw "Select\u{0}"
+__W3694: .dcw "Let\u{0}"
+__W3695: .dcw "Select\u{0}"
+__W3696: .dcw "Order By\u{0}"
+__W3697: .dcw "OrderByDescending\u{0}"
+__W3698: .dcw "OrderBy\u{0}"
+__W3699: .dcw "ThenByDescending\u{0}"
+__W3700: .dcw "ThenBy\u{0}"
+__W3701: .dcw "Distinct\u{0}"
+__W3702: .dcw "Distinct\u{0}"
+__W3703: .dcw "Take\u{0}"
+__W3704: .dcw "Skip\u{0}"
+__W3705: .dcw "Take While\u{0}"
+__W3706: .dcw "Skip While\u{0}"
+__W3707: .dcw "TakeWhile\u{0}"
+__W3708: .dcw "SkipWhile\u{0}"
+__W3709: .dcw "Join\u{0}"
+__W3710: .dcw "Group Join\u{0}"
+__W3711: .dcw "Group By\u{0}"
 __W3712: .dcw "Aggregate\u{0}"
-__W3713: .dcw "Query operators after 'Aggregate ... Into' are\u{0}"
-__W3714: .dcw "Expression of type '%s' is not queryable. Make sure you are not missing an assembly reference and/or namespace import for the LINQ provider.\u{0}"
-__W3715: .dcw "main\u{0}"
-__W3716: .dcw "'Main' is declared more than once: '%s' and '%s'.\u{0}"
-__W3717: .dcw "No accessible 'Main' method with an appropriate signature was found in '%s'.\u{0}"
-__W3718: .dcw "Enums must be declared as an integral type.\u{0}"
-__W3719: .dcw ".source \"%s\", %d\u{a}\u{0}"
-__W3720: .dcw "    \u{0}"
-__W3721: .dcw "__vbL%d:\u{a}\u{0}"
-__W3722: .dcw "%s not supported yet by the code generator.\u{0}"
-__W3723: .dcw "move    r%d, %lld\u{0}"
-__W3724: .dcw "__vbK%d: .dci 0x%llx\u{a}\u{0}"
-__W3725: .dcw "load    r%d, __vbK%d\u{0}"
-__W3726: .dcw "__vbK%d: .dci 0x%llx\u{a}\u{0}"
-__W3727: .dcw "load    f%d, __vbK%d\u{0}"
-__W3728: .dcw "\\u{%x}\u{0}"
-__W3729: .dcw "    .dci %d\u{a}    .dci 0\u{a}\u{0}"
-__W3730: .dcw "__vbS%d: .dci 0\u{a}\u{0}"
-__W3731: .dcw "__vbS%d: .dcw \"%s\"\u{a}\u{0}"
-__W3732: .dcw "push    f0\u{0}"
-__W3733: .dcw "push    r0\u{0}"
-__W3734: .dcw "load    r1, sp[%d]\u{0}"
-__W3735: .dcw "load    r2, sp[%d]\u{0}"
-__W3736: .dcw "store   r2, sp[%d]\u{0}"
-__W3737: .dcw "store   r1, sp[%d]\u{0}"
-__W3738: .dcw "call    __c_vbrt_%s\u{0}"
-__W3739: .dcw "add     sp, %d\u{0}"
-__W3740: .dcw "jump    %s, __vb_%s\u{0}"
-__W3741: .dcw "load    r0, sf[%d]\u{0}"
-__W3742: .dcw "push    r0\u{0}"
-__W3743: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W3744: .dcw "add     sp, 1\u{0}"
-__W3745: .dcw "move    r0, __vbD%d+1\u{0}"
-__W3746: .dcw "push    r0\u{0}"
-__W3747: .dcw "call    __c_vbrt_struct_new\u{0}"
-__W3748: .dcw "add     sp, 1\u{0}"
-__W3749: .dcw "load    r%d, sf[%d]\u{0}"
-__W3750: .dcw "load    r%d, sf[%d]\u{0}"
-__W3751: .dcw "move    r%d, 0\u{0}"
-__W3752: .dcw "load    r%d, sf[%d]\u{0}"
-__W3753: .dcw "internal error: no environment for '%s'\u{0}"
+__W3713: .dcw "'Aggregate' after the first clause of a query is\u{0}"
+__W3714: .dcw "Query operator '%s' is not supported.\u{0}"
+__W3715: .dcw "$it\u{0}"
+__W3716: .dcw "$group\u{0}"
+__W3717: .dcw "Aggregate\u{0}"
+__W3718: .dcw "Query operators after 'Aggregate ... Into' are\u{0}"
+__W3719: .dcw "Expression of type '%s' is not queryable. Make sure you are not missing an assembly reference and/or namespace import for the LINQ provider.\u{0}"
+__W3720: .dcw "main\u{0}"
+__W3721: .dcw "'Main' is declared more than once: '%s' and '%s'.\u{0}"
+__W3722: .dcw "No accessible 'Main' method with an appropriate signature was found in '%s'.\u{0}"
+__W3723: .dcw "Enums must be declared as an integral type.\u{0}"
+__W3724: .dcw ".source \"%s\", %d\u{a}\u{0}"
+__W3725: .dcw "    \u{0}"
+__W3726: .dcw "__vbL%d:\u{a}\u{0}"
+__W3727: .dcw "%s not supported yet by the code generator.\u{0}"
+__W3728: .dcw "move    r%d, %lld\u{0}"
+__W3729: .dcw "__vbK%d: .dci 0x%llx\u{a}\u{0}"
+__W3730: .dcw "load    r%d, __vbK%d\u{0}"
+__W3731: .dcw "__vbK%d: .dci 0x%llx\u{a}\u{0}"
+__W3732: .dcw "load    f%d, __vbK%d\u{0}"
+__W3733: .dcw "\\u{%x}\u{0}"
+__W3734: .dcw "    .dci %d\u{a}    .dci 0\u{a}\u{0}"
+__W3735: .dcw "__vbS%d: .dci 0\u{a}\u{0}"
+__W3736: .dcw "__vbS%d: .dcw \"%s\"\u{a}\u{0}"
+__W3737: .dcw "push    f0\u{0}"
+__W3738: .dcw "push    r0\u{0}"
+__W3739: .dcw "load    r1, sp[%d]\u{0}"
+__W3740: .dcw "load    r2, sp[%d]\u{0}"
+__W3741: .dcw "store   r2, sp[%d]\u{0}"
+__W3742: .dcw "store   r1, sp[%d]\u{0}"
+__W3743: .dcw "call    __c_vbrt_%s\u{0}"
+__W3744: .dcw "add     sp, %d\u{0}"
+__W3745: .dcw "jump    %s, __vb_%s\u{0}"
+__W3746: .dcw "load    r0, sf[%d]\u{0}"
+__W3747: .dcw "push    r0\u{0}"
+__W3748: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W3749: .dcw "add     sp, 1\u{0}"
+__W3750: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3751: .dcw "push    r0\u{0}"
+__W3752: .dcw "call    __c_vbrt_struct_new\u{0}"
+__W3753: .dcw "add     sp, 1\u{0}"
 __W3754: .dcw "load    r%d, sf[%d]\u{0}"
-__W3755: .dcw "load    r%d, r%d[%d]\u{0}"
-__W3756: .dcw "internal error: environment of '%s' not found\u{0}"
-__W3757: .dcw "move    r0, %d\u{0}"
-__W3758: .dcw "push    r0\u{0}"
-__W3759: .dcw "move    r0, 1\u{0}"
-__W3760: .dcw "push    r0\u{0}"
-__W3761: .dcw "move    r0, %d\u{0}"
-__W3762: .dcw "push    r0\u{0}"
-__W3763: .dcw "array_new\u{0}"
-__W3764: .dcw "store   r0, sf[%d]\u{0}"
-__W3765: .dcw "store   r1, r0[%d]\u{0}"
-__W3766: .dcw "load    r1, sf[%d]\u{0}"
-__W3767: .dcw "load    r0, sf[%d]\u{0}"
-__W3768: .dcw "store   r1, r0[%d]\u{0}"
-__W3769: .dcw "$me\u{0}"
-__W3770: .dcw "load    r0, sf[%d]\u{0}"
+__W3755: .dcw "load    r%d, sf[%d]\u{0}"
+__W3756: .dcw "move    r%d, 0\u{0}"
+__W3757: .dcw "load    r%d, sf[%d]\u{0}"
+__W3758: .dcw "internal error: no environment for '%s'\u{0}"
+__W3759: .dcw "load    r%d, sf[%d]\u{0}"
+__W3760: .dcw "load    r%d, r%d[%d]\u{0}"
+__W3761: .dcw "internal error: environment of '%s' not found\u{0}"
+__W3762: .dcw "move    r0, %d\u{0}"
+__W3763: .dcw "push    r0\u{0}"
+__W3764: .dcw "move    r0, 1\u{0}"
+__W3765: .dcw "push    r0\u{0}"
+__W3766: .dcw "move    r0, %d\u{0}"
+__W3767: .dcw "push    r0\u{0}"
+__W3768: .dcw "array_new\u{0}"
+__W3769: .dcw "store   r0, sf[%d]\u{0}"
+__W3770: .dcw "store   r1, r0[%d]\u{0}"
 __W3771: .dcw "load    r1, sf[%d]\u{0}"
-__W3772: .dcw "store   r1, r0[%d]\u{0}"
-__W3773: .dcw "move    r0, __vbD%d+1\u{0}"
-__W3774: .dcw "push    r0\u{0}"
-__W3775: .dcw "call    __c_vbrt_struct_new\u{0}"
-__W3776: .dcw "add     sp, 1\u{0}"
-__W3777: .dcw "load    r1, sf[%d]\u{0}"
-__W3778: .dcw "store   r0, r1[%d]\u{0}"
-__W3779: .dcw "Lambdas nested too deeply.\u{0}"
-__W3780: .dcw "f0\u{0}"
-__W3781: .dcw "r0\u{0}"
-__W3782: .dcw "load    %s, r1[%d]\u{0}"
-__W3783: .dcw "load    %s, __vbG%d+1\u{0}"
-__W3784: .dcw "load    r1, sf[%d]\u{0}"
-__W3785: .dcw "load    %s, r1[0]\u{0}"
-__W3786: .dcw "load    %s, sf[%d]\u{0}"
-__W3787: .dcw "load    %s, sf[%d]\u{0}"
-__W3788: .dcw "f0\u{0}"
-__W3789: .dcw "r0\u{0}"
-__W3790: .dcw "store   %s, r1[%d]\u{0}"
-__W3791: .dcw "store   %s, __vbG%d+1\u{0}"
-__W3792: .dcw "load    r1, sf[%d]\u{0}"
-__W3793: .dcw "store   %s, r1[0]\u{0}"
-__W3794: .dcw "store   %s, sf[%d]\u{0}"
-__W3795: .dcw "store   %s, sf[%d]\u{0}"
-__W3796: .dcw "add     r0, %d\u{0}"
-__W3797: .dcw "move    r0, __vbG%d+1\u{0}"
-__W3798: .dcw "load    r0, sf[%d]\u{0}"
-__W3799: .dcw "add     r0, sf, %d\u{0}"
-__W3800: .dcw "add     r0, sf, %d\u{0}"
-__W3801: .dcw "push    r0\u{0}"
-__W3802: .dcw "move    r1, r0\u{0}"
-__W3803: .dcw "pop     r0\u{0}"
-__W3804: .dcw "test    r0\u{0}"
-__W3805: .dcw "z\u{0}"
-__W3806: .dcw "null\u{0}"
-__W3807: .dcw "test    r1\u{0}"
-__W3808: .dcw "n\u{0}"
-__W3809: .dcw "index\u{0}"
-__W3810: .dcw "load    r2, r0[0]\u{0}"
-__W3811: .dcw "cmp     r1, r2\u{0}"
-__W3812: .dcw "ge\u{0}"
-__W3813: .dcw "index\u{0}"
-__W3814: .dcw "add     r0, r0, r1\u{0}"
-__W3815: .dcw "add     r0, 3\u{0}"
-__W3816: .dcw "push    r0\u{0}"
-__W3817: .dcw "move    r0, %d\u{0}"
-__W3818: .dcw "push    r0\u{0}"
-__W3819: .dcw "push    r0\u{0}"
-__W3820: .dcw "index\u{0}"
-__W3821: .dcw "test    r0\u{0}"
-__W3822: .dcw "z\u{0}"
-__W3823: .dcw "null\u{0}"
-__W3824: .dcw "add     r0, %d\u{0}"
-__W3825: .dcw "This kind of variable is\u{0}"
-__W3826: .dcw "f0\u{0}"
-__W3827: .dcw "r0\u{0}"
-__W3828: .dcw "load    r1, sf[%d]\u{0}"
-__W3829: .dcw "load    %s, r1[0]\u{0}"
-__W3830: .dcw "load    %s, sf[%d]\u{0}"
-__W3831: .dcw "internal error: no assignment target\u{0}"
-__W3832: .dcw "store   r0, sf[%d]\u{0}"
-__W3833: .dcw "load    r0, r0[0]\u{0}"
-__W3834: .dcw "test    r0\u{0}"
-__W3835: .dcw "jump    z, __vbL%d\u{0}"
-__W3836: .dcw "jump    __vbL%d\u{0}"
-__W3837: .dcw "move    r0, 0\u{0}"
-__W3838: .dcw "cmp     r0, %lld\u{0}"
-__W3839: .dcw "gt\u{0}"
-__W3840: .dcw "ovf\u{0}"
-__W3841: .dcw "cmp     r0, %lld\u{0}"
-__W3842: .dcw "lt\u{0}"
-__W3843: .dcw "ovf\u{0}"
-__W3844: .dcw "push    f0\u{0}"
-__W3845: .dcw "to_single\u{0}"
-__W3846: .dcw "push    r0\u{0}"
-__W3847: .dcw "move    r0, __vbD%d+1\u{0}"
-__W3848: .dcw "push    r0\u{0}"
-__W3849: .dcw "call    __c_vbrt_box\u{0}"
-__W3850: .dcw "add     sp, 2\u{0}"
+__W3772: .dcw "load    r0, sf[%d]\u{0}"
+__W3773: .dcw "store   r1, r0[%d]\u{0}"
+__W3774: .dcw "$me\u{0}"
+__W3775: .dcw "load    r0, sf[%d]\u{0}"
+__W3776: .dcw "load    r1, sf[%d]\u{0}"
+__W3777: .dcw "store   r1, r0[%d]\u{0}"
+__W3778: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3779: .dcw "push    r0\u{0}"
+__W3780: .dcw "call    __c_vbrt_struct_new\u{0}"
+__W3781: .dcw "add     sp, 1\u{0}"
+__W3782: .dcw "load    r1, sf[%d]\u{0}"
+__W3783: .dcw "store   r0, r1[%d]\u{0}"
+__W3784: .dcw "Lambdas nested too deeply.\u{0}"
+__W3785: .dcw "f0\u{0}"
+__W3786: .dcw "r0\u{0}"
+__W3787: .dcw "load    %s, r1[%d]\u{0}"
+__W3788: .dcw "load    %s, __vbG%d+1\u{0}"
+__W3789: .dcw "load    r1, sf[%d]\u{0}"
+__W3790: .dcw "load    %s, r1[0]\u{0}"
+__W3791: .dcw "load    %s, sf[%d]\u{0}"
+__W3792: .dcw "load    %s, sf[%d]\u{0}"
+__W3793: .dcw "f0\u{0}"
+__W3794: .dcw "r0\u{0}"
+__W3795: .dcw "store   %s, r1[%d]\u{0}"
+__W3796: .dcw "store   %s, __vbG%d+1\u{0}"
+__W3797: .dcw "load    r1, sf[%d]\u{0}"
+__W3798: .dcw "store   %s, r1[0]\u{0}"
+__W3799: .dcw "store   %s, sf[%d]\u{0}"
+__W3800: .dcw "store   %s, sf[%d]\u{0}"
+__W3801: .dcw "add     r0, %d\u{0}"
+__W3802: .dcw "move    r0, __vbG%d+1\u{0}"
+__W3803: .dcw "load    r0, sf[%d]\u{0}"
+__W3804: .dcw "add     r0, sf, %d\u{0}"
+__W3805: .dcw "add     r0, sf, %d\u{0}"
+__W3806: .dcw "push    r0\u{0}"
+__W3807: .dcw "move    r1, r0\u{0}"
+__W3808: .dcw "pop     r0\u{0}"
+__W3809: .dcw "test    r0\u{0}"
+__W3810: .dcw "z\u{0}"
+__W3811: .dcw "null\u{0}"
+__W3812: .dcw "test    r1\u{0}"
+__W3813: .dcw "n\u{0}"
+__W3814: .dcw "index\u{0}"
+__W3815: .dcw "load    r2, r0[0]\u{0}"
+__W3816: .dcw "cmp     r1, r2\u{0}"
+__W3817: .dcw "ge\u{0}"
+__W3818: .dcw "index\u{0}"
+__W3819: .dcw "add     r0, r0, r1\u{0}"
+__W3820: .dcw "add     r0, 3\u{0}"
+__W3821: .dcw "push    r0\u{0}"
+__W3822: .dcw "move    r0, %d\u{0}"
+__W3823: .dcw "push    r0\u{0}"
+__W3824: .dcw "push    r0\u{0}"
+__W3825: .dcw "index\u{0}"
+__W3826: .dcw "test    r0\u{0}"
+__W3827: .dcw "z\u{0}"
+__W3828: .dcw "null\u{0}"
+__W3829: .dcw "add     r0, %d\u{0}"
+__W3830: .dcw "This kind of variable is\u{0}"
+__W3831: .dcw "f0\u{0}"
+__W3832: .dcw "r0\u{0}"
+__W3833: .dcw "load    r1, sf[%d]\u{0}"
+__W3834: .dcw "load    %s, r1[0]\u{0}"
+__W3835: .dcw "load    %s, sf[%d]\u{0}"
+__W3836: .dcw "internal error: no assignment target\u{0}"
+__W3837: .dcw "store   r0, sf[%d]\u{0}"
+__W3838: .dcw "load    r0, r0[0]\u{0}"
+__W3839: .dcw "test    r0\u{0}"
+__W3840: .dcw "jump    z, __vbL%d\u{0}"
+__W3841: .dcw "jump    __vbL%d\u{0}"
+__W3842: .dcw "move    r0, 0\u{0}"
+__W3843: .dcw "cmp     r0, %lld\u{0}"
+__W3844: .dcw "gt\u{0}"
+__W3845: .dcw "ovf\u{0}"
+__W3846: .dcw "cmp     r0, %lld\u{0}"
+__W3847: .dcw "lt\u{0}"
+__W3848: .dcw "ovf\u{0}"
+__W3849: .dcw "push    f0\u{0}"
+__W3850: .dcw "to_single\u{0}"
 __W3851: .dcw "push    r0\u{0}"
-__W3852: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W3853: .dcw "add     sp, 1\u{0}"
-__W3854: .dcw "move    r0, 0\u{0}"
-__W3855: .dcw "move    f0, r0\u{0}"
-__W3856: .dcw "move    r0, %d\u{0}"
-__W3857: .dcw "push    r0\u{0}"
-__W3858: .dcw "call    __c_vbrt_box\u{0}"
-__W3859: .dcw "add     sp, 2\u{0}"
-__W3860: .dcw "push    r0\u{0}"
-__W3861: .dcw "chars_to_str\u{0}"
-__W3862: .dcw "s_tochararray\u{0}"
-__W3863: .dcw "push    r0\u{0}"
-__W3864: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W3865: .dcw "add     sp, 1\u{0}"
-__W3866: .dcw "push    r0\u{0}"
-__W3867: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3852: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3853: .dcw "push    r0\u{0}"
+__W3854: .dcw "call    __c_vbrt_box\u{0}"
+__W3855: .dcw "add     sp, 2\u{0}"
+__W3856: .dcw "push    r0\u{0}"
+__W3857: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W3858: .dcw "add     sp, 1\u{0}"
+__W3859: .dcw "move    r0, 0\u{0}"
+__W3860: .dcw "move    f0, r0\u{0}"
+__W3861: .dcw "move    r0, %d\u{0}"
+__W3862: .dcw "push    r0\u{0}"
+__W3863: .dcw "call    __c_vbrt_box\u{0}"
+__W3864: .dcw "add     sp, 2\u{0}"
+__W3865: .dcw "push    r0\u{0}"
+__W3866: .dcw "chars_to_str\u{0}"
+__W3867: .dcw "s_tochararray\u{0}"
 __W3868: .dcw "push    r0\u{0}"
-__W3869: .dcw "cast\u{0}"
-__W3870: .dcw "push    r0\u{0}"
-__W3871: .dcw "move    r0, __vbD%d+1\u{0}"
-__W3872: .dcw "push    r0\u{0}"
-__W3873: .dcw "cast\u{0}"
-__W3874: .dcw "test    r0\u{0}"
-__W3875: .dcw "z\u{0}"
-__W3876: .dcw "null\u{0}"
+__W3869: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W3870: .dcw "add     sp, 1\u{0}"
+__W3871: .dcw "push    r0\u{0}"
+__W3872: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3873: .dcw "push    r0\u{0}"
+__W3874: .dcw "cast\u{0}"
+__W3875: .dcw "push    r0\u{0}"
+__W3876: .dcw "move    r0, __vbD%d+1\u{0}"
 __W3877: .dcw "push    r0\u{0}"
-__W3878: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W3879: .dcw "add     sp, 1\u{0}"
-__W3880: .dcw "push    r0\u{0}"
-__W3881: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3878: .dcw "cast\u{0}"
+__W3879: .dcw "test    r0\u{0}"
+__W3880: .dcw "z\u{0}"
+__W3881: .dcw "null\u{0}"
 __W3882: .dcw "push    r0\u{0}"
-__W3883: .dcw "cast\u{0}"
-__W3884: .dcw "push    r0\u{0}"
-__W3885: .dcw "obj_str\u{0}"
-__W3886: .dcw "push    r0\u{0}"
-__W3887: .dcw "move    r0, %d\u{0}"
-__W3888: .dcw "push    r0\u{0}"
-__W3889: .dcw "unbox\u{0}"
-__W3890: .dcw "push    r0\u{0}"
-__W3891: .dcw "pop     f0\u{0}"
-__W3892: .dcw "push    r0\u{0}"
-__W3893: .dcw "str_char\u{0}"
-__W3894: .dcw "move    r1, %d\u{0}"
-__W3895: .dcw "push    r1\u{0}"
-__W3896: .dcw "to_str\u{0}"
-__W3897: .dcw "This conversion is\u{0}"
-__W3898: .dcw "move    r1, 0\u{0}"
-__W3899: .dcw "move    f1, r1\u{0}"
-__W3900: .dcw "cmp     f0, f1\u{0}"
-__W3901: .dcw "test    r0\u{0}"
-__W3902: .dcw "move    nz, r0, -1, 0\u{0}"
-__W3903: .dcw "push    r0\u{0}"
-__W3904: .dcw "u2d\u{0}"
-__W3905: .dcw "move    f0, r0\u{0}"
-__W3906: .dcw "move    r0, %d\u{0}"
-__W3907: .dcw "push    r0\u{0}"
-__W3908: .dcw "push    f0\u{0}"
-__W3909: .dcw "call    __c_vbrt_d2i\u{0}"
-__W3910: .dcw "add     sp, 2\u{0}"
-__W3911: .dcw "and     r0, 255\u{0}"
-__W3912: .dcw "and     r0, 65535\u{0}"
-__W3913: .dcw "move    r1, 4294967295\u{0}"
-__W3914: .dcw "and     r0, r1\u{0}"
-__W3915: .dcw "test    r0\u{0}"
-__W3916: .dcw "n\u{0}"
-__W3917: .dcw "ovf\u{0}"
-__W3918: .dcw "add     r0, r1\u{0}"
-__W3919: .dcw "sub     r0, r1\u{0}"
-__W3920: .dcw "push    r0\u{0}"
-__W3921: .dcw "push    r1\u{0}"
-__W3922: .dcw "l_mul\u{0}"
-__W3923: .dcw "mult    r0, r1\u{0}"
-__W3924: .dcw "test    r1\u{0}"
-__W3925: .dcw "z\u{0}"
-__W3926: .dcw "divz\u{0}"
-__W3927: .dcw "cmp     r1, -1\u{0}"
-__W3928: .dcw "jump    ne, __vbL%d\u{0}"
-__W3929: .dcw "move    r0, 0\u{0}"
-__W3930: .dcw "load    r2, __vb_lmin\u{0}"
-__W3931: .dcw "cmp     r0, r2\u{0}"
-__W3932: .dcw "eq\u{0}"
-__W3933: .dcw "ovf\u{0}"
-__W3934: .dcw "neg     r0\u{0}"
-__W3935: .dcw "jump    __vbL%d\u{0}"
-__W3936: .dcw "div     r0, r1\u{0}"
-__W3937: .dcw "div     r2, r3, r0, r1\u{0}"
-__W3938: .dcw "move    r0, r3\u{0}"
-__W3939: .dcw "div     r0, r1\u{0}"
-__W3940: .dcw "div     r2, r3, r0, r1\u{0}"
-__W3941: .dcw "move    r0, r3\u{0}"
-__W3942: .dcw "and     r0, r1\u{0}"
-__W3943: .dcw "or      r0, r1\u{0}"
-__W3944: .dcw "xor     r0, r1\u{0}"
-__W3945: .dcw "o\u{0}"
-__W3946: .dcw "ovf\u{0}"
-__W3947: .dcw "push    r1\u{0}"
-__W3948: .dcw "push    r0\u{0}"
-__W3949: .dcw "move    r0, %d\u{0}"
-__W3950: .dcw "push    r0\u{0}"
-__W3951: .dcw "call    __c_vbrt_ul_op\u{0}"
-__W3952: .dcw "add     sp, 3\u{0}"
-__W3953: .dcw "eq\u{0}"
-__W3954: .dcw "ne\u{0}"
-__W3955: .dcw "lt\u{0}"
-__W3956: .dcw "gt\u{0}"
-__W3957: .dcw "le\u{0}"
-__W3958: .dcw "ge\u{0}"
-__W3959: .dcw "cmp     f0, f1\u{0}"
-__W3960: .dcw "move    %s, r0, -1, 0\u{0}"
-__W3961: .dcw "push    r0\u{0}"
-__W3962: .dcw "push    r1\u{0}"
-__W3963: .dcw "move    r0, %d\u{0}"
-__W3964: .dcw "push    r0\u{0}"
-__W3965: .dcw "strcmp\u{0}"
-__W3966: .dcw "cmp     r0, 0\u{0}"
-__W3967: .dcw "push    r0\u{0}"
-__W3968: .dcw "push    r1\u{0}"
-__W3969: .dcw "ul_cmp\u{0}"
-__W3970: .dcw "cmp     r0, 0\u{0}"
-__W3971: .dcw "cmp     r0, r1\u{0}"
-__W3972: .dcw "jump    o, __vbL%d\u{0}"
-__W3973: .dcw "move    %s, r0, -1, 0\u{0}"
-__W3974: .dcw "jump    __vbL%d\u{0}"
-__W3975: .dcw "move    r0, 0\u{0}"
-__W3976: .dcw "move    r0, -1\u{0}"
-__W3977: .dcw "test    r0\u{0}"
+__W3883: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W3884: .dcw "add     sp, 1\u{0}"
+__W3885: .dcw "push    r0\u{0}"
+__W3886: .dcw "move    r0, __vbD%d+1\u{0}"
+__W3887: .dcw "push    r0\u{0}"
+__W3888: .dcw "cast\u{0}"
+__W3889: .dcw "push    r0\u{0}"
+__W3890: .dcw "obj_str\u{0}"
+__W3891: .dcw "push    r0\u{0}"
+__W3892: .dcw "move    r0, %d\u{0}"
+__W3893: .dcw "push    r0\u{0}"
+__W3894: .dcw "unbox\u{0}"
+__W3895: .dcw "push    r0\u{0}"
+__W3896: .dcw "pop     f0\u{0}"
+__W3897: .dcw "push    r0\u{0}"
+__W3898: .dcw "str_char\u{0}"
+__W3899: .dcw "move    r1, %d\u{0}"
+__W3900: .dcw "push    r1\u{0}"
+__W3901: .dcw "to_str\u{0}"
+__W3902: .dcw "This conversion is\u{0}"
+__W3903: .dcw "move    r1, 0\u{0}"
+__W3904: .dcw "move    f1, r1\u{0}"
+__W3905: .dcw "cmp     f0, f1\u{0}"
+__W3906: .dcw "test    r0\u{0}"
+__W3907: .dcw "move    nz, r0, -1, 0\u{0}"
+__W3908: .dcw "push    r0\u{0}"
+__W3909: .dcw "u2d\u{0}"
+__W3910: .dcw "move    f0, r0\u{0}"
+__W3911: .dcw "move    r0, %d\u{0}"
+__W3912: .dcw "push    r0\u{0}"
+__W3913: .dcw "push    f0\u{0}"
+__W3914: .dcw "call    __c_vbrt_d2i\u{0}"
+__W3915: .dcw "add     sp, 2\u{0}"
+__W3916: .dcw "and     r0, 255\u{0}"
+__W3917: .dcw "and     r0, 65535\u{0}"
+__W3918: .dcw "move    r1, 4294967295\u{0}"
+__W3919: .dcw "and     r0, r1\u{0}"
+__W3920: .dcw "test    r0\u{0}"
+__W3921: .dcw "n\u{0}"
+__W3922: .dcw "ovf\u{0}"
+__W3923: .dcw "add     r0, r1\u{0}"
+__W3924: .dcw "sub     r0, r1\u{0}"
+__W3925: .dcw "push    r0\u{0}"
+__W3926: .dcw "push    r1\u{0}"
+__W3927: .dcw "l_mul\u{0}"
+__W3928: .dcw "mult    r0, r1\u{0}"
+__W3929: .dcw "test    r1\u{0}"
+__W3930: .dcw "z\u{0}"
+__W3931: .dcw "divz\u{0}"
+__W3932: .dcw "cmp     r1, -1\u{0}"
+__W3933: .dcw "jump    ne, __vbL%d\u{0}"
+__W3934: .dcw "move    r0, 0\u{0}"
+__W3935: .dcw "load    r2, __vb_lmin\u{0}"
+__W3936: .dcw "cmp     r0, r2\u{0}"
+__W3937: .dcw "eq\u{0}"
+__W3938: .dcw "ovf\u{0}"
+__W3939: .dcw "neg     r0\u{0}"
+__W3940: .dcw "jump    __vbL%d\u{0}"
+__W3941: .dcw "div     r0, r1\u{0}"
+__W3942: .dcw "div     r2, r3, r0, r1\u{0}"
+__W3943: .dcw "move    r0, r3\u{0}"
+__W3944: .dcw "div     r0, r1\u{0}"
+__W3945: .dcw "div     r2, r3, r0, r1\u{0}"
+__W3946: .dcw "move    r0, r3\u{0}"
+__W3947: .dcw "and     r0, r1\u{0}"
+__W3948: .dcw "or      r0, r1\u{0}"
+__W3949: .dcw "xor     r0, r1\u{0}"
+__W3950: .dcw "o\u{0}"
+__W3951: .dcw "ovf\u{0}"
+__W3952: .dcw "push    r1\u{0}"
+__W3953: .dcw "push    r0\u{0}"
+__W3954: .dcw "move    r0, %d\u{0}"
+__W3955: .dcw "push    r0\u{0}"
+__W3956: .dcw "call    __c_vbrt_ul_op\u{0}"
+__W3957: .dcw "add     sp, 3\u{0}"
+__W3958: .dcw "eq\u{0}"
+__W3959: .dcw "ne\u{0}"
+__W3960: .dcw "lt\u{0}"
+__W3961: .dcw "gt\u{0}"
+__W3962: .dcw "le\u{0}"
+__W3963: .dcw "ge\u{0}"
+__W3964: .dcw "cmp     f0, f1\u{0}"
+__W3965: .dcw "move    %s, r0, -1, 0\u{0}"
+__W3966: .dcw "push    r0\u{0}"
+__W3967: .dcw "push    r1\u{0}"
+__W3968: .dcw "move    r0, %d\u{0}"
+__W3969: .dcw "push    r0\u{0}"
+__W3970: .dcw "strcmp\u{0}"
+__W3971: .dcw "cmp     r0, 0\u{0}"
+__W3972: .dcw "push    r0\u{0}"
+__W3973: .dcw "push    r1\u{0}"
+__W3974: .dcw "ul_cmp\u{0}"
+__W3975: .dcw "cmp     r0, 0\u{0}"
+__W3976: .dcw "cmp     r0, r1\u{0}"
+__W3977: .dcw "jump    o, __vbL%d\u{0}"
 __W3978: .dcw "move    %s, r0, -1, 0\u{0}"
-__W3979: .dcw "n\u{0}"
-__W3980: .dcw "nn\u{0}"
-__W3981: .dcw "cmp     r0, r1\u{0}"
-__W3982: .dcw "move    %s, r0, -1, 0\u{0}"
-__W3983: .dcw "lshift  r0, %d\u{0}"
-__W3984: .dcw "arshift r0, %d\u{0}"
-__W3985: .dcw "move    r1, 4294967295\u{0}"
-__W3986: .dcw "and     r0, r1\u{0}"
-__W3987: .dcw "and     r0, %d\u{0}"
-__W3988: .dcw "test    r0\u{0}"
-__W3989: .dcw "jump    %s, __vbL%d\u{0}"
-__W3990: .dcw "z\u{0}"
-__W3991: .dcw "nz\u{0}"
-__W3992: .dcw "push    r0\u{0}"
-__W3993: .dcw "push    r0\u{0}"
-__W3994: .dcw "move    r0, %d\u{0}"
-__W3995: .dcw "push    r0\u{0}"
-__W3996: .dcw "like\u{0}"
-__W3997: .dcw "move    f1, f0\u{0}"
-__W3998: .dcw "pop     f0\u{0}"
-__W3999: .dcw "move    r1, r0\u{0}"
-__W4000: .dcw "pop     f0\u{0}"
-__W4001: .dcw "pop     r0\u{0}"
-__W4002: .dcw "cmp     r0, r1\u{0}"
-__W4003: .dcw "move    %s, r0, -1, 0\u{0}"
-__W4004: .dcw "eq\u{0}"
-__W4005: .dcw "ne\u{0}"
-__W4006: .dcw "push    r0\u{0}"
-__W4007: .dcw "push    r1\u{0}"
-__W4008: .dcw "concat\u{0}"
-__W4009: .dcw "push    r0\u{0}"
-__W4010: .dcw "push    r1\u{0}"
-__W4011: .dcw "concat\u{0}"
-__W4012: .dcw "and     r1, %d\u{0}"
-__W4013: .dcw "lshift  r0, r1\u{0}"
-__W4014: .dcw "rshift  r0, r1\u{0}"
-__W4015: .dcw "arshift r0, r1\u{0}"
-__W4016: .dcw "move    f2, f1\u{0}"
-__W4017: .dcw "move    f1, f0\u{0}"
-__W4018: .dcw "int     110\u{0}"
-__W4019: .dcw "add     f0, f1\u{0}"
-__W4020: .dcw "sub     f0, f1\u{0}"
-__W4021: .dcw "mult    f0, f1\u{0}"
-__W4022: .dcw "div     f0, f1\u{0}"
-__W4023: .dcw "push    f1\u{0}"
-__W4024: .dcw "push    f0\u{0}"
-__W4025: .dcw "call    __c_vbrt_fmod\u{0}"
-__W4026: .dcw "add     sp, 2\u{0}"
-__W4027: .dcw "This operator is\u{0}"
-__W4028: .dcw "neg     f0\u{0}"
-__W4029: .dcw "load    r1, __vb_lmin\u{0}"
-__W4030: .dcw "cmp     r0, r1\u{0}"
-__W4031: .dcw "eq\u{0}"
-__W4032: .dcw "ovf\u{0}"
-__W4033: .dcw "neg     r0\u{0}"
-__W4034: .dcw "compl   r0\u{0}"
-__W4035: .dcw "move    r0, 1\u{0}"
-__W4036: .dcw "push    r0\u{0}"
-__W4037: .dcw "move    r0, 0\u{0}"
-__W4038: .dcw "push    r0\u{0}"
-__W4039: .dcw "push    r0\u{0}"
-__W4040: .dcw "call    __c_vbrt_write\u{0}"
-__W4041: .dcw "add     sp, 3\u{0}"
-__W4042: .dcw "move    r0, %d\u{0}"
+__W3979: .dcw "jump    __vbL%d\u{0}"
+__W3980: .dcw "move    r0, 0\u{0}"
+__W3981: .dcw "move    r0, -1\u{0}"
+__W3982: .dcw "test    r0\u{0}"
+__W3983: .dcw "move    %s, r0, -1, 0\u{0}"
+__W3984: .dcw "n\u{0}"
+__W3985: .dcw "nn\u{0}"
+__W3986: .dcw "cmp     r0, r1\u{0}"
+__W3987: .dcw "move    %s, r0, -1, 0\u{0}"
+__W3988: .dcw "lshift  r0, %d\u{0}"
+__W3989: .dcw "arshift r0, %d\u{0}"
+__W3990: .dcw "move    r1, 4294967295\u{0}"
+__W3991: .dcw "and     r0, r1\u{0}"
+__W3992: .dcw "and     r0, %d\u{0}"
+__W3993: .dcw "test    r0\u{0}"
+__W3994: .dcw "jump    %s, __vbL%d\u{0}"
+__W3995: .dcw "z\u{0}"
+__W3996: .dcw "nz\u{0}"
+__W3997: .dcw "push    r0\u{0}"
+__W3998: .dcw "push    r0\u{0}"
+__W3999: .dcw "move    r0, %d\u{0}"
+__W4000: .dcw "push    r0\u{0}"
+__W4001: .dcw "like\u{0}"
+__W4002: .dcw "move    f1, f0\u{0}"
+__W4003: .dcw "pop     f0\u{0}"
+__W4004: .dcw "move    r1, r0\u{0}"
+__W4005: .dcw "pop     f0\u{0}"
+__W4006: .dcw "pop     r0\u{0}"
+__W4007: .dcw "cmp     r0, r1\u{0}"
+__W4008: .dcw "move    %s, r0, -1, 0\u{0}"
+__W4009: .dcw "eq\u{0}"
+__W4010: .dcw "ne\u{0}"
+__W4011: .dcw "push    r0\u{0}"
+__W4012: .dcw "push    r1\u{0}"
+__W4013: .dcw "concat\u{0}"
+__W4014: .dcw "push    r0\u{0}"
+__W4015: .dcw "push    r1\u{0}"
+__W4016: .dcw "concat\u{0}"
+__W4017: .dcw "and     r1, %d\u{0}"
+__W4018: .dcw "lshift  r0, r1\u{0}"
+__W4019: .dcw "rshift  r0, r1\u{0}"
+__W4020: .dcw "arshift r0, r1\u{0}"
+__W4021: .dcw "move    f2, f1\u{0}"
+__W4022: .dcw "move    f1, f0\u{0}"
+__W4023: .dcw "int     110\u{0}"
+__W4024: .dcw "add     f0, f1\u{0}"
+__W4025: .dcw "sub     f0, f1\u{0}"
+__W4026: .dcw "mult    f0, f1\u{0}"
+__W4027: .dcw "div     f0, f1\u{0}"
+__W4028: .dcw "push    f1\u{0}"
+__W4029: .dcw "push    f0\u{0}"
+__W4030: .dcw "call    __c_vbrt_fmod\u{0}"
+__W4031: .dcw "add     sp, 2\u{0}"
+__W4032: .dcw "This operator is\u{0}"
+__W4033: .dcw "neg     f0\u{0}"
+__W4034: .dcw "load    r1, __vb_lmin\u{0}"
+__W4035: .dcw "cmp     r0, r1\u{0}"
+__W4036: .dcw "eq\u{0}"
+__W4037: .dcw "ovf\u{0}"
+__W4038: .dcw "neg     r0\u{0}"
+__W4039: .dcw "compl   r0\u{0}"
+__W4040: .dcw "move    r0, 1\u{0}"
+__W4041: .dcw "push    r0\u{0}"
+__W4042: .dcw "move    r0, 0\u{0}"
 __W4043: .dcw "push    r0\u{0}"
-__W4044: .dcw "move    r0, %d\u{0}"
-__W4045: .dcw "push    r0\u{0}"
-__W4046: .dcw "call    __c_vbrt_write\u{0}"
-__W4047: .dcw "add     sp, 3\u{0}"
-__W4048: .dcw "store   r0, sf[%d]\u{0}"
-__W4049: .dcw "store   r0, sf[%d]\u{0}"
-__W4050: .dcw "load    r1, sf[%d]\u{0}"
-__W4051: .dcw "store   r0, r1[%d]\u{0}"
-__W4052: .dcw "load    r0, sf[%d]\u{0}"
-__W4053: .dcw "move    r1, %d\u{0}"
-__W4054: .dcw "push    r1\u{0}"
-__W4055: .dcw "push    r0\u{0}"
-__W4056: .dcw "load    r0, sf[%d]\u{0}"
-__W4057: .dcw "push    r0\u{0}"
-__W4058: .dcw "call    __c_vbrt_write_format\u{0}"
-__W4059: .dcw "add     sp, 3\u{0}"
-__W4060: .dcw "push    f0\u{0}"
-__W4061: .dcw "move    f2, f0\u{0}"
-__W4062: .dcw "pop     f1\u{0}"
-__W4063: .dcw "move    f1, f0\u{0}"
-__W4064: .dcw "int     %s\u{0}"
-__W4065: .dcw "@invoke\u{0}"
-__W4066: .dcw "@id\u{0}"
-__W4067: .dcw "@tostr\u{0}"
-__W4068: .dcw "push    r0\u{0}"
-__W4069: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4070: .dcw "push    r0\u{0}"
-__W4071: .dcw "call    __c_vbrt_enum_str\u{0}"
-__W4072: .dcw "add     sp, 2\u{0}"
+__W4044: .dcw "push    r0\u{0}"
+__W4045: .dcw "call    __c_vbrt_write\u{0}"
+__W4046: .dcw "add     sp, 3\u{0}"
+__W4047: .dcw "move    r0, %d\u{0}"
+__W4048: .dcw "push    r0\u{0}"
+__W4049: .dcw "move    r0, %d\u{0}"
+__W4050: .dcw "push    r0\u{0}"
+__W4051: .dcw "call    __c_vbrt_write\u{0}"
+__W4052: .dcw "add     sp, 3\u{0}"
+__W4053: .dcw "store   r0, sf[%d]\u{0}"
+__W4054: .dcw "store   r0, sf[%d]\u{0}"
+__W4055: .dcw "load    r1, sf[%d]\u{0}"
+__W4056: .dcw "store   r0, r1[%d]\u{0}"
+__W4057: .dcw "load    r0, sf[%d]\u{0}"
+__W4058: .dcw "move    r1, %d\u{0}"
+__W4059: .dcw "push    r1\u{0}"
+__W4060: .dcw "push    r0\u{0}"
+__W4061: .dcw "load    r0, sf[%d]\u{0}"
+__W4062: .dcw "push    r0\u{0}"
+__W4063: .dcw "call    __c_vbrt_write_format\u{0}"
+__W4064: .dcw "add     sp, 3\u{0}"
+__W4065: .dcw "push    f0\u{0}"
+__W4066: .dcw "move    f2, f0\u{0}"
+__W4067: .dcw "pop     f1\u{0}"
+__W4068: .dcw "move    f1, f0\u{0}"
+__W4069: .dcw "int     %s\u{0}"
+__W4070: .dcw "@invoke\u{0}"
+__W4071: .dcw "@id\u{0}"
+__W4072: .dcw "@tostr\u{0}"
 __W4073: .dcw "push    r0\u{0}"
-__W4074: .dcw "obj_str\u{0}"
-__W4075: .dcw "move    r0, %d\u{0}"
-__W4076: .dcw "push    r0\u{0}"
-__W4077: .dcw "push    r0\u{0}"
-__W4078: .dcw "format_value\u{0}"
-__W4079: .dcw "call    __c_vbrt_readline\u{0}"
-__W4080: .dcw "push    r0\u{0}"
-__W4081: .dcw "str_length\u{0}"
+__W4074: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4075: .dcw "push    r0\u{0}"
+__W4076: .dcw "call    __c_vbrt_enum_str\u{0}"
+__W4077: .dcw "add     sp, 2\u{0}"
+__W4078: .dcw "push    r0\u{0}"
+__W4079: .dcw "obj_str\u{0}"
+__W4080: .dcw "move    r0, %d\u{0}"
+__W4081: .dcw "push    r0\u{0}"
 __W4082: .dcw "push    r0\u{0}"
-__W4083: .dcw "array_length\u{0}"
-__W4084: .dcw "This library member is\u{0}"
-__W4085: .dcw "test    r0\u{0}"
-__W4086: .dcw "z\u{0}"
-__W4087: .dcw "null\u{0}"
-__W4088: .dcw "store   f0, sf[%d]\u{0}"
-__W4089: .dcw "store   r0, sf[%d]\u{0}"
-__W4090: .dcw "add     r0, sf, %d\u{0}"
-__W4091: .dcw "push    r0\u{0}"
-__W4092: .dcw "move    r0, %s\u{0}"
-__W4093: .dcw "push    r0\u{0}"
-__W4094: .dcw "call    __c_vbrt_%s\u{0}"
-__W4095: .dcw "add     sp, %d\u{0}"
-__W4096: .dcw "load    r0, sp[%d]\u{0}"
-__W4097: .dcw "push    r0\u{0}"
-__W4098: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4099: .dcw "push    r0\u{0}"
-__W4100: .dcw "itable\u{0}"
-__W4101: .dcw "load    r1, r0[%d]\u{0}"
-__W4102: .dcw "call    r1\u{0}"
-__W4103: .dcw "add     sp, %d\u{0}"
-__W4104: .dcw "load    r0, sp[%d]\u{0}"
-__W4105: .dcw "load    r1, r0[-2]\u{0}"
-__W4106: .dcw "load    r1, r1[7]\u{0}"
-__W4107: .dcw "load    r1, r1[%d]\u{0}"
-__W4108: .dcw "call    r1\u{0}"
-__W4109: .dcw "add     sp, %d\u{0}"
-__W4110: .dcw "call    __vbM%d\u{0}"
-__W4111: .dcw "add     sp, %d\u{0}"
-__W4112: .dcw "store   f0, sf[%d]\u{0}"
-__W4113: .dcw "store   r0, sf[%d]\u{0}"
-__W4114: .dcw "store   r0, sf[%d]\u{0}"
-__W4115: .dcw "load    r1, sf[%d]\u{0}"
-__W4116: .dcw "store   f0, r1[0]\u{0}"
-__W4117: .dcw "store   r0, r1[0]\u{0}"
-__W4118: .dcw "load    f0, sf[%d]\u{0}"
-__W4119: .dcw "load    r0, sf[%d]\u{0}"
-__W4120: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4121: .dcw "push    r0\u{0}"
-__W4122: .dcw "move    r0, 3\u{0}"
-__W4123: .dcw "push    r0\u{0}"
-__W4124: .dcw "call    __c_vbrt_alloc\u{0}"
-__W4125: .dcw "add     sp, 2\u{0}"
-__W4126: .dcw "store   r0, sf[%d]\u{0}"
-__W4127: .dcw "load    r0, sf[%d]\u{0}"
-__W4128: .dcw "store   r1, r0[0]\u{0}"
-__W4129: .dcw "move    r1, __vbM%d\u{0}"
-__W4130: .dcw "store   r1, r0[1]\u{0}"
-__W4131: .dcw "move    r1, __vbT%d\u{0}"
-__W4132: .dcw "store   r1, r0[1]\u{0}"
-__W4133: .dcw "push    r0\u{0}"
-__W4134: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W4135: .dcw "add     sp, 1\u{0}"
-__W4136: .dcw "test    r0\u{0}"
-__W4137: .dcw "z\u{0}"
-__W4138: .dcw "null\u{0}"
-__W4139: .dcw "load    r1, sf[%d]\u{0}"
-__W4140: .dcw "store   r0, r1[0]\u{0}"
-__W4141: .dcw "push    r0\u{0}"
-__W4142: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4143: .dcw "push    r0\u{0}"
-__W4144: .dcw "itable\u{0}"
-__W4145: .dcw "load    r1, r0[%d]\u{0}"
-__W4146: .dcw "load    r1, r0[-2]\u{0}"
-__W4147: .dcw "load    r1, r1[7]\u{0}"
-__W4148: .dcw "load    r1, r1[%d]\u{0}"
-__W4149: .dcw "move    r1, __vbM%d\u{0}"
-__W4150: .dcw "load    r0, sf[%d]\u{0}"
-__W4151: .dcw "store   r1, r0[1]\u{0}"
-__W4152: .dcw "load    r0, sf[%d]\u{0}"
-__W4153: .dcw "test    r0\u{0}"
-__W4154: .dcw "z\u{0}"
-__W4155: .dcw "null\u{0}"
-__W4156: .dcw "store   r0, sf[%d]\u{0}"
-__W4157: .dcw "store   f0, sf[%d]\u{0}"
-__W4158: .dcw "store   r0, sf[%d]\u{0}"
-__W4159: .dcw "add     r0, sf, %d\u{0}"
-__W4160: .dcw "push    f0\u{0}"
-__W4161: .dcw "pop     r0\u{0}"
-__W4162: .dcw "store   r0, sf[%d]\u{0}"
-__W4163: .dcw "load    r1, sf[%d]\u{0}"
-__W4164: .dcw "load    r0, r1[0]\u{0}"
-__W4165: .dcw "push    r0\u{0}"
-__W4166: .dcw "load    r0, sf[%d]\u{0}"
-__W4167: .dcw "push    r0\u{0}"
+__W4083: .dcw "format_value\u{0}"
+__W4084: .dcw "call    __c_vbrt_readline\u{0}"
+__W4085: .dcw "push    r0\u{0}"
+__W4086: .dcw "str_length\u{0}"
+__W4087: .dcw "push    r0\u{0}"
+__W4088: .dcw "array_length\u{0}"
+__W4089: .dcw "This library member is\u{0}"
+__W4090: .dcw "test    r0\u{0}"
+__W4091: .dcw "z\u{0}"
+__W4092: .dcw "null\u{0}"
+__W4093: .dcw "store   f0, sf[%d]\u{0}"
+__W4094: .dcw "store   r0, sf[%d]\u{0}"
+__W4095: .dcw "add     r0, sf, %d\u{0}"
+__W4096: .dcw "push    r0\u{0}"
+__W4097: .dcw "move    r0, %s\u{0}"
+__W4098: .dcw "push    r0\u{0}"
+__W4099: .dcw "call    __c_vbrt_%s\u{0}"
+__W4100: .dcw "add     sp, %d\u{0}"
+__W4101: .dcw "load    r0, sp[%d]\u{0}"
+__W4102: .dcw "push    r0\u{0}"
+__W4103: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4104: .dcw "push    r0\u{0}"
+__W4105: .dcw "itable\u{0}"
+__W4106: .dcw "load    r1, r0[%d]\u{0}"
+__W4107: .dcw "call    r1\u{0}"
+__W4108: .dcw "add     sp, %d\u{0}"
+__W4109: .dcw "load    r0, sp[%d]\u{0}"
+__W4110: .dcw "load    r1, r0[-2]\u{0}"
+__W4111: .dcw "load    r1, r1[7]\u{0}"
+__W4112: .dcw "load    r1, r1[%d]\u{0}"
+__W4113: .dcw "call    r1\u{0}"
+__W4114: .dcw "add     sp, %d\u{0}"
+__W4115: .dcw "call    __vbM%d\u{0}"
+__W4116: .dcw "add     sp, %d\u{0}"
+__W4117: .dcw "store   f0, sf[%d]\u{0}"
+__W4118: .dcw "store   r0, sf[%d]\u{0}"
+__W4119: .dcw "store   r0, sf[%d]\u{0}"
+__W4120: .dcw "load    r1, sf[%d]\u{0}"
+__W4121: .dcw "store   f0, r1[0]\u{0}"
+__W4122: .dcw "store   r0, r1[0]\u{0}"
+__W4123: .dcw "load    f0, sf[%d]\u{0}"
+__W4124: .dcw "load    r0, sf[%d]\u{0}"
+__W4125: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4126: .dcw "push    r0\u{0}"
+__W4127: .dcw "move    r0, 3\u{0}"
+__W4128: .dcw "push    r0\u{0}"
+__W4129: .dcw "call    __c_vbrt_alloc\u{0}"
+__W4130: .dcw "add     sp, 2\u{0}"
+__W4131: .dcw "store   r0, sf[%d]\u{0}"
+__W4132: .dcw "load    r0, sf[%d]\u{0}"
+__W4133: .dcw "store   r1, r0[0]\u{0}"
+__W4134: .dcw "move    r1, __vbM%d\u{0}"
+__W4135: .dcw "store   r1, r0[1]\u{0}"
+__W4136: .dcw "move    r1, __vbT%d\u{0}"
+__W4137: .dcw "store   r1, r0[1]\u{0}"
+__W4138: .dcw "push    r0\u{0}"
+__W4139: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W4140: .dcw "add     sp, 1\u{0}"
+__W4141: .dcw "test    r0\u{0}"
+__W4142: .dcw "z\u{0}"
+__W4143: .dcw "null\u{0}"
+__W4144: .dcw "load    r1, sf[%d]\u{0}"
+__W4145: .dcw "store   r0, r1[0]\u{0}"
+__W4146: .dcw "push    r0\u{0}"
+__W4147: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4148: .dcw "push    r0\u{0}"
+__W4149: .dcw "itable\u{0}"
+__W4150: .dcw "load    r1, r0[%d]\u{0}"
+__W4151: .dcw "load    r1, r0[-2]\u{0}"
+__W4152: .dcw "load    r1, r1[7]\u{0}"
+__W4153: .dcw "load    r1, r1[%d]\u{0}"
+__W4154: .dcw "move    r1, __vbM%d\u{0}"
+__W4155: .dcw "load    r0, sf[%d]\u{0}"
+__W4156: .dcw "store   r1, r0[1]\u{0}"
+__W4157: .dcw "load    r0, sf[%d]\u{0}"
+__W4158: .dcw "test    r0\u{0}"
+__W4159: .dcw "z\u{0}"
+__W4160: .dcw "null\u{0}"
+__W4161: .dcw "store   r0, sf[%d]\u{0}"
+__W4162: .dcw "store   f0, sf[%d]\u{0}"
+__W4163: .dcw "store   r0, sf[%d]\u{0}"
+__W4164: .dcw "add     r0, sf, %d\u{0}"
+__W4165: .dcw "push    f0\u{0}"
+__W4166: .dcw "pop     r0\u{0}"
+__W4167: .dcw "store   r0, sf[%d]\u{0}"
 __W4168: .dcw "load    r1, sf[%d]\u{0}"
-__W4169: .dcw "load    r1, r1[1]\u{0}"
-__W4170: .dcw "call    r1\u{0}"
-__W4171: .dcw "add     sp, %d\u{0}"
-__W4172: .dcw "load    r1, sf[%d]\u{0}"
-__W4173: .dcw "load    r1, r1[2]\u{0}"
-__W4174: .dcw "store   r1, sf[%d]\u{0}"
-__W4175: .dcw "test    r1\u{0}"
-__W4176: .dcw "jump    nz, __vbL%d\u{0}"
-__W4177: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4178: .dcw "push    r0\u{0}"
-__W4179: .dcw "move    r0, %d\u{0}"
-__W4180: .dcw "push    r0\u{0}"
-__W4181: .dcw "call    __c_vbrt_alloc\u{0}"
-__W4182: .dcw "add     sp, 2\u{0}"
-__W4183: .dcw "store   r0, sf[%d]\u{0}"
-__W4184: .dcw "push    r0\u{0}"
-__W4185: .dcw "call    __vbM%d\u{0}"
-__W4186: .dcw "add     sp, %d\u{0}"
-__W4187: .dcw "load    r1, sf[%d]\u{0}"
-__W4188: .dcw "store   f0, r1[%d]\u{0}"
-__W4189: .dcw "store   r0, r1[%d]\u{0}"
-__W4190: .dcw "load    r0, sf[%d]\u{0}"
-__W4191: .dcw "push    r0\u{0}"
-__W4192: .dcw "call    __vbM%d\u{0}"
-__W4193: .dcw "add     sp, 2\u{0}"
-__W4194: .dcw "load    r0, sf[%d]\u{0}"
-__W4195: .dcw "move    r0, %d\u{0}"
+__W4169: .dcw "load    r0, r1[0]\u{0}"
+__W4170: .dcw "push    r0\u{0}"
+__W4171: .dcw "load    r0, sf[%d]\u{0}"
+__W4172: .dcw "push    r0\u{0}"
+__W4173: .dcw "load    r1, sf[%d]\u{0}"
+__W4174: .dcw "load    r1, r1[1]\u{0}"
+__W4175: .dcw "call    r1\u{0}"
+__W4176: .dcw "add     sp, %d\u{0}"
+__W4177: .dcw "load    r1, sf[%d]\u{0}"
+__W4178: .dcw "load    r1, r1[2]\u{0}"
+__W4179: .dcw "store   r1, sf[%d]\u{0}"
+__W4180: .dcw "test    r1\u{0}"
+__W4181: .dcw "jump    nz, __vbL%d\u{0}"
+__W4182: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4183: .dcw "push    r0\u{0}"
+__W4184: .dcw "move    r0, %d\u{0}"
+__W4185: .dcw "push    r0\u{0}"
+__W4186: .dcw "call    __c_vbrt_alloc\u{0}"
+__W4187: .dcw "add     sp, 2\u{0}"
+__W4188: .dcw "store   r0, sf[%d]\u{0}"
+__W4189: .dcw "push    r0\u{0}"
+__W4190: .dcw "call    __vbM%d\u{0}"
+__W4191: .dcw "add     sp, %d\u{0}"
+__W4192: .dcw "load    r1, sf[%d]\u{0}"
+__W4193: .dcw "store   f0, r1[%d]\u{0}"
+__W4194: .dcw "store   r0, r1[%d]\u{0}"
+__W4195: .dcw "load    r0, sf[%d]\u{0}"
 __W4196: .dcw "push    r0\u{0}"
-__W4197: .dcw "move    r0, 1\u{0}"
-__W4198: .dcw "push    r0\u{0}"
-__W4199: .dcw "move    r0, %d\u{0}"
-__W4200: .dcw "push    r0\u{0}"
-__W4201: .dcw "array_new\u{0}"
-__W4202: .dcw "load    r1, sf[%d]\u{0}"
-__W4203: .dcw "store   f0, r1[%d]\u{0}"
-__W4204: .dcw "store   r0, r1[%d]\u{0}"
-__W4205: .dcw "move    r0, %d\u{0}"
-__W4206: .dcw "push    r0\u{0}"
-__W4207: .dcw "move    r0, %d\u{0}"
-__W4208: .dcw "push    r0\u{0}"
-__W4209: .dcw "push    r0\u{0}"
-__W4210: .dcw "push    %d\u{0}"
-__W4211: .dcw "array_new\u{0}"
-__W4212: .dcw "push    r0\u{0}"
-__W4213: .dcw "move    r1, __vbD%d+1\u{0}"
-__W4214: .dcw "push    r1\u{0}"
-__W4215: .dcw "load    r1, sp[2]\u{0}"
-__W4216: .dcw "push    r1\u{0}"
-__W4217: .dcw "call    __c_vbrt_array_fill\u{0}"
-__W4218: .dcw "add     sp, 2\u{0}"
-__W4219: .dcw "pop     r0\u{0}"
-__W4220: .dcw "store   r0, sf[%d]\u{0}"
-__W4221: .dcw "load    r0, sf[%d]\u{0}"
-__W4222: .dcw "move    r0, __vbS%d\u{0}"
-__W4223: .dcw "{0\u{0}"
-__W4224: .dcw ",%lld\u{0}"
+__W4197: .dcw "call    __vbM%d\u{0}"
+__W4198: .dcw "add     sp, 2\u{0}"
+__W4199: .dcw "load    r0, sf[%d]\u{0}"
+__W4200: .dcw "move    r0, %d\u{0}"
+__W4201: .dcw "push    r0\u{0}"
+__W4202: .dcw "move    r0, 1\u{0}"
+__W4203: .dcw "push    r0\u{0}"
+__W4204: .dcw "move    r0, %d\u{0}"
+__W4205: .dcw "push    r0\u{0}"
+__W4206: .dcw "array_new\u{0}"
+__W4207: .dcw "load    r1, sf[%d]\u{0}"
+__W4208: .dcw "store   f0, r1[%d]\u{0}"
+__W4209: .dcw "store   r0, r1[%d]\u{0}"
+__W4210: .dcw "move    r0, %d\u{0}"
+__W4211: .dcw "push    r0\u{0}"
+__W4212: .dcw "move    r0, %d\u{0}"
+__W4213: .dcw "push    r0\u{0}"
+__W4214: .dcw "push    r0\u{0}"
+__W4215: .dcw "push    %d\u{0}"
+__W4216: .dcw "array_new\u{0}"
+__W4217: .dcw "push    r0\u{0}"
+__W4218: .dcw "move    r1, __vbD%d+1\u{0}"
+__W4219: .dcw "push    r1\u{0}"
+__W4220: .dcw "load    r1, sp[2]\u{0}"
+__W4221: .dcw "push    r1\u{0}"
+__W4222: .dcw "call    __c_vbrt_array_fill\u{0}"
+__W4223: .dcw "add     sp, 2\u{0}"
+__W4224: .dcw "pop     r0\u{0}"
 __W4225: .dcw "store   r0, sf[%d]\u{0}"
-__W4226: .dcw "load    r1, sf[%d]\u{0}"
-__W4227: .dcw "store   r0, r1[3]\u{0}"
-__W4228: .dcw "push    r1\u{0}"
-__W4229: .dcw "move    r0, __vbS%d\u{0}"
-__W4230: .dcw "push    r0\u{0}"
-__W4231: .dcw "call    __c_vbrt_format\u{0}"
-__W4232: .dcw "add     sp, 2\u{0}"
-__W4233: .dcw "push    r0\u{0}"
-__W4234: .dcw "obj_str\u{0}"
-__W4235: .dcw "store   r0, sf[%d]\u{0}"
-__W4236: .dcw "push    r0\u{0}"
-__W4237: .dcw "load    r0, sf[%d]\u{0}"
+__W4226: .dcw "load    r0, sf[%d]\u{0}"
+__W4227: .dcw "move    r0, __vbS%d\u{0}"
+__W4228: .dcw "{0\u{0}"
+__W4229: .dcw ",%lld\u{0}"
+__W4230: .dcw "store   r0, sf[%d]\u{0}"
+__W4231: .dcw "load    r1, sf[%d]\u{0}"
+__W4232: .dcw "store   r0, r1[3]\u{0}"
+__W4233: .dcw "push    r1\u{0}"
+__W4234: .dcw "move    r0, __vbS%d\u{0}"
+__W4235: .dcw "push    r0\u{0}"
+__W4236: .dcw "call    __c_vbrt_format\u{0}"
+__W4237: .dcw "add     sp, 2\u{0}"
 __W4238: .dcw "push    r0\u{0}"
-__W4239: .dcw "call    __c_vbrt_concat\u{0}"
-__W4240: .dcw "add     sp, 2\u{0}"
-__W4241: .dcw "store   r0, sf[%d]\u{0}"
-__W4242: .dcw "move    r0, __vbS%d\u{0}"
-__W4243: .dcw "\u{0}"
-__W4244: .dcw "load    r0, sf[%d]\u{0}"
-__W4245: .dcw "move    r0, %d\u{0}"
-__W4246: .dcw "move    r0, %lld\u{0}"
+__W4239: .dcw "obj_str\u{0}"
+__W4240: .dcw "store   r0, sf[%d]\u{0}"
+__W4241: .dcw "push    r0\u{0}"
+__W4242: .dcw "load    r0, sf[%d]\u{0}"
+__W4243: .dcw "push    r0\u{0}"
+__W4244: .dcw "call    __c_vbrt_concat\u{0}"
+__W4245: .dcw "add     sp, 2\u{0}"
+__W4246: .dcw "store   r0, sf[%d]\u{0}"
 __W4247: .dcw "move    r0, __vbS%d\u{0}"
-__W4248: .dcw "move    r0, 0\u{0}"
-__W4249: .dcw "move    f0, r0\u{0}"
-__W4250: .dcw "load    f0, r0[0]\u{0}"
-__W4251: .dcw "load    r0, r0[0]\u{0}"
-__W4252: .dcw "push    r0\u{0}"
-__W4253: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4254: .dcw "push    r0\u{0}"
-__W4255: .dcw "trycast\u{0}"
-__W4256: .dcw "push    r0\u{0}"
-__W4257: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4258: .dcw "'TypeOf' with an array type is\u{0}"
-__W4259: .dcw "move    r0, %d\u{0}"
-__W4260: .dcw "push    r0\u{0}"
-__W4261: .dcw "isinst\u{0}"
-__W4262: .dcw "compl   r0\u{0}"
-__W4263: .dcw "push    r0\u{0}"
-__W4264: .dcw "push    r0\u{0}"
-__W4265: .dcw "char_at\u{0}"
-__W4266: .dcw "load    f0, r0[0]\u{0}"
-__W4267: .dcw "load    r0, r0[0]\u{0}"
-__W4268: .dcw "load    r0, sf[%d]\u{0}"
-__W4269: .dcw "load    f0, sf[%d]\u{0}"
-__W4270: .dcw "load    r0, sf[%d]\u{0}"
-__W4271: .dcw "test    r0\u{0}"
-__W4272: .dcw "jump    z, __vbL%d\u{0}"
-__W4273: .dcw "jump    __vbL%d\u{0}"
-__W4274: .dcw "test    r0\u{0}"
-__W4275: .dcw "jump    nz, __vbL%d\u{0}"
-__W4276: .dcw "PWD\u{0}"
-__W4277: .dcw "move    r1, r0\u{0}"
-__W4278: .dcw "pop     f0\u{0}"
-__W4279: .dcw "pop     r0\u{0}"
-__W4280: .dcw "store   f0, r1[0]\u{0}"
-__W4281: .dcw "store   r0, r1[0]\u{0}"
-__W4282: .dcw "store   r0, sf[%d]\u{0}"
-__W4283: .dcw "load    r1, sf[%d]\u{0}"
-__W4284: .dcw "store   f0, r1[0]\u{0}"
-__W4285: .dcw "store   r0, r1[0]\u{0}"
-__W4286: .dcw "load    r0, __vbG%d+1\u{0}"
-__W4287: .dcw "test    r0\u{0}"
-__W4288: .dcw "jump    nz, __vbL%d\u{0}"
-__W4289: .dcw "move    r0, -1\u{0}"
-__W4290: .dcw "store   r0, __vbG%d+1\u{0}"
-__W4291: .dcw "test    r0\u{0}"
-__W4292: .dcw "jump    nz, __vbL%d\u{0}"
-__W4293: .dcw "load    f%d, sf[%d]\u{0}"
-__W4294: .dcw "load    r%d, sf[%d]\u{0}"
-__W4295: .dcw "store   f0, sf[%d]\u{0}"
-__W4296: .dcw "store   r0, sf[%d]\u{0}"
-__W4297: .dcw "store   f0, sf[%d]\u{0}"
-__W4298: .dcw "store   r0, sf[%d]\u{0}"
-__W4299: .dcw "push    f0\u{0}"
-__W4300: .dcw "move    r2, 0\u{0}"
-__W4301: .dcw "move    f3, r2\u{0}"
-__W4302: .dcw "cmp     f2, f3\u{0}"
-__W4303: .dcw "pop     f0\u{0}"
-__W4304: .dcw "push    r0\u{0}"
-__W4305: .dcw "test    r2\u{0}"
-__W4306: .dcw "pop     r0\u{0}"
-__W4307: .dcw "jump    n, __vbL%d\u{0}"
-__W4308: .dcw "jump    __vbL%d\u{0}"
-__W4309: .dcw "push    f0\u{0}"
-__W4310: .dcw "move    f1, f0\u{0}"
-__W4311: .dcw "pop     f0\u{0}"
-__W4312: .dcw "add     f0, f1\u{0}"
+__W4248: .dcw "\u{0}"
+__W4249: .dcw "load    r0, sf[%d]\u{0}"
+__W4250: .dcw "move    r0, %d\u{0}"
+__W4251: .dcw "move    r0, %lld\u{0}"
+__W4252: .dcw "move    r0, __vbS%d\u{0}"
+__W4253: .dcw "move    r0, 0\u{0}"
+__W4254: .dcw "move    f0, r0\u{0}"
+__W4255: .dcw "load    f0, r0[0]\u{0}"
+__W4256: .dcw "load    r0, r0[0]\u{0}"
+__W4257: .dcw "push    r0\u{0}"
+__W4258: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4259: .dcw "push    r0\u{0}"
+__W4260: .dcw "trycast\u{0}"
+__W4261: .dcw "push    r0\u{0}"
+__W4262: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4263: .dcw "'TypeOf' with an array type is\u{0}"
+__W4264: .dcw "move    r0, %d\u{0}"
+__W4265: .dcw "push    r0\u{0}"
+__W4266: .dcw "isinst\u{0}"
+__W4267: .dcw "compl   r0\u{0}"
+__W4268: .dcw "push    r0\u{0}"
+__W4269: .dcw "push    r0\u{0}"
+__W4270: .dcw "char_at\u{0}"
+__W4271: .dcw "load    f0, r0[0]\u{0}"
+__W4272: .dcw "load    r0, r0[0]\u{0}"
+__W4273: .dcw "load    r0, sf[%d]\u{0}"
+__W4274: .dcw "load    f0, sf[%d]\u{0}"
+__W4275: .dcw "load    r0, sf[%d]\u{0}"
+__W4276: .dcw "test    r0\u{0}"
+__W4277: .dcw "jump    z, __vbL%d\u{0}"
+__W4278: .dcw "jump    __vbL%d\u{0}"
+__W4279: .dcw "test    r0\u{0}"
+__W4280: .dcw "jump    nz, __vbL%d\u{0}"
+__W4281: .dcw "PWD\u{0}"
+__W4282: .dcw "move    r1, r0\u{0}"
+__W4283: .dcw "pop     f0\u{0}"
+__W4284: .dcw "pop     r0\u{0}"
+__W4285: .dcw "store   f0, r1[0]\u{0}"
+__W4286: .dcw "store   r0, r1[0]\u{0}"
+__W4287: .dcw "store   r0, sf[%d]\u{0}"
+__W4288: .dcw "load    r1, sf[%d]\u{0}"
+__W4289: .dcw "store   f0, r1[0]\u{0}"
+__W4290: .dcw "store   r0, r1[0]\u{0}"
+__W4291: .dcw "load    r0, __vbG%d+1\u{0}"
+__W4292: .dcw "test    r0\u{0}"
+__W4293: .dcw "jump    nz, __vbL%d\u{0}"
+__W4294: .dcw "move    r0, -1\u{0}"
+__W4295: .dcw "store   r0, __vbG%d+1\u{0}"
+__W4296: .dcw "test    r0\u{0}"
+__W4297: .dcw "jump    nz, __vbL%d\u{0}"
+__W4298: .dcw "load    f%d, sf[%d]\u{0}"
+__W4299: .dcw "load    r%d, sf[%d]\u{0}"
+__W4300: .dcw "store   f0, sf[%d]\u{0}"
+__W4301: .dcw "store   r0, sf[%d]\u{0}"
+__W4302: .dcw "store   f0, sf[%d]\u{0}"
+__W4303: .dcw "store   r0, sf[%d]\u{0}"
+__W4304: .dcw "push    f0\u{0}"
+__W4305: .dcw "move    r2, 0\u{0}"
+__W4306: .dcw "move    f3, r2\u{0}"
+__W4307: .dcw "cmp     f2, f3\u{0}"
+__W4308: .dcw "pop     f0\u{0}"
+__W4309: .dcw "push    r0\u{0}"
+__W4310: .dcw "test    r2\u{0}"
+__W4311: .dcw "pop     r0\u{0}"
+__W4312: .dcw "jump    n, __vbL%d\u{0}"
 __W4313: .dcw "jump    __vbL%d\u{0}"
-__W4314: .dcw "test    r0\u{0}"
-__W4315: .dcw "jump    z, __vbL%d\u{0}"
-__W4316: .dcw "store   f0, sf[%d]\u{0}"
-__W4317: .dcw "store   r0, sf[%d]\u{0}"
-__W4318: .dcw "push    r0\u{0}"
-__W4319: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W4320: .dcw "add     sp, 1\u{0}"
-__W4321: .dcw "jump    __vbL%d\u{0}"
+__W4314: .dcw "push    f0\u{0}"
+__W4315: .dcw "move    f1, f0\u{0}"
+__W4316: .dcw "pop     f0\u{0}"
+__W4317: .dcw "add     f0, f1\u{0}"
+__W4318: .dcw "jump    __vbL%d\u{0}"
+__W4319: .dcw "test    r0\u{0}"
+__W4320: .dcw "jump    z, __vbL%d\u{0}"
+__W4321: .dcw "store   f0, sf[%d]\u{0}"
 __W4322: .dcw "store   r0, sf[%d]\u{0}"
-__W4323: .dcw "test    r0\u{0}"
-__W4324: .dcw "z\u{0}"
-__W4325: .dcw "null\u{0}"
-__W4326: .dcw "move    r0, 0\u{0}"
+__W4323: .dcw "push    r0\u{0}"
+__W4324: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W4325: .dcw "add     sp, 1\u{0}"
+__W4326: .dcw "jump    __vbL%d\u{0}"
 __W4327: .dcw "store   r0, sf[%d]\u{0}"
-__W4328: .dcw "load    r0, sf[%d]\u{0}"
-__W4329: .dcw "load    r1, sf[%d]\u{0}"
-__W4330: .dcw "load    r2, r1[0]\u{0}"
-__W4331: .dcw "cmp     r0, r2\u{0}"
-__W4332: .dcw "jump    ge, __vbL%d\u{0}"
-__W4333: .dcw "add     r1, r1, r0\u{0}"
-__W4334: .dcw "load    f0, r1[%d]\u{0}"
-__W4335: .dcw "load    r0, r1[%d]\u{0}"
-__W4336: .dcw "store   f0, sf[%d]\u{0}"
-__W4337: .dcw "store   r0, sf[%d]\u{0}"
-__W4338: .dcw "push    r0\u{0}"
-__W4339: .dcw "call    __c_vbrt_struct_copy\u{0}"
-__W4340: .dcw "add     sp, 1\u{0}"
-__W4341: .dcw "load    r0, sf[%d]\u{0}"
-__W4342: .dcw "add     r0, 1\u{0}"
-__W4343: .dcw "store   r0, sf[%d]\u{0}"
-__W4344: .dcw "jump    __vbL%d\u{0}"
-__W4345: .dcw "store   f0, sf[%d]\u{0}"
-__W4346: .dcw "store   r0, sf[%d]\u{0}"
-__W4347: .dcw "test    r0\u{0}"
-__W4348: .dcw "jump    nz, __vbL%d\u{0}"
+__W4328: .dcw "test    r0\u{0}"
+__W4329: .dcw "z\u{0}"
+__W4330: .dcw "null\u{0}"
+__W4331: .dcw "move    r0, 0\u{0}"
+__W4332: .dcw "store   r0, sf[%d]\u{0}"
+__W4333: .dcw "load    r0, sf[%d]\u{0}"
+__W4334: .dcw "load    r1, sf[%d]\u{0}"
+__W4335: .dcw "load    r2, r1[0]\u{0}"
+__W4336: .dcw "cmp     r0, r2\u{0}"
+__W4337: .dcw "jump    ge, __vbL%d\u{0}"
+__W4338: .dcw "add     r1, r1, r0\u{0}"
+__W4339: .dcw "load    f0, r1[%d]\u{0}"
+__W4340: .dcw "load    r0, r1[%d]\u{0}"
+__W4341: .dcw "store   f0, sf[%d]\u{0}"
+__W4342: .dcw "store   r0, sf[%d]\u{0}"
+__W4343: .dcw "push    r0\u{0}"
+__W4344: .dcw "call    __c_vbrt_struct_copy\u{0}"
+__W4345: .dcw "add     sp, 1\u{0}"
+__W4346: .dcw "load    r0, sf[%d]\u{0}"
+__W4347: .dcw "add     r0, 1\u{0}"
+__W4348: .dcw "store   r0, sf[%d]\u{0}"
 __W4349: .dcw "jump    __vbL%d\u{0}"
-__W4350: .dcw "jump    __vbL%d\u{0}"
-__W4351: .dcw "move    r1, __vbL%d\u{0}"
-__W4352: .dcw "store   r1, sf[%d]\u{0}"
-__W4353: .dcw "store   sp, sf[%d]\u{0}"
-__W4354: .dcw "store   sf, sf[%d]\u{0}"
-__W4355: .dcw "load    r6, __vb_handler+1\u{0}"
-__W4356: .dcw "load    r1, r6[0]\u{0}"
+__W4350: .dcw "store   f0, sf[%d]\u{0}"
+__W4351: .dcw "store   r0, sf[%d]\u{0}"
+__W4352: .dcw "test    r0\u{0}"
+__W4353: .dcw "jump    nz, __vbL%d\u{0}"
+__W4354: .dcw "jump    __vbL%d\u{0}"
+__W4355: .dcw "jump    __vbL%d\u{0}"
+__W4356: .dcw "move    r1, __vbL%d\u{0}"
 __W4357: .dcw "store   r1, sf[%d]\u{0}"
-__W4358: .dcw "add     r1, sf, %d\u{0}"
-__W4359: .dcw "store   r1, r6[0]\u{0}"
-__W4360: .dcw "load    r1, sf[%d]\u{0}"
-__W4361: .dcw "load    r6, __vb_handler+1\u{0}"
-__W4362: .dcw "store   r1, r6[0]\u{0}"
-__W4363: .dcw "More than 64 jumps out of one 'Try' are\u{0}"
-__W4364: .dcw "move    r0, %d\u{0}"
-__W4365: .dcw "store   r0, sf[%d]\u{0}"
-__W4366: .dcw "jump    __vbL%d\u{0}"
-__W4367: .dcw "jump    __vbL%d\u{0}"
-__W4368: .dcw "'Try' statements nested more than 64 deep are\u{0}"
-__W4369: .dcw "move    r0, 0\u{0}"
+__W4358: .dcw "store   sp, sf[%d]\u{0}"
+__W4359: .dcw "store   sf, sf[%d]\u{0}"
+__W4360: .dcw "load    r6, __vb_handler+1\u{0}"
+__W4361: .dcw "load    r1, r6[0]\u{0}"
+__W4362: .dcw "store   r1, sf[%d]\u{0}"
+__W4363: .dcw "add     r1, sf, %d\u{0}"
+__W4364: .dcw "store   r1, r6[0]\u{0}"
+__W4365: .dcw "load    r1, sf[%d]\u{0}"
+__W4366: .dcw "load    r6, __vb_handler+1\u{0}"
+__W4367: .dcw "store   r1, r6[0]\u{0}"
+__W4368: .dcw "More than 64 jumps out of one 'Try' are\u{0}"
+__W4369: .dcw "move    r0, %d\u{0}"
 __W4370: .dcw "store   r0, sf[%d]\u{0}"
 __W4371: .dcw "jump    __vbL%d\u{0}"
-__W4372: .dcw "store   r0, sf[%d]\u{0}"
-__W4373: .dcw "System\u{0}"
-__W4374: .dcw "exception\u{0}"
-__W4375: .dcw "load    r0, sf[%d]\u{0}"
-__W4376: .dcw "push    r0\u{0}"
-__W4377: .dcw "move    r0, __vbD%d+1\u{0}"
-__W4378: .dcw "push    r0\u{0}"
-__W4379: .dcw "isinst\u{0}"
-__W4380: .dcw "test    r0\u{0}"
-__W4381: .dcw "jump    z, __vbL%d\u{0}"
-__W4382: .dcw "load    r0, sf[%d]\u{0}"
-__W4383: .dcw "test    r0\u{0}"
-__W4384: .dcw "jump    z, __vbL%d\u{0}"
-__W4385: .dcw "jump    __vbL%d\u{0}"
-__W4386: .dcw "load    r0, sf[%d]\u{0}"
-__W4387: .dcw "store   r0, sf[%d]\u{0}"
-__W4388: .dcw "move    r0, 1\u{0}"
-__W4389: .dcw "store   r0, sf[%d]\u{0}"
+__W4372: .dcw "jump    __vbL%d\u{0}"
+__W4373: .dcw "'Try' statements nested more than 64 deep are\u{0}"
+__W4374: .dcw "move    r0, 0\u{0}"
+__W4375: .dcw "store   r0, sf[%d]\u{0}"
+__W4376: .dcw "jump    __vbL%d\u{0}"
+__W4377: .dcw "store   r0, sf[%d]\u{0}"
+__W4378: .dcw "System\u{0}"
+__W4379: .dcw "exception\u{0}"
+__W4380: .dcw "load    r0, sf[%d]\u{0}"
+__W4381: .dcw "push    r0\u{0}"
+__W4382: .dcw "move    r0, __vbD%d+1\u{0}"
+__W4383: .dcw "push    r0\u{0}"
+__W4384: .dcw "isinst\u{0}"
+__W4385: .dcw "test    r0\u{0}"
+__W4386: .dcw "jump    z, __vbL%d\u{0}"
+__W4387: .dcw "load    r0, sf[%d]\u{0}"
+__W4388: .dcw "test    r0\u{0}"
+__W4389: .dcw "jump    z, __vbL%d\u{0}"
 __W4390: .dcw "jump    __vbL%d\u{0}"
-__W4391: .dcw "store   r0, sf[%d]\u{0}"
-__W4392: .dcw "move    r0, 1\u{0}"
-__W4393: .dcw "store   r0, sf[%d]\u{0}"
-__W4394: .dcw "load    r0, sf[%d]\u{0}"
-__W4395: .dcw "cmp     r0, 1\u{0}"
-__W4396: .dcw "jump    ne, __vbL%d\u{0}"
-__W4397: .dcw "load    r0, sf[%d]\u{0}"
-__W4398: .dcw "jump    __vb_throw\u{0}"
+__W4391: .dcw "load    r0, sf[%d]\u{0}"
+__W4392: .dcw "store   r0, sf[%d]\u{0}"
+__W4393: .dcw "move    r0, 1\u{0}"
+__W4394: .dcw "store   r0, sf[%d]\u{0}"
+__W4395: .dcw "jump    __vbL%d\u{0}"
+__W4396: .dcw "store   r0, sf[%d]\u{0}"
+__W4397: .dcw "move    r0, 1\u{0}"
+__W4398: .dcw "store   r0, sf[%d]\u{0}"
 __W4399: .dcw "load    r0, sf[%d]\u{0}"
-__W4400: .dcw "cmp     r0, %d\u{0}"
+__W4400: .dcw "cmp     r0, 1\u{0}"
 __W4401: .dcw "jump    ne, __vbL%d\u{0}"
-__W4402: .dcw "jump    __vb_throw\u{0}"
-__W4403: .dcw "test    r0\u{0}"
-__W4404: .dcw "z\u{0}"
-__W4405: .dcw "null\u{0}"
-__W4406: .dcw "load    r0, sf[%d]\u{0}"
+__W4402: .dcw "load    r0, sf[%d]\u{0}"
+__W4403: .dcw "jump    __vb_throw\u{0}"
+__W4404: .dcw "load    r0, sf[%d]\u{0}"
+__W4405: .dcw "cmp     r0, %d\u{0}"
+__W4406: .dcw "jump    ne, __vbL%d\u{0}"
 __W4407: .dcw "jump    __vb_throw\u{0}"
 __W4408: .dcw "test    r0\u{0}"
-__W4409: .dcw "jump    z, __vbL%d\u{0}"
-__W4410: .dcw "jump    __vbL%d\u{0}"
-__W4411: .dcw "jump    __vbL%d\u{0}"
-__W4412: .dcw "jump    __vbL%d\u{0}"
+__W4409: .dcw "z\u{0}"
+__W4410: .dcw "null\u{0}"
+__W4411: .dcw "load    r0, sf[%d]\u{0}"
+__W4412: .dcw "jump    __vb_throw\u{0}"
 __W4413: .dcw "test    r0\u{0}"
-__W4414: .dcw "jump    %s, __vbL%d\u{0}"
-__W4415: .dcw "z\u{0}"
-__W4416: .dcw "nz\u{0}"
-__W4417: .dcw "test    r0\u{0}"
-__W4418: .dcw "jump    %s, __vbL%d\u{0}"
-__W4419: .dcw "nz\u{0}"
+__W4414: .dcw "jump    z, __vbL%d\u{0}"
+__W4415: .dcw "jump    __vbL%d\u{0}"
+__W4416: .dcw "jump    __vbL%d\u{0}"
+__W4417: .dcw "jump    __vbL%d\u{0}"
+__W4418: .dcw "test    r0\u{0}"
+__W4419: .dcw "jump    %s, __vbL%d\u{0}"
 __W4420: .dcw "z\u{0}"
-__W4421: .dcw "jump    __vbL%d\u{0}"
-__W4422: .dcw "call    __c_vbrt_end\u{0}"
-__W4423: .dcw "move    r0, 0\u{0}"
-__W4424: .dcw "push    r0\u{0}"
-__W4425: .dcw "move    r0, %d\u{0}"
-__W4426: .dcw "push    r0\u{0}"
-__W4427: .dcw "move    r0, %d\u{0}"
-__W4428: .dcw "push    r0\u{0}"
-__W4429: .dcw "move    r0, %d\u{0}"
-__W4430: .dcw "push    r0\u{0}"
+__W4421: .dcw "nz\u{0}"
+__W4422: .dcw "test    r0\u{0}"
+__W4423: .dcw "jump    %s, __vbL%d\u{0}"
+__W4424: .dcw "nz\u{0}"
+__W4425: .dcw "z\u{0}"
+__W4426: .dcw "jump    __vbL%d\u{0}"
+__W4427: .dcw "call    __c_vbrt_end\u{0}"
+__W4428: .dcw "move    r0, 0\u{0}"
+__W4429: .dcw "push    r0\u{0}"
+__W4430: .dcw "move    r0, %d\u{0}"
 __W4431: .dcw "push    r0\u{0}"
-__W4432: .dcw "redim\u{0}"
+__W4432: .dcw "move    r0, %d\u{0}"
 __W4433: .dcw "push    r0\u{0}"
-__W4434: .dcw "move    r1, __vbD%d+1\u{0}"
-__W4435: .dcw "push    r1\u{0}"
-__W4436: .dcw "load    r1, sp[2]\u{0}"
-__W4437: .dcw "push    r1\u{0}"
-__W4438: .dcw "call    __c_vbrt_array_fill\u{0}"
-__W4439: .dcw "add     sp, 2\u{0}"
-__W4440: .dcw "pop     r0\u{0}"
-__W4441: .dcw "move    r0, 0\u{0}"
-__W4442: .dcw "\u{a}// %s\u{a}%s:\u{a}\u{0}"
-__W4443: .dcw ".source \"%s\", %d\u{a}\u{0}"
-__W4444: .dcw "    push    0\u{a}\u{0}"
-__W4445: .dcw "    move    r1, %d\u{a}__vbL%d:\u{a}    push    0\u{a}    sub     r1, 1\u{a}    jump    nz, __vbL%d\u{a}\u{0}"
-__W4446: .dcw "    move    r0, __vbD%d+1\u{a}    push    r0\u{a}    call    __c_vbrt_struct_new\u{a}\u{0}"
-__W4447: .dcw "    add     sp, 1\u{a}    store   r0, sf[%d]\u{a}\u{0}"
-__W4448: .dcw "__vbL%d:\u{a}\u{0}"
-__W4449: .dcw "    load    %s, sf[%d]\u{a}\u{0}"
-__W4450: .dcw "f0\u{0}"
-__W4451: .dcw "r0\u{0}"
-__W4452: .dcw "    return\u{a}\u{0}"
-__W4453: .dcw ".source_end\u{a}\u{0}"
-__W4454: .dcw "push    r0\u{0}"
-__W4455: .dcw "call    __vbM%d\u{0}"
-__W4456: .dcw "add     sp, 1\u{0}"
-__W4457: .dcw "__vbM%d\u{0}"
-__W4458: .dcw "%s.%s\u{0}"
-__W4459: .dcw "move    r0, %s\u{0}"
-__W4460: .dcw "store   r0, __vbD%d+%d\u{0}"
-__W4461: .dcw "System\u{0}"
-__W4462: .dcw "vbruntimehelpers\u{0}"
-__W4463: .dcw "makeexception\u{0}"
-__W4464: .dcw "`%d[\u{0}"
-__W4465: .dcw "System.%s\u{0}"
-__W4466: .dcw "%d\u{0}"
-__W4467: .dcw "__vbS%d\u{0}"
-__W4468: .dcw "%d\u{0}"
-__W4469: .dcw "__vbD%d+1\u{0}"
-__W4470: .dcw "%d\u{0}"
+__W4434: .dcw "move    r0, %d\u{0}"
+__W4435: .dcw "push    r0\u{0}"
+__W4436: .dcw "push    r0\u{0}"
+__W4437: .dcw "redim\u{0}"
+__W4438: .dcw "push    r0\u{0}"
+__W4439: .dcw "move    r1, __vbD%d+1\u{0}"
+__W4440: .dcw "push    r1\u{0}"
+__W4441: .dcw "load    r1, sp[2]\u{0}"
+__W4442: .dcw "push    r1\u{0}"
+__W4443: .dcw "call    __c_vbrt_array_fill\u{0}"
+__W4444: .dcw "add     sp, 2\u{0}"
+__W4445: .dcw "pop     r0\u{0}"
+__W4446: .dcw "move    r0, 0\u{0}"
+__W4447: .dcw "\u{a}// %s\u{a}%s:\u{a}\u{0}"
+__W4448: .dcw ".source \"%s\", %d\u{a}\u{0}"
+__W4449: .dcw "    push    0\u{a}\u{0}"
+__W4450: .dcw "    move    r1, %d\u{a}__vbL%d:\u{a}    push    0\u{a}    sub     r1, 1\u{a}    jump    nz, __vbL%d\u{a}\u{0}"
+__W4451: .dcw "    move    r0, __vbD%d+1\u{a}    push    r0\u{a}    call    __c_vbrt_struct_new\u{a}\u{0}"
+__W4452: .dcw "    add     sp, 1\u{a}    store   r0, sf[%d]\u{a}\u{0}"
+__W4453: .dcw "__vbL%d:\u{a}\u{0}"
+__W4454: .dcw "    load    %s, sf[%d]\u{a}\u{0}"
+__W4455: .dcw "f0\u{0}"
+__W4456: .dcw "r0\u{0}"
+__W4457: .dcw "    return\u{a}\u{0}"
+__W4458: .dcw ".source_end\u{a}\u{0}"
+__W4459: .dcw "push    r0\u{0}"
+__W4460: .dcw "call    __vbM%d\u{0}"
+__W4461: .dcw "add     sp, 1\u{0}"
+__W4462: .dcw "__vbM%d\u{0}"
+__W4463: .dcw "%s.%s\u{0}"
+__W4464: .dcw "move    r0, %s\u{0}"
+__W4465: .dcw "store   r0, __vbD%d+%d\u{0}"
+__W4466: .dcw "System\u{0}"
+__W4467: .dcw "vbruntimehelpers\u{0}"
+__W4468: .dcw "makeexception\u{0}"
+__W4469: .dcw "`%d[\u{0}"
+__W4470: .dcw "System.%s\u{0}"
 __W4471: .dcw "%d\u{0}"
-__W4472: .dcw "store   r0, __vbD%d+%d\u{0}"
-__W4473: .dcw "__vbS%d\u{0}"
-__W4474: .dcw "%d\u{0}"
-__W4475: .dcw "__vbD%d+%d\u{0}"
+__W4472: .dcw "__vbS%d\u{0}"
+__W4473: .dcw "%d\u{0}"
+__W4474: .dcw "__vbD%d+1\u{0}"
+__W4475: .dcw "%d\u{0}"
 __W4476: .dcw "%d\u{0}"
-__W4477: .dcw "%d\u{0}"
-__W4478: .dcw "__vbD%d+%d\u{0}"
+__W4477: .dcw "store   r0, __vbD%d+%d\u{0}"
+__W4478: .dcw "__vbS%d\u{0}"
 __W4479: .dcw "%d\u{0}"
-__W4480: .dcw "__vbD%d+1\u{0}"
+__W4480: .dcw "__vbD%d+%d\u{0}"
 __W4481: .dcw "%d\u{0}"
-__W4482: .dcw "__vbD%d+%d\u{0}"
-__W4483: .dcw "__vbM%d\u{0}"
+__W4482: .dcw "%d\u{0}"
+__W4483: .dcw "__vbD%d+%d\u{0}"
 __W4484: .dcw "%d\u{0}"
 __W4485: .dcw "__vbD%d+1\u{0}"
-__W4486: .dcw "__vbD%d+%d\u{0}"
-__W4487: .dcw "__vbM%d\u{0}"
-__W4488: .dcw "__vb_init\u{0}"
-__W4489: .dcw "field initializers\u{0}"
-__W4490: .dcw "w\u{0}"
-__W4491: .dcw "vbc: can't write %s\u{a}\u{0}"
-__W4492: .dcw "// Generated by the CPUSim64 VB.NET compiler %s from %s\u{a}\u{0}"
-__W4493: .dcw "1.0\u{0}"
-__W4494: .dcw "#include \"%s/vb_rt.asm\"\u{a}\u{0}"
-__W4495: .dcw "\u{a}// vb_program(): the field initializers, then Main\u{a}\u{0}"
-__W4496: .dcw "__c_vb_program:\u{a}\u{0}"
-__W4497: .dcw "    push    0\u{a}    add     r0, sp, 1\u{a}    store   r0, __vb_handler+1\u{a}\u{0}"
-__W4498: .dcw "    push    sf\u{a}    move    r0, __vb_gend+1\u{a}    push    r0\u{a}    move    r0, __vb_gstart\u{a}    push    r0\u{a}\u{0}"
-__W4499: .dcw "    call    __c_vbrt_gc_init\u{a}    add     sp, 3\u{a}\u{0}"
-__W4500: .dcw "    move    r0, 1\u{a}    push    r0\u{a}    call    __c_vbrt_gc_stress\u{a}    add     sp, 1\u{a}\u{0}"
-__W4501: .dcw "    call    __vb_init\u{a}\u{0}"
-__W4502: .dcw "    call    __vbM%d\u{a}\u{0}"
-__W4503: .dcw "    call    __c_vbrt_args\u{a}\u{0}"
-__W4504: .dcw "    push    r0\u{a}\u{0}"
-__W4505: .dcw "    call    __vbM%d\u{a}\u{0}"
-__W4506: .dcw "    add     sp, 1\u{a}\u{0}"
-__W4507: .dcw "    move    r0, 0\u{a}\u{0}"
-__W4508: .dcw "    add     sp, 1\u{a}    return\u{a}\u{0}"
-__W4509: .dcw "System\u{0}"
-__W4510: .dcw "vbruntimehelpers\u{0}"
-__W4511: .dcw "makeexception\u{0}"
-__W4512: .dcw "lib/System.vb has no VBRuntimeHelpers.MakeException\u{0}"
-__W4513: .dcw "\u{a}// exceptions\u{a}\u{0}"
-__W4514: .dcw "__vb_throw:\u{a}    load    r6, __vb_handler+1\u{a}    load    r1, r6[0]\u{a}    test    r1\u{a}    jump    z, __vb_unhandled\u{a}\u{0}"
-__W4515: .dcw "    load    r2, r1[3]\u{a}    store   r2, r6[0]\u{a}    load    r2, r1[0]\u{a}\u{0}"
-__W4516: .dcw "    load    sp, r1[1]\u{a}    load    sf, r1[2]\u{a}    jump    r2\u{a}\u{0}"
-__W4517: .dcw "__vb_unhandled:\u{a}    push    r0\u{a}    call    __c_vbrt_unhandled\u{a}\u{0}"
-__W4518: .dcw "__c_vb_throw_obj:\u{a}    load    r0, sf[3]\u{a}    jump    __vb_throw\u{a}\u{0}"
-__W4519: .dcw "__c_vb_make_exception:\u{a}    jump    __vbM%d\u{a}\u{0}"
-__W4520: .dcw "\u{a}// thunk of %s.%s\u{a}__vbT%d:\u{a}\u{0}"
-__W4521: .dcw "    load    r0, sf[%d]\u{a}    push    r0\u{a}\u{0}"
-__W4522: .dcw "    call    __vbM%d\u{a}\u{0}"
-__W4523: .dcw "    add     sp, %d\u{a}\u{0}"
-__W4524: .dcw "    return\u{a}\u{0}"
-__W4525: .dcw "\u{a}// run-time errors\u{a}\u{0}"
-__W4526: .dcw "__vb_ovf:\u{a}    move    r0, 1\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
-__W4527: .dcw "__vb_divz:\u{a}    move    r0, 2\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
-__W4528: .dcw "__vb_index:\u{a}    move    r0, 3\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
-__W4529: .dcw "__vb_null:\u{a}    move    r0, 4\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
-__W4530: .dcw "\u{a}// constants and string literals\u{a}\u{0}"
-__W4531: .dcw "__vb_lmin: .dci 0x8000000000000000\u{a}\u{0}"
-__W4532: .dcw "\u{a}// fields, Static locals (__vb_gstart .. __vb_gend: the roots of the garbage collector)\u{a}\u{0}"
-__W4533: .dcw "#global __vb_gstart: .dci 0\u{a}\u{0}"
-__W4534: .dcw "#global __vb_handler: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
-__W4535: .dcw "#global __vbG%d: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
-__W4536: .dcw "\u{a}// type descriptors (filled in by __vb_init)\u{a}\u{0}"
-__W4537: .dcw "#global __vbD%d: .dci 0\u{a}\u{0}"
-__W4538: .dcw "#global .dci 0\u{a}\u{0}"
-__W4539: .dcw "#global __vb_gend: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
-__W4540: .dcw "================================================================================\u{a}\u{0}"
-__W4541: .dcw "CPUSim64 VB.NET Compiler %s\u{a}\u{0}"
-__W4542: .dcw "1.0\u{0}"
-__W4543: .dcw "\u{a9}2026 Richard Lesh\u{a}\u{0}"
-__W4544: .dcw "Compiles Visual Basic .NET .vb source files into CPUSim64 .asm files.\u{a}\u{0}"
+__W4486: .dcw "%d\u{0}"
+__W4487: .dcw "__vbD%d+%d\u{0}"
+__W4488: .dcw "__vbM%d\u{0}"
+__W4489: .dcw "%d\u{0}"
+__W4490: .dcw "__vbD%d+1\u{0}"
+__W4491: .dcw "__vbD%d+%d\u{0}"
+__W4492: .dcw "__vbM%d\u{0}"
+__W4493: .dcw "__vb_init\u{0}"
+__W4494: .dcw "field initializers\u{0}"
+__W4495: .dcw "w\u{0}"
+__W4496: .dcw "vbc: can't write %s\u{a}\u{0}"
+__W4497: .dcw "// Generated by the CPUSim64 VB.NET compiler %s from %s\u{a}\u{0}"
+__W4498: .dcw "1.0\u{0}"
+__W4499: .dcw "#include \"%s/vb_rt.asm\"\u{a}\u{0}"
+__W4500: .dcw "\u{a}// vb_program(): the field initializers, then Main\u{a}\u{0}"
+__W4501: .dcw "__c_vb_program:\u{a}\u{0}"
+__W4502: .dcw "    push    0\u{a}    add     r0, sp, 1\u{a}    store   r0, __vb_handler+1\u{a}\u{0}"
+__W4503: .dcw "    push    sf\u{a}    move    r0, __vb_gend+1\u{a}    push    r0\u{a}    move    r0, __vb_gstart\u{a}    push    r0\u{a}\u{0}"
+__W4504: .dcw "    call    __c_vbrt_gc_init\u{a}    add     sp, 3\u{a}\u{0}"
+__W4505: .dcw "    move    r0, 1\u{a}    push    r0\u{a}    call    __c_vbrt_gc_stress\u{a}    add     sp, 1\u{a}\u{0}"
+__W4506: .dcw "    call    __vb_init\u{a}\u{0}"
+__W4507: .dcw "    call    __vbM%d\u{a}\u{0}"
+__W4508: .dcw "    call    __c_vbrt_args\u{a}\u{0}"
+__W4509: .dcw "    push    r0\u{a}\u{0}"
+__W4510: .dcw "    call    __vbM%d\u{a}\u{0}"
+__W4511: .dcw "    add     sp, 1\u{a}\u{0}"
+__W4512: .dcw "    move    r0, 0\u{a}\u{0}"
+__W4513: .dcw "    add     sp, 1\u{a}    return\u{a}\u{0}"
+__W4514: .dcw "System\u{0}"
+__W4515: .dcw "vbruntimehelpers\u{0}"
+__W4516: .dcw "makeexception\u{0}"
+__W4517: .dcw "lib/System.vb has no VBRuntimeHelpers.MakeException\u{0}"
+__W4518: .dcw "\u{a}// exceptions\u{a}\u{0}"
+__W4519: .dcw "__vb_throw:\u{a}    load    r6, __vb_handler+1\u{a}    load    r1, r6[0]\u{a}    test    r1\u{a}    jump    z, __vb_unhandled\u{a}\u{0}"
+__W4520: .dcw "    load    r2, r1[3]\u{a}    store   r2, r6[0]\u{a}    load    r2, r1[0]\u{a}\u{0}"
+__W4521: .dcw "    load    sp, r1[1]\u{a}    load    sf, r1[2]\u{a}    jump    r2\u{a}\u{0}"
+__W4522: .dcw "__vb_unhandled:\u{a}    push    r0\u{a}    call    __c_vbrt_unhandled\u{a}\u{0}"
+__W4523: .dcw "__c_vb_throw_obj:\u{a}    load    r0, sf[3]\u{a}    jump    __vb_throw\u{a}\u{0}"
+__W4524: .dcw "__c_vb_make_exception:\u{a}    jump    __vbM%d\u{a}\u{0}"
+__W4525: .dcw "\u{a}// thunk of %s.%s\u{a}__vbT%d:\u{a}\u{0}"
+__W4526: .dcw "    load    r0, sf[%d]\u{a}    push    r0\u{a}\u{0}"
+__W4527: .dcw "    call    __vbM%d\u{a}\u{0}"
+__W4528: .dcw "    add     sp, %d\u{a}\u{0}"
+__W4529: .dcw "    return\u{a}\u{0}"
+__W4530: .dcw "\u{a}// run-time errors\u{a}\u{0}"
+__W4531: .dcw "__vb_ovf:\u{a}    move    r0, 1\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
+__W4532: .dcw "__vb_divz:\u{a}    move    r0, 2\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
+__W4533: .dcw "__vb_index:\u{a}    move    r0, 3\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
+__W4534: .dcw "__vb_null:\u{a}    move    r0, 4\u{a}    push    r0\u{a}    call    __c_vbrt_throw\u{a}\u{0}"
+__W4535: .dcw "\u{a}// constants and string literals\u{a}\u{0}"
+__W4536: .dcw "__vb_lmin: .dci 0x8000000000000000\u{a}\u{0}"
+__W4537: .dcw "\u{a}// fields, Static locals (__vb_gstart .. __vb_gend: the roots of the garbage collector)\u{a}\u{0}"
+__W4538: .dcw "#global __vb_gstart: .dci 0\u{a}\u{0}"
+__W4539: .dcw "#global __vb_handler: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
+__W4540: .dcw "#global __vbG%d: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
+__W4541: .dcw "\u{a}// type descriptors (filled in by __vb_init)\u{a}\u{0}"
+__W4542: .dcw "#global __vbD%d: .dci 0\u{a}\u{0}"
+__W4543: .dcw "#global .dci 0\u{a}\u{0}"
+__W4544: .dcw "#global __vb_gend: .dci 0\u{a}#global .dci 0\u{a}\u{0}"
 __W4545: .dcw "================================================================================\u{a}\u{0}"
-__W4546: .dcw "Arguments:\u{0}"
-__W4547: .dcw " %s\u{0}"
-__W4548: .dcw "\u{a}\u{0}"
-__W4549: .dcw ".asm\u{0}"
-__W4550: .dcw "PWD\u{0}"
-__W4551: .dcw "/\u{0}"
-__W4552: .dcw "/obj/\u{0}"
-__W4553: .dcw "obj/\u{0}"
-__W4554: .dcw "rt\u{0}"
-__W4555: .dcw "vbc: --define needs a name\u{a}\u{0}"
-__W4556: .dcw "True\u{0}"
-__W4557: .dcw "--tokens\u{0}"
-__W4558: .dcw "--ast\u{0}"
-__W4559: .dcw "--syntax\u{0}"
-__W4560: .dcw "--parse-only\u{0}"
-__W4561: .dcw "--define=\u{0}"
-__W4562: .dcw "--rt=\u{0}"
-__W4563: .dcw "--lib=\u{0}"
-__W4564: .dcw "--gc-stress\u{0}"
-__W4565: .dcw "vbc: unknown option %s\u{a}\u{0}"
-__W4566: .dcw "usage: vbc [--tokens|--syntax|--ast|--parse-only] [--define=NAME=VALUE] prog.vb [more.vb ...]\u{a}\u{0}"
-__W4567: .dcw "vbc: can't open %s\u{a}\u{0}"
-__W4568: .dcw "\u{0}"
-__W4569: .dcw "rt\u{0}"
-__W4570: .dcw "/../\u{0}"
-__W4571: .dcw "lib\u{0}"
-__W4572: .dcw "System.vb\u{0}"
-__W4573: .dcw "Collections.vb\u{0}"
-__W4574: .dcw "Linq.vb\u{0}"
-__W4575: .dcw "Threading.vb\u{0}"
-__W4576: .dcw "%s/%s\u{0}"
-__W4577: .dcw "vbc: can't open the library source %s\u{a}\u{0}"
-__W4578: .dcw "Compiler output: %s\u{a}\u{0}"
-__W4579: .dcw "infinity\u{0}"
-__W4580: .dcw "inf\u{0}"
-__W4581: .dcw "nan\u{0}"
-__W4582: .dcw "\u{0}"
-__W4583: .dcw "(null)\u{0}"
-__W4584: .dcw "\u{0}"
-__W4585: .dcw "\u{0}"
-__W4586: .dcw "%\u{0}"
-__W4587: .dcw "0123456789ABCDEF\u{0}"
-__W4588: .dcw "0123456789abcdef\u{0}"
-__W4589: .dcw "NAN\u{0}"
-__W4590: .dcw "nan\u{0}"
-__W4591: .dcw "INF\u{0}"
-__W4592: .dcw "inf\u{0}"
-__W4593: .dcw "0123456789ABCDEF\u{0}"
-__W4594: .dcw "0123456789abcdef\u{0}"
+__W4546: .dcw "CPUSim64 VB.NET Compiler %s\u{a}\u{0}"
+__W4547: .dcw "1.0\u{0}"
+__W4548: .dcw "\u{a9}2026 Richard Lesh\u{a}\u{0}"
+__W4549: .dcw "Compiles Visual Basic .NET .vb source files into CPUSim64 .asm files.\u{a}\u{0}"
+__W4550: .dcw "================================================================================\u{a}\u{0}"
+__W4551: .dcw "Arguments:\u{0}"
+__W4552: .dcw " %s\u{0}"
+__W4553: .dcw "\u{a}\u{0}"
+__W4554: .dcw ".asm\u{0}"
+__W4555: .dcw "PWD\u{0}"
+__W4556: .dcw "/\u{0}"
+__W4557: .dcw "/obj/\u{0}"
+__W4558: .dcw "obj/\u{0}"
+__W4559: .dcw "rt\u{0}"
+__W4560: .dcw "vbc: --define needs a name\u{a}\u{0}"
+__W4561: .dcw "True\u{0}"
+__W4562: .dcw "--tokens\u{0}"
+__W4563: .dcw "--ast\u{0}"
+__W4564: .dcw "--syntax\u{0}"
+__W4565: .dcw "--parse-only\u{0}"
+__W4566: .dcw "--define=\u{0}"
+__W4567: .dcw "--rt=\u{0}"
+__W4568: .dcw "--lib=\u{0}"
+__W4569: .dcw "--gc-stress\u{0}"
+__W4570: .dcw "vbc: unknown option %s\u{a}\u{0}"
+__W4571: .dcw "usage: vbc [--tokens|--syntax|--ast|--parse-only] [--define=NAME=VALUE] prog.vb [more.vb ...]\u{a}\u{0}"
+__W4572: .dcw "vbc: can't open %s\u{a}\u{0}"
+__W4573: .dcw "\u{0}"
+__W4574: .dcw "rt\u{0}"
+__W4575: .dcw "/../\u{0}"
+__W4576: .dcw "lib\u{0}"
+__W4577: .dcw "System.vb\u{0}"
+__W4578: .dcw "Collections.vb\u{0}"
+__W4579: .dcw "Linq.vb\u{0}"
+__W4580: .dcw "Threading.vb\u{0}"
+__W4581: .dcw "%s/%s\u{0}"
+__W4582: .dcw "vbc: can't open the library source %s\u{a}\u{0}"
+__W4583: .dcw "Compiler output: %s\u{a}\u{0}"
+__W4584: .dcw "infinity\u{0}"
+__W4585: .dcw "inf\u{0}"
+__W4586: .dcw "nan\u{0}"
+__W4587: .dcw "\u{0}"
+__W4588: .dcw "(null)\u{0}"
+__W4589: .dcw "\u{0}"
+__W4590: .dcw "\u{0}"
+__W4591: .dcw "%\u{0}"
+__W4592: .dcw "0123456789ABCDEF\u{0}"
+__W4593: .dcw "0123456789abcdef\u{0}"
+__W4594: .dcw "NAN\u{0}"
+__W4595: .dcw "nan\u{0}"
+__W4596: .dcw "INF\u{0}"
+__W4597: .dcw "inf\u{0}"
+__W4598: .dcw "0123456789ABCDEF\u{0}"
+__W4599: .dcw "0123456789abcdef\u{0}"
 __K1: .dci 0x0
 __K2: .dci 0x3ff0000000000000
 __K3: .dci 0x3ff0000000000000

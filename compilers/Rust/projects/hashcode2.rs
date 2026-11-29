@@ -1,44 +1,61 @@
 //! hashcode2.rs
 //!
-//! Like hashcode, but reads the data in blocks of 8 bytes and prints the bytes
-//! of the last, partial block as it hashes them.  Rust version of
-//! documentation/projects/hashcode2.asm.
+//! The hash of hashcode.rs, reading the file 8 bytes at a time: each block is
+//! hashed byte by byte, and the bytes after the last full block are hashed
+//! one at a time (and reported as "tail byte").
+//! Rust version of compilers/C11/projects/hashcode2.c.
 //!
-//! CPUSim64 has no command line and no files: the first line of standard input
-//! is the file name that is printed after the hash, the data is the rest of
-//! standard input.
+//! Usage:
+//!     hashcode2 [<filename>]
+//!
+//! Author:   Richard Lesh
 
+use std::fs::File;
 use std::io::Read;
+use std::process::exit;
 
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("hashcode2")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
+/// fills block as far as possible, like fread; returns the number of bytes read
+fn read_block<R: Read>(f: &mut R, block: &mut [u8; 8]) -> usize {
+    let mut n = 0;
+    while n < 8 {
+        match f.read(&mut block[n..]) {
+            Ok(0) => break,
+            Ok(k) => n += k,
+            Err(_) => break,
+        }
+    }
+    n
 }
 
-fn hashcode(data: &[u8]) -> u64 {
-    let full = data.len() / 8 * 8;
-    let mut hash = 0u64;
-    for &b in &data[..full] {
-        hash = hash.wrapping_mul(31).wrapping_add(b as u64);
+fn hashcode<R: Read>(f: &mut R) -> u64 {
+    let mut hash: u64 = 0;
+    let mut block = [0u8; 8];
+    let mut n = read_block(f, &mut block);
+    while n == 8 {
+        for i in 0..8 {
+            hash = hash.wrapping_mul(31).wrapping_add(block[i] as u64);
+        }
+        n = read_block(f, &mut block);
     }
-    for &b in &data[full..] {
-        println!("tail byte: {:02x}", b);
-        hash = hash.wrapping_mul(31).wrapping_add(b as u64);
+    for i in 0..n {
+        println!("tail byte: {:02x}", block[i]);
+        hash = hash.wrapping_mul(31).wrapping_add(block[i] as u64);
     }
     hash
 }
 
 fn main() {
-    let argv = args();
-    let mut data = Vec::new();
-    std::io::stdin().read_to_end(&mut data).unwrap();
-    let hash = hashcode(&data);
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() < 2 {
-        println!("{:016x}", hash);
-    } else {
-        println!("{:016x} {}", hash, argv[1]);
+        println!("{:016x}", hashcode(&mut std::io::stdin()));
+        exit(0);
     }
+    let mut f = match File::open(&argv[1]) {
+        Ok(f) => f,
+        Err(_) => {
+            println!("Failed to open: {}", argv[1]);
+            exit(2);
+        }
+    };
+    println!("{:016x} {}", hashcode(&mut f), argv[1]);
 }

@@ -3,17 +3,8 @@
 //! Prints the Renard series for every series value given.
 //! Rust version of documentation/projects/Renard2.asm.
 //!
-//! Input (first line of standard input): one or more series values
-
-use std::io::BufRead;
-
-fn args() -> Vec<String> {
-    let mut line = String::new();
-    let _ = std::io::stdin().read_line(&mut line);
-    let mut v = vec![String::from("Renard2")];
-    v.extend(line.split_whitespace().map(|s| s.to_string()));
-    v
-}
+//! Usage:
+//!     Renard2 <series> [<series> ...]
 
 fn print_renard(s: i64) {
     let factor = 10.0f64.powf(1.0 / s as f64);
@@ -25,7 +16,7 @@ fn print_renard(s: i64) {
 }
 
 fn main() {
-    let argv = args();
+    let argv: Vec<String> = std::env::args().collect();
     if argv.len() < 2 {
         println!("You must supply a series value 5, 10, 20 or 40");
         std::process::exit(1);
