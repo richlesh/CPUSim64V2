@@ -96,7 +96,7 @@ code.hljs {
 
 /* preview: .hljs-comment */ .hljs-comment { color: #808080; }
 /* preview: .hljs-keyword */ .hljs-keyword { color: #0000ff; }
-/* preview: .hljs-function */ .hljs-function { color: #00e5be; }
+/* preview: .hljs-function */ .hljs-function { color: #00b395; }
 /* preview: .hljs-number */ .hljs-number { color: #ff9400; }
 /* preview: .hljs-literal */ .hljs-literal { color: #ff9400; }
 /* preview: .hljs-meta */ .hljs-meta { color: #bbbb00; }
@@ -105,11 +105,12 @@ code.hljs {
 /* preview: .hljs-property */ .hljs-property { color: #000000; }
 /* preview: .hljs-punctuation */ .hljs-punctuation { color: #a52a2a; }
 /* preview: .hljs-subst */ .hljs-subst { color: #ff0000; }
-/* preview: .hljs-symbol */ .hljs-symbol { color: #00ff00; }
+/* preview: .hljs-symbol */ .hljs-symbol { color: #00dd00; }
 /* preview: .hljs-title */ .hljs-title { color: #000000; }
 /* preview: .hljs-title.class_ */ .hljs-title.class_ { color: #000000; }
 /* preview: .hljs-title.function_ */ .hljs-title.function_ { color: #000000; }
-/* preview: .hljs-type */ .hljs-type { color: #00ff00; }
-/* preview: .hljs-variable.language_ */ .hljs-variable.language_ { color: #00e5be; }
+/* preview: .hljs-type */ .hljs-type { color: #00dd00; }
+/* preview: .hljs-variable.language_ */ .hljs-variable.language_ { color: #00b395; }
 /* preview: .hljs-variable.constant_ */ .hljs-variable.constant_ { color: #8000ff; }
 /* preview: .hljs-variable */ .hljs-variable { color: #8000ff; }
+/* preview: .hljs-built_in */ .hljs-built_in { color: #00b395; }
