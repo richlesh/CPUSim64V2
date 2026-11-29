@@ -443,9 +443,6 @@ public class IDEApp {
             JMenuItem settingsItem = new JMenuItem("Settings");
             settingsItem.addActionListener(e -> settingsAction.run());
             appMenu.add(settingsItem);
-            JMenuItem licenseItem = new JMenuItem("License Key");
-            licenseItem.addActionListener(e -> licenseAction.run());
-            appMenu.add(licenseItem);
             appMenu.addSeparator();
             JMenuItem quitItem = new JMenuItem("Quit CPUSim64");
             quitItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
@@ -511,15 +508,12 @@ public class IDEApp {
         debugItem.addActionListener(e -> launchDebugger());
         fileMenu.add(debugItem);
 
-        // On macOS, put CLI Tools and License Key in the File menu
+        // On macOS, put CLI Tools in the File menu
         if (IS_MAC) {
             fileMenu.addSeparator();
             JMenuItem installItem = new JMenuItem("CLI Tools...");
             installItem.addActionListener(e -> installAction.run());
             fileMenu.add(installItem);
-            JMenuItem licenseItem = new JMenuItem("License Key");
-            licenseItem.addActionListener(e -> licenseAction.run());
-            fileMenu.add(licenseItem);
         }
 
         // Edit menu
@@ -667,7 +661,19 @@ public class IDEApp {
         });
         helpMenu.add(onlineDocsItem);
         helpMenu.addSeparator();
-        JMenuItem aiSettingsItem = new JMenuItem("AI Chat Settings...");
+        helpMenu.add(browseItem("Contact Support...", "https://form.jotform.com/261267663007053"));
+        helpMenu.add(browseItem("Submit a Bug Report...", "https://github.com/richlesh/CPUSim64V2/issues"));
+        helpMenu.add(browseItem("Submit Feature Request...", "https://github.com/richlesh/CPUSim64V2/issues"));
+        helpMenu.addSeparator();
+        helpMenu.add(browseItem("Purchase License Key...", "https://glowingcatsoftware.onfastspring.com/"));
+        JMenuItem licenseKeyItem = new JMenuItem("License Key...");
+        licenseKeyItem.addActionListener(e -> licenseAction.run());
+        helpMenu.add(licenseKeyItem);
+        JMenuItem checkUpdatesItem = new JMenuItem("Check for Updates...");
+        checkUpdatesItem.addActionListener(e -> checkForUpdates());
+        helpMenu.add(checkUpdatesItem);
+        helpMenu.addSeparator();
+        JMenuItem aiSettingsItem = new JMenuItem("AI Settings...");
         aiSettingsItem.addActionListener(e -> showAIChatSettings());
         helpMenu.add(aiSettingsItem);
         aiMenuItem = new JCheckBoxMenuItem("AI Assistant");
@@ -2764,6 +2770,68 @@ public class IDEApp {
         dialog.pack();
         dialog.setLocationRelativeTo(frame);
         dialog.setVisible(true);
+    }
+
+    /** A menu item that opens {@code url} in the default browser. */
+    private static JMenuItem browseItem(String label, String url) {
+        JMenuItem item = new JMenuItem(label);
+        item.addActionListener(e -> {
+            try { Desktop.getDesktop().browse(java.net.URI.create(url)); }
+            catch (Exception ex) { ex.printStackTrace(); }
+        });
+        return item;
+    }
+
+    private static final String RELEASES_URL = "https://github.com/richlesh/CPUSim64V2/releases";
+
+    /** Compares the running version with the latest GitHub release; opens the releases page if newer. */
+    private void checkForUpdates() {
+        new Thread(() -> {
+            String tag = null;
+            try {
+                var client = java.net.http.HttpClient.newBuilder()
+                        .followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build();
+                var request = java.net.http.HttpRequest.newBuilder()
+                        .uri(java.net.URI.create("https://api.github.com/repos/richlesh/CPUSim64V2/releases/latest"))
+                        .header("Accept", "application/vnd.github+json").GET().build();
+                var response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
+                if (response.statusCode() == 200) {
+                    var m = java.util.regex.Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]+)\"").matcher(response.body());
+                    if (m.find()) tag = m.group(1);
+                }
+            } catch (Exception ex) {
+                // reported below
+            }
+            final String remote = tag == null ? null : (tag.startsWith("v") ? tag.substring(1) : tag);
+            SwingUtilities.invokeLater(() -> {
+                if (remote == null) {
+                    JOptionPane.showMessageDialog(frame, "Could not check for updates. Please try again later.",
+                            "Check for Updates", JOptionPane.WARNING_MESSAGE);
+                } else if (isNewerVersion(remote, cloud.lesh.CPUSim64.BuildInfo.VERSION)) {
+                    try { Desktop.getDesktop().browse(java.net.URI.create(RELEASES_URL)); }
+                    catch (Exception ex) { ex.printStackTrace(); }
+                } else {
+                    JOptionPane.showMessageDialog(frame, "You are using the latest version of CPUSim64.",
+                            "Check for Updates", JOptionPane.INFORMATION_MESSAGE);
+                }
+            });
+        }, "Update-Check").start();
+    }
+
+    /** True if dotted version {@code remote} is newer than {@code current}. */
+    private static boolean isNewerVersion(String remote, String current) {
+        String[] r = remote.split("\\."), c = current.split("\\.");
+        for (int i = 0; i < Math.max(r.length, c.length); i++) {
+            int a = i < r.length ? versionPart(r[i]) : 0;
+            int b = i < c.length ? versionPart(c[i]) : 0;
+            if (a != b) return a > b;
+        }
+        return false;
+    }
+
+    private static int versionPart(String s) {
+        try { return Integer.parseInt(s.replaceAll("[^0-9]", "")); }
+        catch (NumberFormatException e) { return 0; }
     }
 
     private void appendConsole(String text) {

@@ -61,6 +61,12 @@ public class AIChatPanel extends JPanel {
     // Status bar for showing document/system prompt sizes
     private JLabel statusBar;
     private Runnable statusUpdater;
+    /** Bytes of RAG-retrieved chunks attached to the most recent request. */
+    private int lastRagBytes;
+
+    private static int utf8Bytes(String s) {
+        return s == null ? 0 : s.getBytes(StandardCharsets.UTF_8).length;
+    }
 
     // Fallback rendering
     private JPanel fallbackChatPanel;
@@ -281,12 +287,13 @@ public class AIChatPanel extends JPanel {
         statusBar.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
 
         statusUpdater = () -> {
-            int sp = systemPrompt.length();
-            int doc = editor.getText().length();
-            String docInfo = doc > 20_000
+            int sp = utf8Bytes(systemPrompt);
+            int doc = utf8Bytes(editor.getContextText());
+            for (ContextProvider cp : contextProviders) doc += utf8Bytes(cp.supplier().get());
+            String docInfo = editor.getText().length() > 20_000
                 ? String.format(AIChatMessages.get("aichat.status.docTruncated"), doc)
                 : String.format(AIChatMessages.get("aichat.status.doc"), doc);
-            statusBar.setText(String.format(AIChatMessages.get("aichat.status.system"), sp, docInfo));
+            statusBar.setText(String.format(AIChatMessages.get("aichat.status.system"), sp, lastRagBytes, docInfo));
         };
         statusUpdater.run();
 
@@ -780,7 +787,8 @@ public class AIChatPanel extends JPanel {
         if (text.isEmpty()) return;
         inputArea.setText("");
 
-        // Update status bar with current document size
+        // Update status bar with current document size (RAG is counted after retrieval below)
+        lastRagBytes = 0;
         statusUpdater.run();
 
         // Add user bubble
@@ -815,9 +823,13 @@ public class AIChatPanel extends JPanel {
             List<String> relevantDocs = retriever.retrieve(retrievalQuery);
             if (!relevantDocs.isEmpty()) {
                 context += "\n\nRelevant documentation:\n";
+                int ragBytes = 0;
                 for (String doc : relevantDocs) {
                     context += "\n---\n" + doc;
+                    ragBytes += utf8Bytes(doc);
                 }
+                lastRagBytes = ragBytes;
+                statusUpdater.run();
             }
         }
 
