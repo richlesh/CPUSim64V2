@@ -48,7 +48,7 @@ The project is designed for educational use, computer architecture instruction, 
 - **Set Working Directory** button in the toolbar: the folder a tab's program runs in (relative file names, `iSYSTEM` commands and `$PWD`), by default the folder of its `.o64` file (`obj/` next to the source); the same for Run, Trace and Debug with the Java or native simulator  
 - Find and Replace with regex/grep support and capture groups  
 - Shift Selection Left/Right (Cmd+[/]) for block indent/dedent  
-- Configurable fonts, sizes, and syntax highlighting colors  
+- Configurable fonts, sizes, and syntax highlighting colors for ten token types: normal, keywords, directives, comments, strings, numbers, registers, labels, conditions, and punctuation/operators (brown by default)  
 - Settings persisted to `~/.cpusim64-settings.json`  
 - Tab key inserts spaces to 4-character tab stops  
 - Smart backspace: deletes to previous tab stop in leading whitespace  
@@ -57,6 +57,7 @@ The project is designed for educational use, computer architecture instruction, 
 - Undo/Redo support (text-snapshot based)  
 - File Open/Save remembers last used directory  
 - Splash screen and license key system  
+- **Help menu** — Online Documentation; Contact Support, Submit a Bug Report and Submit Feature Request; Purchase License Key and License Key; **Check for Updates**, which compares the running version with the latest GitHub release and opens the releases page when a newer one exists; AI Settings and the AI Assistant toggle  
 - **Pluggable compilers** — File → New Compiler lists the compiler plug-ins found in the `compilers/` folder (see below)  
 - Run/Debug link relocatable modules automatically (sources with `#export`/`#extern`)  
 
@@ -216,7 +217,7 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 - System prompt includes full CPUSim64 documentation, examples, and projects for accurate assistance  
 - In a compiler window (File → New Compiler) the chat uses that plug-in's own `system_prompt.md`  
 - Clear button to reset conversation  
-- Status bar showing system prompt, program, and output sizes  
+- Status bar showing, in bytes, the system prompt with its documents (**System**), the retrieved documentation chunks attached to the last request (**RAG**), and the editor program plus console output attached to it (**Document**)  
 - Separate AI font settings (sans-serif default) with code font for code blocks  
 - Markdown table rendering in monospace for column alignment  
 - Configurable chat text colors  
