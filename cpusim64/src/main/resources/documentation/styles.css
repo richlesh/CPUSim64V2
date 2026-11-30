@@ -171,7 +171,7 @@ h1 {
 
 body {
 	font-family: "DejaVu Serif", "Times New Roman", ui-serif, serif;
-	margin: 2% 4% 2% 4%;
+	margin: 4%;
 	color: #0000cc;
 }
 
@@ -262,7 +262,7 @@ figcaption
 	border: 2px solid grey;
 	margin: 0 0 1em 0;
 	padding: 0.5em 1em;
-	background: white;
+	background-color: white;
 	tab-size: 4;
 	-o-tab-size: 4;
 	-moz-tab-size: 4;

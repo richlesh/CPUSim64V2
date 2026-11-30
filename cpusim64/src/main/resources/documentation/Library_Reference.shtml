@@ -1,0 +1,1458 @@
+<!DOCTYPE html><html><head><title>Library_Reference.md</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><style>body { font-family: 'Calibri', sans-serif; font-size: 16pt; }code, pre { font-family: 'JetBrains Mono NL', monospace; font-size: 14pt; }::selection { background: #b482ff; }</style><style>/* Preview Panel Styles */
+
+::-webkit-scrollbar {
+    width: 11px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+body {
+    padding: 10px;
+    padding-right: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    direction: auto;
+}
+
+p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th {
+    unicode-bidi: plaintext;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #333;
+}
+
+code {
+    color: #333333;
+    background: #f5eee2;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+pre {
+    color: #333333;
+    background: #f5eee2;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    line-height: 1.4;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+pre code.hljs {
+    background: inherit;
+    padding: 0;
+}
+
+blockquote {
+    border-left: 4px solid #ccc;
+    margin-left: 0;
+    padding-left: 16px;
+    color: #333333;
+}
+
+table {
+    color: #333333;
+    border-collapse: collapse;
+    margin: 12px auto;
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    table-layout: auto;
+}
+
+th, td {
+    border: 1px solid #cbcbcb;
+    padding: 6px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+td[align=left], th[align=left] { text-align: left; }
+td[align=center], th[align=center] { text-align: center; }
+td[align=right], th[align=right] { text-align: right; }
+
+th {
+    color: #ffffff;
+    background-color: #888888;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 75%;
+    display: inline;
+    margin: 12px 0;
+}
+
+img[width] {
+    max-width: none;
+}
+
+figure {
+    margin: 16px 0;
+    padding: 0;
+}
+
+figure img {
+    display: inline;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666666;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+a {
+    color: #0366d6;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+li p {
+    margin: 0;
+    display: inline;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+input[type=checkbox] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+li:has(> input[type=checkbox]) {
+    list-style-type: none;
+}
+
+mjx-container {
+    overflow: visible !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+mjx-container[display=true] {
+    display: block;
+    text-align: center;
+    margin: 1em 0 !important;
+}
+
+mjx-container svg {
+    overflow: visible;
+}
+
+@media print {
+    a[href^="http"]:not(.url-link)::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+}
+
+/* GitHub-style alerts / callouts (> [!NOTE] etc.) */
+.callout {
+    border-left: 4px solid #888;
+    padding: 8px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+.callout > p {
+    margin: 4px 0;
+}
+.callout-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.callout-note        { border-left-color: #0969da; }
+.callout-note .callout-title        { color: #0969da; }
+.callout-tip         { border-left-color: #1a7f37; }
+.callout-tip .callout-title         { color: #1a7f37; }
+.callout-important   { border-left-color: #8250df; }
+.callout-important .callout-title   { color: #8250df; }
+.callout-warning     { border-left-color: #9a6700; }
+.callout-warning .callout-title     { color: #9a6700; }
+.callout-caution     { border-left-color: #cf222e; }
+.callout-caution .callout-title     { color: #cf222e; }
+
+</style><style>img.emoji { height: 1.2em; width: 1.2em; vertical-align: -0.2em; margin: 0 0.05em; display: inline-block; }</style><script>function emojiFallback(img){var a=img.getAttribute('data-fallbacks')||'';var f=a.length?a.split('|'):[];if(f.length){img.src=f.shift();img.setAttribute('data-fallbacks',f.join('|'));}else{img.onerror=null;}}</script><style>img.kbd-symbol{margin:0;max-width:none;display:inline-block;vertical-align:baseline;background:transparent;}body.dark-mode img.kbd-symbol{filter:invert(1);}</style><script>MathJax = {  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },  svg: { fontCache: 'global' }};</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script><script>document.addEventListener('DOMContentLoaded', function(){});</script></head><body dir="auto"><style>
+    @import url("styles.css");
+    @import url("styles2.css");
+    img {background-color: #ddf;}
+</style>
+<header>
+<h1 id="cpusim64-library-reference">CPUSim64 Library Reference</h1>
+<p>The CPUSim64 comes with many library functions to make programming in CPU64 assembly easier. These functions are defined in <code>.asm</code> files and included using the <code>#include</code> preprocessor directive. Functions use stack-based calling conventions for arguments and return a value in <code>R0</code> or <code>F0</code>.</p>
+<p>Libraries also contain macros that use register-based calling conventions. Macros are defined in <code>.def</code> files along with the definitions for interrupts used by that library. When invoking macros, there is no guarantee that the registers <code>R0</code>, <code>R1</code>, <code>R2</code>, <code>F0</code>, <code>F1</code> or <code>F2</code> will be preserved. Most macros return a value in <code>R0</code> or <code>F0</code>.</p>
+</header>
+<h3 id="systemansi_colorasm">&lt;system/ansi_color.asm&gt;</h3>
+<p>This file defines control sequences for controlling an ANSI 16-Color Terminal. These symbols are labels for strings that you can send to the console using <code>iPUTS</code> or <code>puts()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANSI_COLOR$RESET</td>
+<td>Resets all styles and colors</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BOLD</td>
+<td>Sets bold style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$DIM</td>
+<td>Sets dim/faint style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$ITALIC</td>
+<td>Sets italic style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$UNDERLINE</td>
+<td>Sets underline style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BLINK</td>
+<td>Sets blinking style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$REVERSE</td>
+<td>Sets reversed style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$HIDDEN</td>
+<td>Sets hidden style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$STRIKETHROUGH</td>
+<td>Sets strikethrough style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_BOLD_DIM</td>
+<td>Resets only the bold or dim style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_ITALIC</td>
+<td>Resets the italic style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_UNDERLINE</td>
+<td>Resets only the underline style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_BLINK</td>
+<td>Resets the blink style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_REVERSE</td>
+<td>Resets only the reversed style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_HIDDEN</td>
+<td>Resets the hidden style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_STRIKETHROUGH</td>
+<td>Resets the strikethrough style</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_COLOR</td>
+<td>Resets only the foreground color</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RESET_BG</td>
+<td>Resets only the background color</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BLACK</td>
+<td>Set foreground color to black</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$RED</td>
+<td>Set foreground color to red</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$GREEN</td>
+<td>Set foreground color to green</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$YELLOW</td>
+<td>Set foreground color to yellow</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BLUE</td>
+<td>Set foreground color to blue</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$MAGENTA</td>
+<td>Set foreground color to magenta</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$CYAN</td>
+<td>Set foreground color to cyan</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$WHITE</td>
+<td>Set foreground color to white</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_BLACK</td>
+<td>Set foreground color to bright black</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_RED</td>
+<td>Set foreground color to bright red</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_GREEN</td>
+<td>Set foreground color to bright green</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_YELLOW</td>
+<td>Set foreground color to bright yellow</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_BLUE</td>
+<td>Set foreground color to bright blue</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_MAGENTA</td>
+<td>Set foreground color to bright magenta</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_CYAN</td>
+<td>Set foreground color to bright cyan</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BRIGHT_WHITE</td>
+<td>Set foreground color to bright white</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BLACK</td>
+<td>Set background color to black</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_RED</td>
+<td>Set background color to red</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_GREEN</td>
+<td>Set background color to green</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_YELLOW</td>
+<td>Set background color to yellow</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BLUE</td>
+<td>Set background color to blue</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_MAGENTA</td>
+<td>Set background color to magenta</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_CYAN</td>
+<td>Set background color to cyan</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_WHITE</td>
+<td>Set background color to white</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_BLACK</td>
+<td>Set background color to bright black</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_RED</td>
+<td>Set background color to bright red</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_GREEN</td>
+<td>Set background color to bright green</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_YELLOW</td>
+<td>Set background color to bright yellow</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_BLUE</td>
+<td>Set background color to bright blue</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_MAGENTA</td>
+<td>Set background color to bright magenta</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_CYAN</td>
+<td>Set background color to bright cyan</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$BG_BRIGHT_WHITE</td>
+<td>Set background color to bright white</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$CLEAR_TO_EOL</td>
+<td>Clear from cursor to end of line</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$CLEAR_LINE</td>
+<td>Clear the entire line</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$CLEAR_SCREEN</td>
+<td>Clear the entire screen using the current background color and move cursor to top-left</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$HIDE_CURSOR</td>
+<td>Hide the cursor</td>
+</tr>
+<tr>
+<td>ANSI_COLOR$SHOW_CURSOR</td>
+<td>Show the cursor</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>setcursor</td>
+<td><code>setcursor(row, col)</code><br>Moves the cursor to the specified <code>row</code> (0-based) and <code>col</code> (0-based) position on the terminal.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemconsoleasm">&lt;system/console.asm&gt;</h3>
+<p>This file provides functions for drawing animated console widgets to STDOUT using ANSI colors and Unicode block characters. Each function renders a single frame; call it repeatedly (redrawing on the same line with a carriage return) to animate. Colors are specified using the labels from <code>&lt;system/ansi_color.asm&gt;</code> (for example <code>ANSI_COLOR$BRIGHT_MAGENTA</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>progress_bar_percent</td>
+<td><code>progress_bar_percent(num, pct, ANSI_color)</code><br>Renders one frame of a percentage progress bar <code>num</code> characters wide. <code>pct</code> is a floating-point fill fraction, clamped to the range <code>[0.0, 1.0]</code>. The filled portion is drawn with full-block characters in <code>ANSI_color</code> and the remainder with light-shade characters. While below 100% the integral percentage is appended, right-aligned to 3 columns; at exactly 100% the percentage is omitted and the color is reset to the terminal default. Returns <code>0</code> in <code>R0</code>.</td>
+</tr>
+<tr>
+<td>progress_bar</td>
+<td><code>progress_bar(num, cnt, ANSI_color)</code><br>Renders one frame of an indeterminate &quot;Cylon-eye&quot; scanner <code>num</code> characters wide. <code>cnt</code> is a frame counter that advances the eye; the eye bounces back and forth across the bar as <code>cnt</code> increases, leaving a fading trail. <code>ANSI_color</code> is the color of the eye and its trail; passing <code>0</code> hides the eye. Returns <code>0</code> in <code>R0</code>.</td>
+</tr>
+<tr>
+<td>working_bar</td>
+<td><code>working_bar(size, percent_done, ANSI_color) Renders one frame of a bouncing &quot;Cylon-eye&quot; activity indicator drawn as [ ● ] with a single dot (U+25CF BLACK CIRCLE) sweeping back and forth inside brackets. size is the interior width in characters. percent_done is a floating-point value driving the animation (0.0–1.0 is one full sweep cycle, and the value can exceed 1.0 to continue looping). The dot's position is computed from a cosine curve so it eases smoothly at each end before reversing direction. ANSI_color sets the dot's color while animating; pass 0 to hide the dot (renders a blank space instead). Prefix output with '\r' on repeated calls to redraw the bar in place and produce an animation effect. Returns nothing meaningful in R0.</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemdebugdef">&lt;system/debug.def&gt;</h3>
+<p>These debug macros only compile into your code if the assembler is passed the <code>--DEBUG</code> option. This allows you to retain debugging instructions and still create &quot;non-debug&quot; code that doesn't have the debugging instructions present just by omitting the <code>--DEBUG</code> option.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEBUG_MSG</td>
+<td><code>DEBUG_MSG(fmt, ...)</code><br>Formats a printf-style format string using the variable number of arguments supplied and prints it as a debug message.</td>
+</tr>
+<tr>
+<td>COND_DEBUG_MSG</td>
+<td><code>COND_DEBUG_MSG(cond, fmt, ...)</code><br>Formats a prinf-style format string using the variable number of arguments supplied and prints it as a debug message if the argument <code>cond</code> is true, otherwise it prints nothing.</td>
+</tr>
+<tr>
+<td>printCPU</td>
+<td><code>printCPU()</code><br>Prints the current state of the CPU.</td>
+</tr>
+<tr>
+<td>SET_EXIT_ON_ASSERT_FAILURE</td>
+<td><code>SET_EXIT_ON_ASSERT_FAILURE(b)</code><br>Sets the mode for asserts. If the argument <code>b</code> is true, assert macros will print message and then exit the program if they fail. Otherwise assert macros will print a message if they fail but not exit. Default is true.</td>
+</tr>
+<tr>
+<td>ASSERT_IS_TRUE</td>
+<td><code>ASSERT_IS_TRUE(isTrue, message)</code><br>Asserts that a condition is true. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_IS_FALSE</td>
+<td><code>ASSERT_IS_FALSE(isFalse, message)</code><br>Asserts that a condition is false. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_EQ</td>
+<td><code>ASSERT_EQ(expected, actual, message)</code><br>Asserts that integer values <code>expected</code> and <code>actual</code> are equal. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_NE</td>
+<td><code>ASSERT_NE(expected, actual, message)</code><br>Asserts that integer values <code>expected</code> and <code>actual</code> are not equal. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_GT</td>
+<td><code>ASSERT_GT(expected, actual, message)</code><br>Asserts that integer value <code>expected</code> is greater than <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_LT</td>
+<td><code>ASSERT_LT(expected, actual, message)</code><br>Asserts that integer value <code>expected</code> is less than <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_GE</td>
+<td><code>ASSERT_GE(expected, actual, message)</code><br>Asserts that integer value <code>expected</code> is greater than or equal to <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_LE</td>
+<td><code>ASSERT_LE(expected, actual, message)</code><br>Asserts that integer value <code>expected</code> is less than or equal to <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_EQ_FP</td>
+<td><code>ASSERT_EQ_FP(expected, actual, message)</code><br>Asserts that floating point values <code>expected</code> and <code>actual</code> are equal. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_NE_FP</td>
+<td><code>ASSERT_NE_FP(expected, actual, message)</code><br>Asserts that floating point values <code>expected</code> and <code>actual</code> are not equal. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_GT_FP</td>
+<td><code>ASSERT_GT_FP(expected, actual, message)</code><br>Asserts that floating point value <code>expected</code> is greater than <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_LT_FP</td>
+<td><code>ASSERT_LT_FP(expected, actual, message)</code><br>Asserts that floating point value <code>expected</code> is less than <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_GE_FP</td>
+<td><code>ASSERT_GE_FP(expected, actual, message)</code><br>Asserts that floating point value <code>expected</code> is greater than or equal to <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+<tr>
+<td>ASSERT_LE_FP</td>
+<td><code>ASSERT_LE_FP(expected, actual, message)</code><br>Asserts that floating point value <code>expected</code> is less than or equal to <code>actual</code>. Prints the message if the assertion fails.</td>
+</tr>
+</tbody>
+</table>
+<p>The floating point assertion macros require that both float values be registers. The integer assertion macros can use a register or a literal for the values.</p>
+<h3 id="systemiodef">&lt;system/io.def&gt;</h3>
+<p>These are the I/O macros defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN0</td>
+<td><code>IN0(register,port)</code><br>Reads one Unicode codepoint from the port.</td>
+</tr>
+<tr>
+<td>IN1</td>
+<td><code>IN1(register,port)</code><br>Reads one byte from the port.</td>
+</tr>
+<tr>
+<td>IN2</td>
+<td><code>IN2(register,port)</code><br>Reads one 2 byte short word from the port.</td>
+</tr>
+<tr>
+<td>IN4</td>
+<td><code>IN4(register,port)</code><br>Reads one 4 byte word from the port.</td>
+</tr>
+<tr>
+<td>IN8</td>
+<td><code>IN8(register,port)</code><br>Reads one 8 byte long word from the port.</td>
+</tr>
+<tr>
+<td>OUT0</td>
+<td><code>OUT0(register, port)</code><br>Writes one Unicode codepoint to the port.</td>
+</tr>
+<tr>
+<td>OUT1</td>
+<td><code>OUT1(register, port)</code><br>Writes one byte to the port.</td>
+</tr>
+<tr>
+<td>OUT2</td>
+<td><code>OUT2(register, port)</code><br>Writes one 2 byte short word to the port.</td>
+</tr>
+<tr>
+<td>OUT4</td>
+<td><code>OUT4(register, port)</code><br>Writes one 4 byte word to the port.</td>
+</tr>
+<tr>
+<td>OUT8</td>
+<td><code>OUT8(register, port)</code><br>Writes one 8 byte long to the port.</td>
+</tr>
+<tr>
+<td>FEOF</td>
+<td><code>FEOF(port)</code><br>Sets <code>r0</code> to TRUE (-1) if the port has reached end-of-file, else FALSE (0). Use after an <code>IN</code> read returns -1 to distinguish a genuine 8-byte value of -1 (0xFFFFFFFFFFFFFFFF) from end-of-file. For 1, 2 and 4-byte reads a -1 result always means end-of-file.</td>
+</tr>
+<tr>
+<td>FERROR</td>
+<td><code>FERROR(port)</code><br>Sets <code>r0</code> to TRUE (-1) if the port is in an error state, else FALSE (0).</td>
+</tr>
+<tr>
+<td>SEEK_PORT</td>
+<td><code>SEEK_PORT(port, position)</code><br>Moves the position of a random-access port (see <code>iSEEK</code>). Sets <code>r0</code> to the new byte position, or -1 on error. <code>SEEK_BEGIN</code> (0) and <code>SEEK_END</code> (the largest <code>MOVE</code> immediate, 2<sup>41</sup>-1; any position at or past the end works) are defined for the position.</td>
+</tr>
+<tr>
+<td>TELL_PORT</td>
+<td><code>TELL_PORT(port)</code><br>Sets <code>r0</code> to the current byte position of a random-access port, or -1 if the port cannot seek.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemioasm">&lt;system/io.asm&gt;</h3>
+<p>These are the I/O functions defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fgetline</td>
+<td><code>fgetline(port, buffer)</code><br>Read an entire line of text input from the <code>port</code>. The <code>buffer</code> argument points to a heap allocated buffer. Returns <code>0</code> on EOF or error. Returns <code>buffer</code> or perhaps a reallocated heap block. Must free when done with <code>buffer</code>.</td>
+</tr>
+<tr>
+<td>put_nl</td>
+<td><code>put_nl()</code><br>Thread safe output of the newline character(s) to STDOUT.</td>
+</tr>
+<tr>
+<td>fput_nl</td>
+<td><code>fput_nl(port)</code><br>Non-thread safe output of the newline character(s) to the port.</td>
+</tr>
+<tr>
+<td>putc</td>
+<td><code>putc(cp)</code><br>Thread safe output of the Unicode codepoint to STDOUT.</td>
+</tr>
+<tr>
+<td>fputc</td>
+<td><code>fputc(port, cp)</code><br>Non-thread safe output of the Unicode codepoint to the port.</td>
+</tr>
+<tr>
+<td>puts</td>
+<td><code>puts(str)</code><br>Thread safe output of the UTF-8 string pointed to by <code>str</code> to STDOUT.</td>
+</tr>
+<tr>
+<td>fputs</td>
+<td><code>fputs(port, str)</code><br>Non-thread safe output of the UTF-8 string pointed to by <code>str</code> to the port.</td>
+</tr>
+<tr>
+<td>putline</td>
+<td><code>putline(str)</code><br>Thread safe output of the UTF-8 string pointed to by <code>str</code> to STDOUT with a newline appended.</td>
+</tr>
+<tr>
+<td>fputline</td>
+<td><code>fputline(port, str)</code><br>Non-thread safe output of the UTF-8 string pointed to by <code>str</code> to the port with a newline appended.</td>
+</tr>
+<tr>
+<td>put_int</td>
+<td><code>put_int(value, base)</code><br>Thread safe output of the integer <code>value</code> to STDOUT using the specified base.</td>
+</tr>
+<tr>
+<td>fput_int</td>
+<td><code>fput_int(port, value, base)</code><br>Non-thread safe output of the integer <code>value</code> to the port using the specified base.</td>
+</tr>
+<tr>
+<td>put_dec</td>
+<td><code>put_dec(value)</code><br>Thread safe output of the integer <code>value</code> to STDOUT using base 10.</td>
+</tr>
+<tr>
+<td>fput_dec</td>
+<td><code>fput_dec(port, value)</code><br>Non-thread safe output of the integer <code>value</code> to the port using base 10.</td>
+</tr>
+<tr>
+<td>put_hex</td>
+<td><code>put_hex(value)</code><br>Thread safe output of the integer <code>value</code> to STDOUT using base 16.</td>
+</tr>
+<tr>
+<td>fput_hex</td>
+<td><code>fput_hex(port, value)</code><br>Non-thread safe output of the integer <code>value</code> to the port using base 16.</td>
+</tr>
+<tr>
+<td>put_hex_size</td>
+<td><code>put_hex_size(value, size)</code><br>Thread safe output of the integer <code>value</code> to STDOUT using base 16. Outputs at least <code>size</code> digits by padding with 0.</td>
+</tr>
+<tr>
+<td>fput_hex_size</td>
+<td><code>fput_hex_size(port, value, size)</code><br>Non-thread safe output of the integer <code>value</code> to the port using base 16. Outputs at least <code>size</code> digits by padding with 0.</td>
+</tr>
+<tr>
+<td>put_fp</td>
+<td><code>put_fp(value, prec)</code><br>Thread safe output of the float <code>value</code> to STDOUT. Output is rounded to <code>prec</code> significant digits.</td>
+</tr>
+<tr>
+<td>fput_fp</td>
+<td><code>fput_fp(port, value, prec)</code><br>Non-thread safe output of the float <code>value</code> to the port. Output is rounded to <code>prec</code> significant digits.</td>
+</tr>
+<tr>
+<td>printf</td>
+<td><code>printf(fmt, values...)</code><br>Thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to STDOUT. Format specifiers include: %s, %c, %d, %x and %f.</td>
+</tr>
+<tr>
+<td>fprintf</td>
+<td><code>fprintf(port, fmt, values...)</code><br>Non-thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to <code>port</code>. Format specifiers include: %s, %c, %d, %x and %f.</td>
+</tr>
+<tr>
+<td>cond_printf</td>
+<td><code>cond_printf(cond, fmt, values...)</code><br>Thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to STDOUT only if <code>cond</code> is true. Format specifiers include: %s, %c, %d, %x and %f. (Note: this is a macro, not a function.)</td>
+</tr>
+<tr>
+<td>cond_fprintf</td>
+<td><code>cond_fprintf(cond, port, fmt, values...)</code><br>Non-thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to <code>port</code> only if <code>cond</code> is true. Format specifiers include: %s, %c, %d, %x and %f.</td>
+</tr>
+<tr>
+<td>fatal</td>
+<td><code>fatal(fmt, values...)</code><br>Thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to STDERR. Format specifiers include: %s, %c, %d, %x and %f. After output the program is terminated.</td>
+</tr>
+<tr>
+<td>cond_fatal</td>
+<td><code>printf(cond, fmt, values...)</code><br>Thread safe output of the format string pointed to by <code>fmt</code> using <code>values</code> to STDERR only if <code>cond</code> is true. Format specifiers include: %s, %c, %d, %x and %f. If <code>cond</code> is true the program is terminated.</td>
+</tr>
+<tr>
+<td>openTextFile</td>
+<td><code>openTextFile(filename, mode)</code><br>Opens the text file specified by <code>filename</code> using <code>mode</code> (<code>READ_MODE</code>, <code>WRITE_MODE</code> or <code>APPEND_MODE</code>). A non-negative port number is returned if successful whereas <code>-1</code> on error. Reading or writing to text files will convert between operating system specific newlines and the newline (<code>'\n'</code>) character.</td>
+</tr>
+<tr>
+<td>openRawFile</td>
+<td><code>openRawFile(filename, mode)</code><br>Opens the raw file specified by <code>filename</code> using <code>mode</code> (<code>READ_MODE</code>, <code>WRITE_MODE</code> or <code>APPEND_MODE</code>). A non-negative port number is returned if successful whereas <code>-1</code> on error. Reading or writing to raw files will not perform any newline conversions.</td>
+</tr>
+<tr>
+<td>openRandomAccessFile</td>
+<td><code>openRandomAccessFile(filename)</code><br>Opens the file specified by <code>filename</code> for reading and writing at any position (see <code>iOPEN_RANDOM_ACCESS_FILE</code>). The file is created if it does not exist and is never truncated. A non-negative port number is returned if successful whereas <code>-1</code> on error.</td>
+</tr>
+<tr>
+<td>seek</td>
+<td><code>seek(port, position)</code><br>Moves the position of a random-access port: <code>position</code> ≥ 0 counts from the beginning, a negative <code>position</code> from the end, and <code>SEEK_END</code> moves to the end. Returns the new byte position, or <code>-1</code> on error.</td>
+</tr>
+<tr>
+<td>tell</td>
+<td><code>tell(port)</code><br>Returns the current byte position of a random-access port, or <code>-1</code> if the port cannot seek.</td>
+</tr>
+<tr>
+<td>closeFile</td>
+<td><code>closeFile(port)</code><br>Closes the port specified and makes it available for reuse.</td>
+</tr>
+<tr>
+<td>flush</td>
+<td><code>flush(port)</code><br>Flushes buffered writes to the port.</td>
+</tr>
+<tr>
+<td>deleteFile</td>
+<td><code>deleteFile(filespec)</code><br>Deletes the file specified by the pointer to UTF-8 string <code>filespec</code>.</td>
+</tr>
+<tr>
+<td>makeDirectory</td>
+<td><code>makeDirectory(path)</code><br>Creates the directory specified by the pointer to UTF-8 string <code>path</code>.</td>
+</tr>
+<tr>
+<td>deleteDirectory</td>
+<td><code>deleteDirectory(path)</code><br>Deletes the directory (if empty) specified by the pointer to UTF-8 string <code>path</code>.</td>
+</tr>
+<tr>
+<td>isDirectory</td>
+<td><code>isDirectory(path)</code><br>Returns true if the path specified by the pointer to UTF-8 string <code>path</code> is a directory.</td>
+</tr>
+<tr>
+<td>deleteFiles</td>
+<td><code>deleteFiles(strList)</code><br>Deletes the files specified in the list of pointers to UTF-8 strings.</td>
+</tr>
+<tr>
+<td>listFiles</td>
+<td><code>listFiles(path)</code><br>Returns a heap allocated list of UTF-8 strings for the files in directory specified by the pointer to UTF-8 string <code>path</code>.</td>
+</tr>
+<tr>
+<td>isFile</td>
+<td><code>isFile(path)</code><br>Returns true if the path specified by the pointer to UTF-8 string <code>path</code> is a regular file.</td>
+</tr>
+<tr>
+<td>fileExists</td>
+<td><code>fileExists(path)</code><br>Returns true if the file specified by the pointer to UTF-8 string <code>path</code> exists.</td>
+</tr>
+<tr>
+<td>tempDirectory</td>
+<td><code>tempDirectory(prefix)</code><br>Returns a heap allocated UTF-8 string with a valid temporary directory location using <code>prefix</code> at the beginning of the directory name.</td>
+</tr>
+<tr>
+<td>tempFile</td>
+<td><code>tempFile(prefix, suffix)</code><br>Returns a heap allocated UTF-8 string with a valid temporary file location using <code>prefix</code> at the beginning of the file name and <code>suffix</code> at the end.</td>
+</tr>
+<tr>
+<td>copy_text_file</td>
+<td><code>copy_text_file(fromPort, toPort)</code><br>Copies the text file from the open port <code>fromPort</code> to the open port <code>toPort</code>.</td>
+</tr>
+<tr>
+<td>copy_raw_file</td>
+<td><code>copy_raw_file(fromPort, toPort)</code><br>Copies the raw file from the open port <code>fromPort</code> to the open port <code>toPort</code>.</td>
+</tr>
+<tr>
+<td>printIntArray</td>
+<td><code>printIntArray(addrArg)</code><br>Prints the array of integers to STDOUT as a comma separated list.</td>
+</tr>
+<tr>
+<td>printFloatArray</td>
+<td><code>printFloatArray(addrArg, precision)</code><br>Prints the array of floats to STDOUT as a comma separated list using the specified precision.</td>
+</tr>
+<tr>
+<td>printStringArray</td>
+<td><code>printStringArray(addrArg)</code><br>Prints the array of UTF-8 strings to STDOUT as a comma separated list.</td>
+</tr>
+<tr>
+<td>printIntegerArrayWithIndex</td>
+<td><code>printIntegerArrayWithIndex(a)</code><br>Prints an array of integers with the index and value.</td>
+</tr>
+<tr>
+<td>printFloatArrayWithIndex</td>
+<td><code>printFloatArrayWithIndex(a)</code><br>Prints an array of floats with the index and value.</td>
+</tr>
+<tr>
+<td>printStringArrayWithIndex</td>
+<td><code>printStringArrayWithIndex(a)</code><br>Prints an array of strings with the index and value.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemmathdef">&lt;system/math.def&gt;</h3>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIN</td>
+<td><code>MIN(a, b)</code><br>Returns in R0 the smaller of integers a or b.</td>
+</tr>
+<tr>
+<td>MAX</td>
+<td><code>MAX(a, b)</code><br>Returns in R0 the larger of integers a or b.</td>
+</tr>
+<tr>
+<td>FMIN</td>
+<td><code>FMIN(a, b)</code><br>Returns in F0 the smaller of float a or b.</td>
+</tr>
+<tr>
+<td>FMAX</td>
+<td><code>FMAX(a, b)</code><br>Returns in F0 the larger of float a or b.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemmathasm">&lt;system/math.asm&gt;</h3>
+<p>These are the math functions defined for CPUSim64. Integer arguments can be general purpose registers or integer constants. They are indicated by arguments named i, j, k, etc. Floating point arguments must be floating point registers. Floating point arguments are indicated using names x, y, z, a, b, c, etc.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abs</td>
+<td><code>abs(i)</code><br>Returns in R0 the absolute value of the integer i.</td>
+</tr>
+<tr>
+<td>acos</td>
+<td><code>acos(x)</code><br>Returns inverse cosine of x as radians.</td>
+</tr>
+<tr>
+<td>asin</td>
+<td><code>asin(x)</code><br>Returns inverse sine of x as radians.</td>
+</tr>
+<tr>
+<td>atan</td>
+<td><code>atan(x)</code><br>Returns inverse tangent of x as radians.</td>
+</tr>
+<tr>
+<td>atan2</td>
+<td><code>atan2(x, y)</code><br>Returns inverse tangent of x/y as radians even if denom is 0.</td>
+</tr>
+<tr>
+<td>sinh</td>
+<td><code>sinh(x)</code><br>Returns in F0 the hyperbolic sine of x.</td>
+</tr>
+<tr>
+<td>cosh</td>
+<td><code>cosh(x)</code><br>Returns in F0 the hyperbolic cosine of x.</td>
+</tr>
+<tr>
+<td>tanh</td>
+<td><code>tanh(x)</code><br>Returns in F0 the hyperbolic tangent of x.</td>
+</tr>
+<tr>
+<td>asinh</td>
+<td><code>asinh(x)</code><br>Returns in F0 the inverse hyperbolic sine of x.</td>
+</tr>
+<tr>
+<td>acosh</td>
+<td><code>acosh(x)</code><br>Returns in F0 the inverse hyperbolic cosine of x.</td>
+</tr>
+<tr>
+<td>atanh</td>
+<td><code>atanh(x)</code><br>Returns in F0 the inverse hyperbolic tangent of x.</td>
+</tr>
+<tr>
+<td>ceil</td>
+<td><code>ceil(x)</code><br>Returns in F0 the smallest integer greater than float x.</td>
+</tr>
+<tr>
+<td>cos</td>
+<td><code>cos(x)</code><br>Returns cosine of x (in radians).</td>
+</tr>
+<tr>
+<td>exp</td>
+<td><code>exp(x)</code><br>Returns in F0 the value e^x.</td>
+</tr>
+<tr>
+<td>exp10</td>
+<td><code>exp10(x)</code><br>Returns in F0 the value 10.^x.</td>
+</tr>
+<tr>
+<td>exp2</td>
+<td><code>exp2(x)</code><br>Returns in F0 the value 2.^x.</td>
+</tr>
+<tr>
+<td>fabs</td>
+<td><code>fabs(x)</code><br>Returns in F0 the absolute value of the float x.</td>
+</tr>
+<tr>
+<td>fastpow</td>
+<td><code>fastpow(x, j)</code><br>Returns in F0 the value x^j using fast exponentiation algorithm.</td>
+</tr>
+<tr>
+<td>floor</td>
+<td><code>floor(x)</code><br>Returns in F0 the largest integer less than float x.</td>
+</tr>
+<tr>
+<td>fmax</td>
+<td><code>fmax(a, b)</code><br>Returns in F0 the larger of float a or b.</td>
+</tr>
+<tr>
+<td>fmin</td>
+<td><code>fmin(a, b)</code><br>Returns in F0 the smaller of float a or b.</td>
+</tr>
+<tr>
+<td>fsum</td>
+<td><code>fsum(array)</code><br>Returns in F0 the sum of the floats at address array. First element of array is the array size.</td>
+</tr>
+<tr>
+<td>idiv</td>
+<td><code>idiv(i, j)</code><br>Returns in R0 the integer result of i/j.</td>
+</tr>
+<tr>
+<td>ifastpow</td>
+<td><code>ifastpow(i, j)</code><br>Returns in R0 the value i^j using fast exponentiation algorithm.</td>
+</tr>
+<tr>
+<td>ln_base</td>
+<td><code>ln_base()</code><br>Returns in F0 the base of the natural logarithm <em>e</em>.</td>
+</tr>
+<tr>
+<td>log</td>
+<td><code>log(x)</code><br>Returns in F0 the natural logarithm of x.</td>
+</tr>
+<tr>
+<td>log10</td>
+<td><code>log10(x)</code><br>Returns in F0 the common logarithm of x.</td>
+</tr>
+<tr>
+<td>log2</td>
+<td><code>log2(x)</code><br>Returns in F0 the binary logarithm of x.</td>
+</tr>
+<tr>
+<td>max</td>
+<td><code>max(i, j)</code><br>Returns in R0 the larger of integers a or b.</td>
+</tr>
+<tr>
+<td>min</td>
+<td><code>min(i, j)</code><br>Returns in R0 the smaller of integers a or b.</td>
+</tr>
+<tr>
+<td>mod</td>
+<td><code>mod(i, j)</code><br>Returns in R0 the remainder after division of i/j.</td>
+</tr>
+<tr>
+<td>pi</td>
+<td><code>pi()</code><br>Returns in F0 the mathematics constant π.</td>
+</tr>
+<tr>
+<td>pow</td>
+<td><code>pow(x, y)</code><br>Returns in F0 the value x^y.</td>
+</tr>
+<tr>
+<td>rand</td>
+<td><code>rand(i, j)</code><br>Returns in R0 a random value in the range [i,j].</td>
+</tr>
+<tr>
+<td>random</td>
+<td><code>random()</code><br>Returns in F0 a random value in the range [0.0, 1.0).</td>
+</tr>
+<tr>
+<td>remainder</td>
+<td><code>remainder(num, denom)</code><br>Returns in F0 the IEEE 754 remainder of num / denom.</td>
+</tr>
+<tr>
+<td>round</td>
+<td><code>round(x)</code><br>Returns in F0 the nearest integer to float x. It rounds down if the decimal part is less than 0.5 and rounds up if it is 0.5 or greater.</td>
+</tr>
+<tr>
+<td>sin</td>
+<td><code>sin(x)</code><br>Returns sine of x (in radians).</td>
+</tr>
+<tr>
+<td>sqrt</td>
+<td><code>sqrt(x)</code><br>Returns in F0 the square root of float x.</td>
+</tr>
+<tr>
+<td>sum</td>
+<td><code>sum(array)</code><br>Returns in R0 the sum of the integers at address array. First element of array is the array size.</td>
+</tr>
+<tr>
+<td>tan</td>
+<td><code>tan(x)</code><br>Returns tangent of x (in radians).</td>
+</tr>
+<tr>
+<td>to_degrees</td>
+<td><code>to_degrees(x)</code><br>Returns float converted from radians to degrees.</td>
+</tr>
+<tr>
+<td>to_radians</td>
+<td><code>to_radians(x)</code><br>Returns float converted from degrees to radians.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemstringdef">&lt;system/string.def&gt;</h3>
+<p>These are the string macros defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FMT_DEC</td>
+<td><code>FMT_DEC(x)</code><br>Formats the value <code>x</code> as a base-10 (decimal) string.</td>
+</tr>
+<tr>
+<td>FMT_HEX</td>
+<td><code>FMT_HEX(x)</code><br>Formats the value <code>x</code> as a hexadecimal string.</td>
+</tr>
+<tr>
+<td>FMT_FLOAT</td>
+<td><code>FMT_FLOAT(x)</code><br>Formats the value <code>x</code> as a floating-point string.</td>
+</tr>
+<tr>
+<td>PARSE_INT</td>
+<td><code>PARSE_INT(x)</code><br>Parses string <code>x</code> and converts it to an integer using automatic base detection.</td>
+</tr>
+<tr>
+<td>PARSE_DEC</td>
+<td><code>PARSE_DEC(x)</code><br>Parses decimal string <code>x</code> and converts it to an integer.</td>
+</tr>
+<tr>
+<td>PARSE_HEX</td>
+<td><code>PARSE_HEX(x)</code><br>Parses hexadecimal string <code>x</code> and converts it to an integer.</td>
+</tr>
+<tr>
+<td>PARSE_FLOAT</td>
+<td><code>PARSE_FLOAT(x)</code><br>Parses string <code>x</code> and converts it to a floating-point value.</td>
+</tr>
+<tr>
+<td>TO_LOWER</td>
+<td><code>TO_LOWER(x)</code><br>Converts a single codepoint <code>x</code> to lowercase.</td>
+</tr>
+<tr>
+<td>TO_UPPER</td>
+<td><code>TO_UPPER(x)</code><br>Converts a single codepoint <code>x</code> to uppercase.</td>
+</tr>
+<tr>
+<td>TO_LOWER_STR</td>
+<td><code>TO_LOWER_STR(x)</code><br>Returns a lowercase version of string <code>x</code> as a heap allocated string.</td>
+</tr>
+<tr>
+<td>TO_UPPER_STR</td>
+<td><code>TO_UPPER_STR(x)</code><br>Returns an uppercase version of string <code>x</code> as a heap allocated string.</td>
+</tr>
+<tr>
+<td>STRLEN</td>
+<td><code>STRLEN(s1)</code><br>Returns the number of characters in string <code>s1</code>.</td>
+</tr>
+<tr>
+<td>STRCOPY</td>
+<td><code>STRCOPY(s1)</code><br>Creates and returns a heap allocated copy of string <code>s1</code>.</td>
+</tr>
+<tr>
+<td>STRCMP</td>
+<td><code>STRCMP(s1, s2)</code><br>Compares strings <code>s1</code> and <code>s2</code> lexicographically. Returns negative integer if s1 &lt; s2, <code>0</code> if equal, and a positive integer if s1 &gt; s2.</td>
+</tr>
+<tr>
+<td>STRICMP</td>
+<td><code>STRICMP(s1, s2)</code><br>Compares strings <code>s1</code> and <code>s2</code> lexicographically in a case-insensitive manner. Returns negative integer if s1 &lt; s2, <code>0</code> if equal, and a positive integer if s1 &gt; s2.</td>
+</tr>
+<tr>
+<td>SUBSTRING</td>
+<td><code>SUBSTRING(s, start, length)</code><br>Extracts a substring from <code>s</code> starting at <code>start</code> with the specified <code>length</code>.</td>
+</tr>
+<tr>
+<td>PREFIX</td>
+<td><code>PREFIX(s, length)</code><br>Returns the first <code>length</code> characters of string <code>s</code>.</td>
+</tr>
+<tr>
+<td>SUFFIX</td>
+<td><code>SUFFIX(s, length)</code><br>Returns the last <code>length</code> characters of string <code>s</code>.</td>
+</tr>
+<tr>
+<td>CHAR_SEARCH</td>
+<td><code>CHAR_SEARCH(s, char, startpos)</code><br>Finds the first occurrence of codepoint <code>char</code> in <code>s</code> starting at <code>startpos</code> or -1 if not found.</td>
+</tr>
+<tr>
+<td>LAST_CHAR_SEARCH</td>
+<td><code>LAST_CHAR_SEARCH(s, char, startpos)</code><br>Finds the last occurrence of codepoint <code>char</code> in <code>s</code> starting at <code>startpos</code> and searching backward or -1 if not found.</td>
+</tr>
+<tr>
+<td>SUBSTRING_SEARCH</td>
+<td><code>SUBSTRING_SEARCH(s, substr, startpos)</code><br>Finds the first occurrence of <code>substr</code> in <code>s</code> starting at <code>startpos</code> or -1 if not found.</td>
+</tr>
+<tr>
+<td>LAST_SUBSTRING_SEARCH</td>
+<td><code>LAST_SUBSTRING_SEARCH(s, substr, startpos)</code><br>Finds the last occurrence of <code>substr</code> in <code>s</code> starting at <code>startpos</code> and searching backward or -1 if not found.</td>
+</tr>
+<tr>
+<td>STARTS_WITH</td>
+<td><code>STARTS_WITH(str, prefix)</code><br>Checks to see if the string begins with <code>prefix</code>.</td>
+</tr>
+<tr>
+<td>ENDS_WITH</td>
+<td><code>ENDS_WITH(str, suffix)</code><br>Checks to see if the string ends with <code>suffix</code>.</td>
+</tr>
+<tr>
+<td>GET_CODEPOINTS</td>
+<td><code>GET_CODEPOINTS(str)</code><br>Returns an array of Unicode codepoints from string <code>str</code>.</td>
+</tr>
+<tr>
+<td>FROM_CODEPOINTS</td>
+<td><code>FROM_CODEPOINTS(arr)</code><br>Creates a heap allocated string from an array of Unicode codepoints.</td>
+</tr>
+<tr>
+<td>COUNT_GLPYHS</td>
+<td><code>COUNT_GLPYHS(str)</code><br>Returns the number of user-visible glyphs in string <code>str</code>.</td>
+</tr>
+<tr>
+<td>HASH_CODE</td>
+<td><code>HASH_CODE(str)</code><br>Computes and returns a hash value for string <code>str</code>.</td>
+</tr>
+<tr>
+<td>TRIM</td>
+<td><code>TRIM(str)</code><br>Removes leading and trailing whitespace from string <code>str</code>.</td>
+</tr>
+<tr>
+<td>MATCHES</td>
+<td><code>MATCHES(str, pattern)</code><br>Checks whether <code>str</code> matches the given regex pattern.</td>
+</tr>
+<tr>
+<td>REPLACE_FIRST</td>
+<td><code>REPLACE_FIRST(str, pattern, replacement)</code><br>Replaces the first occurrence of regex <code>pattern</code> in <code>str</code> with <code>replacement</code>.</td>
+</tr>
+<tr>
+<td>REPLACE_ALL</td>
+<td><code>REPLACE_ALL(str, pattern, replacement)</code><br>Replaces all occurrences of regex <code>pattern</code> in <code>str</code> with <code>replacement</code>.</td>
+</tr>
+<tr>
+<td>SPLIT</td>
+<td><code>SPLIT(str, delimiter)</code><br>Splits <code>str</code> into an heap allocated array using <code>delimiter</code>.</td>
+</tr>
+<tr>
+<td>JOIN</td>
+<td><code>JOIN(arr, delimiter)</code><br>Joins array <code>arr</code> into a heap allocated string using <code>delimiter</code>.</td>
+</tr>
+<tr>
+<td>STRCAT</td>
+<td><code>STRCAT(s1, s2)</code><br>Concatenates strings <code>s1</code> and <code>s2</code> and returns the heap allocated result.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemstringasm">&lt;system/string.asm&gt;</h3>
+<p>These are the string functions defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>freeStrArray</td>
+<td><code>freeStrArray(addArg)</code><br>Frees the heap allocated array containing heap allocated strings.</td>
+</tr>
+<tr>
+<td>sprintf</td>
+<td><code>sprintf(fmt, values...)</code><br>Returns a heap allocated string with the <code>values</code> applied to the format string <code>fmt</code>. Format specifiers include: %s, %c, %d, %x and %f.</td>
+</tr>
+<tr>
+<td>format</td>
+<td><code>format(fmt, values...)</code><br>Returns a heap allocated string with the <code>values</code> applied to the format string <code>fmt</code>. Format specifiers include: {}, {0}, {1}, etc.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemsystemdef">&lt;system/system.def&gt;</h3>
+<p>These are the system macros defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TO_BOOLEAN</td>
+<td><code>TO_BOOLEAN(x)</code><br>Returns <code>TRUE</code> or <code>FALSE</code> depending on the truthiness of <code>x</code>. Truthiness is false for zero and true for non-zero.</td>
+</tr>
+<tr>
+<td>TO_NOT_BOOLEAN</td>
+<td><code>TO_NOT_BOOLEAN(x)</code><br>Returns <code>TRUE</code> or <code>FALSE</code> depending on the not-truthiness of <code>x</code>. Truthiness is false for zero and true for non-zero.</td>
+</tr>
+<tr>
+<td>COMPARE</td>
+<td><code>COMPARE(x, op, y)</code><br>Compares <code>x</code> to <code>y</code> using operator <code>op</code>. Returns TRUE or FALSE in r0.</td>
+</tr>
+<tr>
+<td>COMPARE_RANGE</td>
+<td><code>COMPARE_RANGE(low, op1, x, op2, high)</code><br>Compares <code>x</code> to <code>low</code> and <code>high</code> using operators <code>op1</code> and <code>op2</code>. Returns TRUE or FALSE in r0.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemsystemasm">&lt;system/system.asm&gt;</h3>
+<p>These are the system functions defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>memmove</td>
+<td><code>memmove(dest, src, count)</code><br>Moves <code>count</code> long words from <code>src</code> to <code>dest</code>. Handles overlapping memory.</td>
+</tr>
+<tr>
+<td>memclear</td>
+<td><code>memclear(dest, count)</code><br>Sets the memory to <code>0</code> starting at address <code>dest</code> for <code>count</code> long words.</td>
+</tr>
+<tr>
+<td>sleep</td>
+<td><code>sleep(ms)</code><br>Puts the current thread to sleep for <code>ms</code> milliseconds.</td>
+</tr>
+<tr>
+<td>exit</td>
+<td><code>exit(code)</code><br>Terminates the program returning the <code>code</code> value to the operating system.</td>
+</tr>
+<tr>
+<td>system</td>
+<td><code>system(cmd)</code><br>Executes the shell command specified in the UTF-8 string <code>cmd</code>.</td>
+</tr>
+<tr>
+<td>alloc</td>
+<td><code>alloc(size)</code><br>Allocates a heap block of <code>size</code> long words. Returns 0 on failure. Returned address must eventually be freed.</td>
+</tr>
+<tr>
+<td>realloc</td>
+<td><code>realloc(addr, size)</code><br>Reallocates heap block at <code>addr</code> to <code>size</code> long words. May return <code>addr</code> or a new address of a larger heap block. Returns 0 on failure.</td>
+</tr>
+<tr>
+<td>free</td>
+<td><code>free(addr)</code><br>Releases the heap allocated memory at the address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>freeElement</td>
+<td><code>freeElement(addr, offset)</code><br>Releases the heap allocated memory using the address in array element <code>a[offset]</code>.</td>
+</tr>
+<tr>
+<td>args</td>
+<td><code>args(index)</code><br>Returns the command line argument specified by index. Name of the program is in index 0. Command line arguments start at index 1.</td>
+</tr>
+<tr>
+<td>mutexLock</td>
+<td><code>mutexLock(addr, timeout)</code><br>Pauses the current thread until the mutex at <code>addr</code> can be acquired or until <code>timeout</code> is reached. Timeout is in milliseconds. Use -1 for no timeout. Returns <code>TRUE</code> if successful.</td>
+</tr>
+<tr>
+<td>mutexLockElement</td>
+<td><code>mutexLockElement(addr, offset, timeout)</code><br>auses the current thread until the mutex at <code>addr[offset]</code> can be acquired or until <code>timeout</code> is reached. Timeout is in milliseconds. Use -1 for no timeout. Returns <code>TRUE</code> if successful.</td>
+</tr>
+<tr>
+<td>mutexUnlock</td>
+<td><code>mutexUnlock(addr)</code><br>Unlocks the mutex at <code>addr</code>. Returns <code>TRUE</code> if successful.</td>
+</tr>
+<tr>
+<td>mutexUnlockElement</td>
+<td><code>mutexUnlockElement(addr, offset)</code><br>Unlocks the mutex at <code>addr[offset]</code>. Returns <code>TRUE</code> if successful.</td>
+</tr>
+<tr>
+<td>miniumAllocSize</td>
+<td><code>miniumAllocSize(size)</code><br>Computes the minimum size of a heap allocated block that will be returned by <code>alloc</code> for the given <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemthreaddef">&lt;system/thread.def&gt;</h3>
+<p>These are the thread macros defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEFINE_SPINLOCK</td>
+<td><code>DEFINE_SPINLOCK(name)</code><br>Allocates a spinlock with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>DEFINE_SHARED_SPINLOCK</td>
+<td><code>DEFINE_SHARED_SPINLOCK(name)</code><br>Allocates a spinlock in the shared memory area. Stores the address of the spinlock in the variable with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>DEFINE_RECURSIVE_SPINLOCK</td>
+<td><code>DEFINE_RECURSIVE_SPINLOCK(name)</code><br>Allocates a recursive spinlock with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>DEFINE_SHARED_RECURSIVE_SPINLOCK</td>
+<td><code>DEFINE_SHARED_RECURSIVE_SPINLOCK(name)</code><br>Allocates a recursive spinlock in the shared memory area. Stores the address of the recursive spinlock in the variable with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>DEFINE_MUTEX</td>
+<td><code>DEFINE_MUTEX(name)</code><br>Allocates a mutex with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>DEFINE_SHARED_MUTEX</td>
+<td><code>DEFINE_SHARED_MUTEX(name)</code><br>Allocates a mutex in the shared memory area. Stores the address of the mutex in the variable with the specified name in the global data area.</td>
+</tr>
+<tr>
+<td>CREATE_THREAD</td>
+<td><code>CREATE_THREAD(entryPoint, data)</code><br>Creates a thread that runs the code at <code>entryPoint</code> and passed the address of a data block at <code>data</code>. Returns thread PID of the new thread in R0 or -1 on error.</td>
+</tr>
+<tr>
+<td>JOIN_THREAD</td>
+<td><code>JOIN_THREAD(threadPID)</code><br>Pauses the execution of the current thread until the thread with PID <code>threadPID</code> terminates.</td>
+</tr>
+<tr>
+<td>WAKE_THREAD</td>
+<td><code>WAKE_THREAD(threadPID)</code><br>Wakes the thread with PID <code>threadPID</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="systemthreadasm">&lt;system/thread.asm&gt;</h3>
+<p>These are the thread functions defined for CPUSim64.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>initializeSpinLock</td>
+<td><code>initializeSpinLock(addr)</code><br>Initializes the spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>acquireSpinLock</td>
+<td><code>acquireSpinLock(addr)</code><br>Pauses the current thread until it can acquire the spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>releaseSpinLock</td>
+<td><code>releaseSpinLock(addr)</code><br>Release the spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>initializeRecursiveSpinLock</td>
+<td><code>initializeRecursiveSpinLock(addr)</code><br>Initializes the recursive spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>acquireRecursiveSpinLock</td>
+<td><code>acquireRecursiveSpinLock(addr)</code><br>Pauses the current thread until it can acquire the recursive spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>releaseRecursiveSpinLock</td>
+<td><code>releaseRecursiveSpinLock(addr)</code><br>Release the recursive spinlock at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>initializeMutex</td>
+<td><code>initializeMutex(addr)</code></td>
+</tr>
+<tr>
+<td>acquireMutex</td>
+<td><code>acquireMutex(addr)</code><br>Pauses the current thread until it can acquire the mutex at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>releaseMutex</td>
+<td><code>releaseMutex(addr)</code><br>Release the mutex at address <code>addr</code>.</td>
+</tr>
+<tr>
+<td>freeMutex</td>
+<td><code>freeMutex(addr)</code></td>
+</tr>
+<tr>
+<td>get_and_increment</td>
+<td><code>get_and_increment(addr)</code><br>Atomically increments the value at <code>addr</code>. Returns the new value.</td>
+</tr>
+<tr>
+<td>get_and_decrement</td>
+<td><code>get_and_decrement(addr)</code><br>Atomically decrements the value at <code>addr</code>. Returns the new value.</td>
+</tr>
+</tbody>
+</table>
+<footer>
+<div id="footer-links"></div>
+<!--#include virtual="footer_links.html" -->
+<!--#include virtual="social_links.html" -->
+<!--#include virtual="donate_links.html" -->
+<p>©2022-2026 <a href="http://www.lesh.cloud/">Richard Lesh</a>. All rights reserved.</p>
+</footer>
+</body></html>

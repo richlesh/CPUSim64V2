@@ -1,13 +1,23 @@
-<style href="styles.css">
-    <link rel="stylesheet" type="text/css" href="styles.css">
-    <link rel="stylesheet" type="text/css" href="styles2.css">
+<style>
+    @import url("styles.css");
+    @import url("styles2.css");
+    img {background-color: #ddf;}
 </style>
 
+<header>
+
 # CPUSim64 Architecture
+
+</header>
+
+<section>
 
 ## Overview
 
 CPUSim64 is an emulation of a simple 64-bit microprocessor. All instructions are 64-bit as are all CPU registers. Memory access is done using 64-bit at a time. It is a Load/Store architecture which means that only the load, store, load byte, store byte, push and pop instructions interact with memory. All other instructions operate on registers.
+
+</section>
+<section>
 
 ## CPU Model
 
@@ -21,9 +31,7 @@ All of the floating point registers can be used in user programs. None are reser
 
 Like the floating point registers, the first four integer registers `R0`, `R1`, `R2` and `R3` are used as working registers and not assumed to be preserved by function calls or interrupts. The `R0` is typically used for function/interrupt return values and the other three are used as inputs to function calls or interrupts.
 
-*CPU Model Diagram*
-
-![CPU Model Diagram](images/CPU_Model.png)
+![CPU Model Diagram](images/CPU_Model.png){width=50%}
 
 ### Program Counter (`PC`)
 
@@ -53,6 +61,9 @@ The `INTERRUPT` instruction can call code written for CPUSim64 as well as the bu
 - **Exit hook.** When the main program would end (the `iEXIT` service, or a `RETURN` to a negative address), the simulator reads entry 0 of the table. If it is nonzero, the program does not end: the exit code is placed in `R0` and control jumps to that handler. The handler can clear entry 0 and exit again to terminate for real. Threads and forked processes are not affected.
 - **Threads and fork.** New threads and forked processes inherit the table base at the moment they are created.
 
+</section>
+<section>
+
 ## Memory Model
 
 There are three regions of memory used by programs run by the CPU. They are Code/Data, Heap and Stack.
@@ -73,17 +84,20 @@ The SP register always points to the next free location on the stack. The SP sho
 
 The diagram below illustrates an example of the layout of memory assuming that 0x10000 (or 65,536) 64-bit words are available to your application. Unlike many CPUs that address memory byte-by-byte, CPUSim64 can only access memory as 64-bit words. This simplifies memory addressing removing the limits other processors have that they can only load on word boundaries every eight bytes, i.e. eight addresses. In CPUSim64 there is no need to multiply all our address locations by eight to get a valid address.
 
-*Memory Model Diagram*
-
-![Memory Model Diagram](images/Memory_Model.png)
+![Memory Model Diagram](images/Memory_Model.png){width=50%}
 
 > [!NOTE]
 > Each 64-byte value in memory has an unique integer address. Usually addresses are written in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) form to differentiate them from other ordinary integers.
 
-[Overview](index.html) | [Architecture Reference](Architecture.html) | [Programmer Guide](Programmer_Guide.html) | [Directives Reference](Directive_Reference.html) | [Instruction Set Reference](Instruction_Set_Reference.html) | [Software Interrupt Reference](Interrupt_Reference.html) | [Library Reference](Library_Reference.html) | [Cycle Timing Model](Cycle_Timing_Model.html) | [Pure Programmer](http://www.pureprogrammer.org) | [Contact](https://form.jotform.com/261268744916164)
+</section>
+<footer>
 
-[Tweet](https://twitter.com/share)  [Follow @richlesh](https://twitter.com/richlesh)
+<div id="footer-links"></div>
 
-![](https://www.paypalobjects.com/en_US/i/scr/pixel.gif)
+<!--#include virtual="footer_links.html" -->
+<!--#include virtual="social_links.html" -->
+<!--#include virtual="donate_links.html" -->
 
 ©2022-2026 [Richard Lesh](http://www.lesh.cloud/). All rights reserved.
+
+</footer>

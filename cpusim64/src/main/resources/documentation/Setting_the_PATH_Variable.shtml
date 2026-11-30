@@ -1,0 +1,710 @@
+<!DOCTYPE html><html><head><title>Setting_the_PATH_Variable.md</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><style>body { font-family: 'Calibri', sans-serif; font-size: 16pt; }code, pre { font-family: 'JetBrains Mono NL', monospace; font-size: 14pt; }::selection { background: #b482ff; }</style><style>/* Preview Panel Styles */
+
+::-webkit-scrollbar {
+    width: 11px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+body {
+    padding: 10px;
+    padding-right: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    direction: auto;
+}
+
+p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th {
+    unicode-bidi: plaintext;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #333;
+}
+
+code {
+    color: #333333;
+    background: #f5eee2;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+pre {
+    color: #333333;
+    background: #f5eee2;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    line-height: 1.4;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+pre code.hljs {
+    background: inherit;
+    padding: 0;
+}
+
+blockquote {
+    border-left: 4px solid #ccc;
+    margin-left: 0;
+    padding-left: 16px;
+    color: #333333;
+}
+
+table {
+    color: #333333;
+    border-collapse: collapse;
+    margin: 12px auto;
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    table-layout: auto;
+}
+
+th, td {
+    border: 1px solid #cbcbcb;
+    padding: 6px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+td[align=left], th[align=left] { text-align: left; }
+td[align=center], th[align=center] { text-align: center; }
+td[align=right], th[align=right] { text-align: right; }
+
+th {
+    color: #ffffff;
+    background-color: #888888;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 75%;
+    display: inline;
+    margin: 12px 0;
+}
+
+img[width] {
+    max-width: none;
+}
+
+figure {
+    margin: 16px 0;
+    padding: 0;
+}
+
+figure img {
+    display: inline;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666666;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+a {
+    color: #0366d6;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+li p {
+    margin: 0;
+    display: inline;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+input[type=checkbox] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+li:has(> input[type=checkbox]) {
+    list-style-type: none;
+}
+
+mjx-container {
+    overflow: visible !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+mjx-container[display=true] {
+    display: block;
+    text-align: center;
+    margin: 1em 0 !important;
+}
+
+mjx-container svg {
+    overflow: visible;
+}
+
+@media print {
+    a[href^="http"]:not(.url-link)::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+}
+
+/* GitHub-style alerts / callouts (> [!NOTE] etc.) */
+.callout {
+    border-left: 4px solid #888;
+    padding: 8px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+.callout > p {
+    margin: 4px 0;
+}
+.callout-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.callout-note        { border-left-color: #0969da; }
+.callout-note .callout-title        { color: #0969da; }
+.callout-tip         { border-left-color: #1a7f37; }
+.callout-tip .callout-title         { color: #1a7f37; }
+.callout-important   { border-left-color: #8250df; }
+.callout-important .callout-title   { color: #8250df; }
+.callout-warning     { border-left-color: #9a6700; }
+.callout-warning .callout-title     { color: #9a6700; }
+.callout-caution     { border-left-color: #cf222e; }
+.callout-caution .callout-title     { color: #cf222e; }
+
+</style><style>img.emoji { height: 1.2em; width: 1.2em; vertical-align: -0.2em; margin: 0 0.05em; display: inline-block; }</style><script>function emojiFallback(img){var a=img.getAttribute('data-fallbacks')||'';var f=a.length?a.split('|'):[];if(f.length){img.src=f.shift();img.setAttribute('data-fallbacks',f.join('|'));}else{img.onerror=null;}}</script><style>img.kbd-symbol{margin:0;max-width:none;display:inline-block;vertical-align:baseline;background:transparent;}body.dark-mode img.kbd-symbol{filter:invert(1);}</style><script>MathJax = {  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },  svg: { fontCache: 'global' }};</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script><script>document.addEventListener('DOMContentLoaded', function(){});</script><style>/* Lightbox overlay for images and Mermaid diagrams */
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(240, 240, 240, 0.95);
+    z-index: 99999;
+    cursor: default;
+}
+@media (prefers-color-scheme: dark) {
+    .lightbox-overlay {
+        background: rgba(0, 0, 0, 0.9);
+    }
+}
+body.dark-mode .lightbox-overlay {
+    background: rgba(0, 0, 0, 0.9);
+}
+.lightbox-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.lightbox-toolbar {
+    position: fixed;
+    top: 10pt;
+    right: 10pt;
+    z-index: 100000;
+    display: flex;
+    gap: 8px;
+}
+.lightbox-toolbar button {
+    background: rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.2);
+    color: #333;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+.lightbox-toolbar button:hover {
+    background: rgba(0,0,0,0.2);
+}
+body.dark-mode .lightbox-toolbar button {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+}
+body.dark-mode .lightbox-toolbar button:hover {
+    background: rgba(255,255,255,0.3);
+}
+.lightbox-container {
+    overflow: auto;
+    width: calc(100vw - 20pt);
+    height: calc(100vh - 20pt);
+    margin: 10pt;
+    cursor: grab;
+}
+.lightbox-container.grabbing {
+    cursor: grabbing;
+}
+.lightbox-wrapper {
+    flex-shrink: 0;
+    min-width: min-content;
+    min-height: min-content;
+}
+.lightbox-wrapper img,
+.lightbox-wrapper svg {
+    display: block;
+    max-width: none;
+    max-height: none;
+}
+</style><script>/* Lightbox viewer for images and Mermaid diagrams.
+ * Activated by right-clicking on an image or mermaid diagram.
+ * Supports zoom in/out, scroll, and drag-to-pan.
+ */
+(function() {
+    'use strict';
+
+    var overlay, container, wrapper, toolbar, currentScale, isDragging, startX, startY, scrollLeftStart, scrollTopStart;
+    var naturalW, naturalH;
+    var MIN_SCALE = 0.1;
+    var MAX_SCALE = 5.0;
+    var SCALE_STEP = 0.25;
+    var WHEEL_STEP = 0.1;
+
+    function createOverlay() {
+        if (overlay) return;
+
+        overlay = document.createElement('div');
+        overlay.className = 'lightbox-overlay';
+
+        toolbar = document.createElement('div');
+        toolbar.className = 'lightbox-toolbar';
+
+        var zoomIn = document.createElement('button');
+        zoomIn.innerHTML = '+';
+        zoomIn.title = 'Zoom In';
+        zoomIn.onclick = function(e) { e.stopPropagation(); zoom(SCALE_STEP); };
+
+        var zoomOut = document.createElement('button');
+        zoomOut.innerHTML = '\u2212'; // minus sign
+        zoomOut.title = 'Zoom Out';
+        zoomOut.onclick = function(e) { e.stopPropagation(); zoom(-SCALE_STEP); };
+
+        var fitBtn = document.createElement('button');
+        fitBtn.innerHTML = '\u2922'; // fit/reset icon
+        fitBtn.title = 'Fit to Window';
+        fitBtn.onclick = function(e) { e.stopPropagation(); fitToWindow(); };
+
+        var closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '\u00d7'; // × close
+        closeBtn.title = 'Close';
+        closeBtn.onclick = function(e) { e.stopPropagation(); closeLightbox(); };
+
+        toolbar.appendChild(zoomIn);
+        toolbar.appendChild(zoomOut);
+        toolbar.appendChild(fitBtn);
+        toolbar.appendChild(closeBtn);
+
+        container = document.createElement('div');
+        container.className = 'lightbox-container';
+
+        wrapper = document.createElement('div');
+        wrapper.className = 'lightbox-wrapper';
+        container.appendChild(wrapper);
+
+        overlay.appendChild(toolbar);
+        overlay.appendChild(container);
+        document.body.appendChild(overlay);
+
+        // Close on click outside the content
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) closeLightbox();
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        // Mouse wheel zoom
+        container.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            var delta = e.deltaY < 0 ? WHEEL_STEP : -WHEEL_STEP;
+            zoom(delta);
+        }, { passive: false });
+
+        // Drag to pan
+        container.addEventListener('mousedown', function(e) {
+            if (e.button !== 0) return;
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            scrollLeftStart = container.scrollLeft;
+            scrollTopStart = container.scrollTop;
+            container.classList.add('grabbing');
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            var dx = e.clientX - startX;
+            var dy = e.clientY - startY;
+            container.scrollLeft = scrollLeftStart - dx;
+            container.scrollTop = scrollTopStart - dy;
+        });
+
+        document.addEventListener('mouseup', function() {
+            if (isDragging) {
+                isDragging = false;
+                container.classList.remove('grabbing');
+            }
+        });
+    }
+
+    function zoom(delta) {
+        var newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, currentScale + delta));
+        if (newScale === currentScale) return;
+
+        // Remember scroll center before zoom
+        var cx = (container.scrollLeft + container.clientWidth / 2) / (naturalW * currentScale);
+        var cy = (container.scrollTop + container.clientHeight / 2) / (naturalH * currentScale);
+
+        currentScale = newScale;
+        applyScale();
+
+        // Restore scroll center after zoom
+        container.scrollLeft = cx * naturalW * currentScale - container.clientWidth / 2;
+        container.scrollTop = cy * naturalH * currentScale - container.clientHeight / 2;
+    }
+
+    function applyScale() {
+        var w = Math.round(naturalW * currentScale);
+        var h = Math.round(naturalH * currentScale);
+        wrapper.style.width = w + 'px';
+        wrapper.style.height = h + 'px';
+        wrapper.style.minWidth = w + 'px';
+        wrapper.style.minHeight = h + 'px';
+        var content = wrapper.querySelector('img, svg');
+        if (content) {
+            content.style.width = w + 'px';
+            content.style.height = h + 'px';
+        }
+        // Center the wrapper when smaller than the container
+        var cw = container.clientWidth;
+        var ch = container.clientHeight;
+        var padX = Math.max(0, (cw - w) / 2);
+        var padY = Math.max(0, (ch - h) / 2);
+        wrapper.style.marginLeft = padX + 'px';
+        wrapper.style.marginRight = padX + 'px';
+        wrapper.style.marginTop = padY + 'px';
+        wrapper.style.marginBottom = padY + 'px';
+    }
+
+    function fitToWindow() {
+        var vw = container.clientWidth;
+        var vh = container.clientHeight;
+        currentScale = Math.min(vw / naturalW, vh / naturalH, MAX_SCALE);
+        applyScale();
+        // Center the content
+        container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
+        container.scrollTop = (container.scrollHeight - container.clientHeight) / 2;
+    }
+
+    function openLightbox(element) {
+        createOverlay();
+        wrapper.innerHTML = '';
+        currentScale = 1.0;
+
+        if (element.tagName === 'IMG') {
+            var img = document.createElement('img');
+            img.src = element.src;
+            img.alt = element.alt || '';
+            wrapper.appendChild(img);
+
+            var doFit = function() {
+                naturalW = img.naturalWidth || img.width;
+                naturalH = img.naturalHeight || img.height;
+                // Delay fitToWindow to next frame so container has layout dimensions
+                requestAnimationFrame(function() { fitToWindow(); });
+            };
+
+            overlay.classList.add('active');
+            if (img.complete && img.naturalWidth > 0) {
+                doFit();
+            } else {
+                img.onload = doFit;
+            }
+        } else if (element.tagName === 'svg' || (element.closest && element.closest('.mermaid'))) {
+            var svg = element.tagName === 'svg' ? element : element.closest('.mermaid').querySelector('svg');
+            if (!svg) return;
+            var clone = svg.cloneNode(true);
+            // Get the natural size from the SVG's rendered size in the document
+            var rect = svg.getBoundingClientRect();
+            naturalW = rect.width || 600;
+            naturalH = rect.height || 400;
+            // Also check viewBox for a better natural size
+            var vb = svg.getAttribute('viewBox');
+            if (vb) {
+                var parts = vb.split(/[\s,]+/);
+                if (parts.length === 4) {
+                    naturalW = parseFloat(parts[2]) || naturalW;
+                    naturalH = parseFloat(parts[3]) || naturalH;
+                }
+            }
+            clone.removeAttribute('style');
+            clone.style.width = '100%';
+            clone.style.height = '100%';
+            wrapper.appendChild(clone);
+            overlay.classList.add('active');
+            // Delay to let layout settle
+            setTimeout(function() { fitToWindow(); }, 50);
+        }
+    }
+
+    function closeLightbox() {
+        if (overlay) {
+            overlay.classList.remove('active');
+            wrapper.innerHTML = '';
+        }
+    }
+
+    // Intercept right-click on images and mermaid diagrams
+    document.addEventListener('contextmenu', function(e) {
+        var target = e.target;
+
+        // Check if right-clicking on an image (but not emoji)
+        if (target.tagName === 'IMG' && !target.classList.contains('emoji')) {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox(target);
+            return;
+        }
+
+        // Check if right-clicking on a mermaid SVG or element inside one
+        var mermaidEl = target.closest('.mermaid');
+        if (mermaidEl) {
+            var svg = mermaidEl.querySelector('svg');
+            if (svg) {
+                e.preventDefault();
+                e.stopPropagation();
+                openLightbox(svg);
+                return;
+            }
+        }
+
+        // Check if right-clicking directly on an SVG inside a mermaid div
+        if (target.tagName === 'svg' || target.closest('svg')) {
+            var parentMermaid = (target.tagName === 'svg' ? target : target.closest('svg')).closest('.mermaid');
+            if (parentMermaid) {
+                e.preventDefault();
+                e.stopPropagation();
+                openLightbox(target.tagName === 'svg' ? target : target.closest('svg'));
+                return;
+            }
+        }
+    }, true); // Use capture phase to fire before other contextmenu handlers
+})();
+</script></head><body dir="auto"><style>
+    @import url("styles.css");
+    @import url("styles2.css");
+    img {
+        height: 24px;
+        vertical-align: middle;
+    }
+    img[alt="macOS Logo"] {
+        filter: invert(1);
+    }
+</style>
+<header>
+<h1 id="how-to-set-the-path-variable-on-linux-macos-and-windows">How to Set the <code>PATH</code> Variable on Linux, macOS, and Windows</h1>
+<p>This guide shows how to set the <code>PATH</code> environment variable on each OS, including <strong>temporary</strong> (current terminal only) and <strong>permanent</strong> methods.</p>
+</header>
+<section>
+<h2 id="windows-logo-windows"><img src="images/Logos/windows_color.svg" alt="Windows Logo" /> Windows</h2>
+<h3 id="permanent-gui--recommended">Permanent (GUI – Recommended)</h3>
+<ol>
+<li>
+<p>Open the <strong>Start Menu</strong> and search for <strong>Environment Variables</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Edit the system environment variables</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Environment Variables…</strong>.</p>
+</li>
+<li>
+<p>Under <strong>User variables</strong> (preferred) or <strong>System variables</strong>:</p>
+<ul>
+<li>
+<p>Select <strong>Path</strong></p>
+</li>
+<li>
+<p>Click <strong>Edit</strong></p>
+</li>
+<li>
+<p>Click <strong>New</strong></p>
+</li>
+<li>
+<p>Add your directory (example): <code>C:\Program Files\MyApp\bin</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p>Click <strong>OK</strong> on all dialogs.</p>
+</li>
+<li>
+<p><strong>Restart terminals</strong> (important).</p>
+</li>
+</ol>
+<div class="callout callout-note"><p class="callout-title">Note</p><p><strong>User Path</strong> affects only your account. <strong>System Path</strong> affects all users and typically requires administrator privileges.</p>
+</div>
+<h3 id="temporary-current-terminal-only">Temporary (Current Terminal Only)</h3>
+<p>Command Prompt (<code>cmd.exe</code>):</p>
+<pre><code>set PATH=C:\MyApp\bin;%PATH%
+</code></pre>
+<p>PowerShell:</p>
+<pre><code>$env:PATH = &quot;C:\MyApp\bin;$env:PATH&quot;
+</code></pre>
+</section>
+<section>
+<h2 id="macos-logo-macos"><img src="images/Logos/apple.svg" alt="macOS Logo" /> macOS</h2>
+<h3 id="permanent-recommended--zsh-default">Permanent (Recommended – zsh default)</h3>
+<p>Edit your zsh config:</p>
+<pre><code>nano ~/.zshrc
+</code></pre>
+<p>Add this line:</p>
+<pre><code>export PATH=&quot;/usr/local/myapp/bin:$PATH&quot;
+</code></pre>
+<p>Apply immediately:</p>
+<pre><code>source ~/.zshrc
+</code></pre>
+<div class="callout callout-warning"><p class="callout-title">Warning</p><p><strong>GUI apps</strong> sometimes don’t read shell config files. If a GUI app can’t find your command, you may need to set PATH using <code>launchctl</code> and log out/in afterward:</p>
+<pre><code>launchctl setenv PATH &quot;/usr/local/myapp/bin:/usr/bin:/bin:/usr/sbin:/sbin&quot;
+</code></pre>
+</div>
+<h3 id="temporary">Temporary</h3>
+<pre><code>export PATH=&quot;/usr/local/myapp/bin:$PATH&quot;
+</code></pre>
+</section>
+<section>
+<h2 id="linux-logolinux-and-raspberry-pi-logo-raspberry-pi"><img src="images/Logos/linux_color.svg" alt="Linux Logo" />Linux and <img src="images/Logos/raspberry_pi_48.png" alt="Raspberry Pi Logo" /> Raspberry Pi</h2>
+<h3 id="permanent-user-level--recommended">Permanent (User-Level – Recommended)</h3>
+<p>Edit one of these files (depending on your shell/distro):</p>
+<pre><code>~/.bashrc
+~/.bash_profile
+~/.profile
+~/.zshrc
+</code></pre>
+<p>Add:</p>
+<pre><code>export PATH=&quot;$HOME/myapp/bin:$PATH&quot;
+</code></pre>
+<p>Apply:</p>
+<pre><code>source ~/.bashrc
+</code></pre>
+<h3 id="permanent-system-wide">Permanent (System-Wide)</h3>
+<p>Edit one of these (requires sudo):</p>
+<pre><code>sudo nano /etc/profile
+</code></pre>
+<p>or</p>
+<pre><code>sudo nano /etc/environment
+</code></pre>
+<p>Example (in <code>/etc/environment</code>):</p>
+<pre><code>PATH=&quot;/usr/local/myapp/bin:/usr/bin:/bin&quot;
+</code></pre>
+<div class="callout callout-note"><p class="callout-title">Note</p><p>System-wide changes often require a logout/login (or reboot) to fully apply.</p>
+</div>
+<h3 id="temporary-1">Temporary</h3>
+<pre><code>export PATH=&quot;$HOME/myapp/bin:$PATH&quot;
+</code></pre>
+<hr />
+<h2 id="verify-your-path">Verify Your PATH</h2>
+<p>macOS / Linux:</p>
+<pre><code>echo $PATH
+which mycommand
+</code></pre>
+<p>Windows:</p>
+<pre><code>where mycommand
+</code></pre>
+</section>
+<section>
+<h2 id="common-mistakes">Common Mistakes</h2>
+<ul>
+<li>
+<p>Overwriting <code>PATH</code> instead of prepending/appending to it</p>
+</li>
+<li>
+<p>Forgetting to restart the terminal (or log out/in)</p>
+</li>
+<li>
+<p>Editing the wrong shell config file (<code>.bashrc</code> vs <code>.profile</code> vs <code>.zshrc</code>)</p>
+</li>
+<li>
+<p>On macOS/Linux, GUI apps not inheriting your shell’s <code>PATH</code></p>
+</li>
+</ul>
+<h2 id="best-practice-summary">Best Practice Summary</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>Best Permanent Method</th>
+<th>Temporary Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>User Environment Variables (Path)</td>
+<td><code>set PATH=...;%PATH%</code> or <code>$env:PATH=...</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/.zshrc</code></td>
+<td><code>export PATH=&quot;...:$PATH&quot;</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.bashrc</code> or <code>~/.profile</code></td>
+<td><code>export PATH=&quot;...:$PATH&quot;</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<footer>
+<div id="footer-links"></div>
+<!--#include virtual="footer_links.html" -->
+<!--#include virtual="social_links.html" -->
+<!--#include virtual="donate_links.html" -->
+<p>©2025 <a href="http://www.lesh.cloud/">Richard Lesh</a>. All rights reserved.</p>
+</footer>
+</body></html>

@@ -1,124 +1,204 @@
 :root {
-  --bg: #0b1280;
-  --panel: #101a2e;
-  --text: #e7eefc;
-  --muted: #b7c7ea;
-  --accent: #68a6ff;
-  --accent2: #dddd00;
-  --border: rgba(255,255,255,0.10);
-  --code_bg: #0000cc;
-  --listing: #0000cc;
+	--bg: #0b1280;
+	--panel: #101a2e;
+	--text: #ccf;
+	--muted: #ccf;
+	--accent: #6af;
+	--accent2: #d00;
+	--border: rgba(255, 255, 255, .8);
+	--code_bg: #0000cc;
+	--listing: #0000cc;
 }
+
 body {
-  margin: 0;
-  font-family: "DejaVu Sans", Helvetica, sans-serif;
-  background: radial-gradient(1200px 800px at 15% 0%, rgba(255,255,255,0.25), transparent 100%),
-			  radial-gradient(1200px 800px at 50% 50%, rgba(255,255,255,0.25), transparent 100%),
-			  radial-gradient(1200px 800px at 100% 100%, rgba(255,255,255,0.25), transparent 100%),
-			  var(--bg);
-  color: var(--text);
-  line-height: 1.55;
+	font-family: "DejaVu Sans", Helvetica, sans-serif;
+	background: radial-gradient(1200px 800px at 15% 0%, rgba(255, 255, 255, 0.25), transparent 100%),
+		radial-gradient(1200px 800px at 50% 50%, rgba(255, 255, 255, 0.25), transparent 100%),
+		radial-gradient(1200px 800px at 100% 100%, rgba(255, 255, 255, 0.25), transparent 100%),
+		var(--bg) !important;
+	color: var(--text) !important;
+	line-height: 1.55;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px;
 }
+
 .wrap {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 32px 18px 64px;
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 32px 18px 64px;
 }
-h1,h2,h3,h4,h5,h6 {
-  font-family: "DejaVu Sans", Helvetica, sans-serif;
-  color: var(--text);
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "DejaVu Sans", Helvetica, sans-serif;
+	color: var(--text) !important;
 }
-h1 { margin: 8px 0; font-size: 1.9rem; letter-spacing: 0.2px; }
-h2 { margin: 10px 0; font-size: 1.25rem; }
+
+h1 {
+	margin: 10px 0;
+	font-size: 1.9rem;
+	letter-spacing: 0.2px;
+}
+
+h2 {
+	margin: 10px 0;
+	font-size: 1.5rem;
+}
+
+h3 {
+	margin: 10px 0;
+	font-size: 1.2rem;
+}
+
 section {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 22px;
-  margin: 14px 0;
+	background-color: rgba(255, 255, 255, 0.03);
+	border: 1px solid var(--border) !important;
+	border-radius: 18px;
+	padding: 18px 22px;
+	margin: 14px 0;
 }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-ul { margin: 8px 0 0 18px; }
-li { margin: 6px 0; }
+
+a {
+	color: var(--accent) !important;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+ul {
+	margin: 8px 0 0 18px;
+}
+
+li {
+	margin: 6px 0;
+}
+
 .note::before {
 	content: "Note: ";
 	font-weight: bold;
-}	
-.note {
-  background: rgba(255,255,255,0.04);
-  border-left: 4px solid var(--accent);
-  padding: 12px 14px;
-  border-radius: 12px;
-  color: var(--muted);
-  margin-top: 10px;
 }
+
+.note {
+	background-color: rgba(255, 255, 255, 0.04);
+	border-left: 4px solid var(--accent2) !important;
+	padding: 12px 14px;
+	border-radius: 12px;
+	color: var(--muted) !important;
+	margin-top: 10px;
+}
+
 .warn::before {
 	content: "Warning: ";
 	font-weight: bold;
-}	
+}
+
 .warn {
-  background: rgba(255,255,255,0.04);
-  border-left: 4px solid var(--accent2);
-  padding: 12px 14px;
-  border-radius: 12px;
-  color: var(--muted);
-  margin-top: 10px;
+	background-color: rgba(255, 255, 255, 0.04);
+	border-left: 4px solid var(--accent2) !important;
+	padding: 12px 14px;
+	border-radius: 12px;
+	color: var(--muted) !important;
+	margin-top: 10px;
 }
-code, .code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  color: var(--text);
-  background: var(--code_bg);
-  padding: 0.15em 0.35em;
+
+code,
+.code {
+	font-family: "JetBrains Mono NL", "Times New Roman", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+	color: var(--text) !important;
+	background-color: var(--code_bg) !important;
 }
-pre { 
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  color: var(--bg);
-  background: var(--text);
-  padding: 12px 14px; 
-  overflow-x: auto; 
+
+pre {
+    background-color: var(--text) !important;
 }
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; vertical-align: top; }
-th { background: var(--accent); text-align: left; }
-td code { background: inherit; }
-tr:nth-child(even) { background-color: var(--border); }
-ul, ol { margin-top: 0.25rem; }
+
+pre > code {
+	color: var(--bg) !important;
+	background-color: var(--text) !important;
+	overflow-x: auto;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 1rem 0;
+}
+
+th,
+td {
+	border: 1px solid #fff;
+	padding: 0.5rem 0.75rem;
+	vertical-align: top;
+}
+
+th {
+	background-color: var(--accent) !important;
+	text-align: left;
+}
+
+td code {
+	background-color: inherit;
+}
+
+tr:nth-child(even) {
+    background-color: var(--border) !important;
+}
+
+tr:nth-child(odd) {
+    background-color: #fff !important;
+}
+
+ul,
+ol {
+	margin-top: 0.25rem;
+}
 
 header {
-  background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px 22px 16px;
-  margin-bottom: 18px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+	border: 1px solid var(--border) !important;
+	border-radius: 18px;
+	padding: 22px 22px 16px;
+	margin-bottom: 18px;
 }
+
 footer {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-top: 18px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  text-align: center;
+	color: var(--muted) !important;
+	font-size: 0.95rem;
+	margin-top: 18px;
+	padding-top: 10px;
+	border-top: 1px solid var(--border) !important;
+	text-align: center;
 }
+
 .icon {
-  height: 16px;
-  filter: invert(1);
+	height: 16px;
+	filter: invert(1);
 }
+
 .logo {
-  height: 24px;
-  vertical-align: middle;
+	height: 24px;
+	vertical-align: middle;
 }
+
 .grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  margin-top: 8px;
+	display: grid;
+	gap: 14px;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	margin-top: 8px;
 }
 
 .listing {
-	color: var(--listing);
+    color: var(--listing) !important;
 }
 
-figcaption, summary {
-	color: white;
+figcaption,
+summary {
+	color: var(--text) !important;
 }

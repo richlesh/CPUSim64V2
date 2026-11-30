@@ -1,0 +1,460 @@
+<!DOCTYPE html><html><head><title>Directive_Reference.md</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><style>body { font-family: 'Calibri', sans-serif; font-size: 16pt; }code, pre { font-family: 'JetBrains Mono NL', monospace; font-size: 14pt; }::selection { background: #b482ff; }</style><style>/* Preview Panel Styles */
+
+::-webkit-scrollbar {
+    width: 11px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+body {
+    padding: 10px;
+    padding-right: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    direction: auto;
+}
+
+p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th {
+    unicode-bidi: plaintext;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #333;
+}
+
+code {
+    color: #333333;
+    background: #f5eee2;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+pre {
+    color: #333333;
+    background: #f5eee2;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    line-height: 1.4;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+pre code.hljs {
+    background: inherit;
+    padding: 0;
+}
+
+blockquote {
+    border-left: 4px solid #ccc;
+    margin-left: 0;
+    padding-left: 16px;
+    color: #333333;
+}
+
+table {
+    color: #333333;
+    border-collapse: collapse;
+    margin: 12px auto;
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    table-layout: auto;
+}
+
+th, td {
+    border: 1px solid #cbcbcb;
+    padding: 6px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+td[align=left], th[align=left] { text-align: left; }
+td[align=center], th[align=center] { text-align: center; }
+td[align=right], th[align=right] { text-align: right; }
+
+th {
+    color: #ffffff;
+    background-color: #888888;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 75%;
+    display: inline;
+    margin: 12px 0;
+}
+
+img[width] {
+    max-width: none;
+}
+
+figure {
+    margin: 16px 0;
+    padding: 0;
+}
+
+figure img {
+    display: inline;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666666;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+a {
+    color: #0366d6;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+li p {
+    margin: 0;
+    display: inline;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+input[type=checkbox] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+li:has(> input[type=checkbox]) {
+    list-style-type: none;
+}
+
+mjx-container {
+    overflow: visible !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+mjx-container[display=true] {
+    display: block;
+    text-align: center;
+    margin: 1em 0 !important;
+}
+
+mjx-container svg {
+    overflow: visible;
+}
+
+@media print {
+    a[href^="http"]:not(.url-link)::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+}
+
+/* GitHub-style alerts / callouts (> [!NOTE] etc.) */
+.callout {
+    border-left: 4px solid #888;
+    padding: 8px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+.callout > p {
+    margin: 4px 0;
+}
+.callout-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.callout-note        { border-left-color: #0969da; }
+.callout-note .callout-title        { color: #0969da; }
+.callout-tip         { border-left-color: #1a7f37; }
+.callout-tip .callout-title         { color: #1a7f37; }
+.callout-important   { border-left-color: #8250df; }
+.callout-important .callout-title   { color: #8250df; }
+.callout-warning     { border-left-color: #9a6700; }
+.callout-warning .callout-title     { color: #9a6700; }
+.callout-caution     { border-left-color: #cf222e; }
+.callout-caution .callout-title     { color: #cf222e; }
+
+</style><style>img.emoji { height: 1.2em; width: 1.2em; vertical-align: -0.2em; margin: 0 0.05em; display: inline-block; }</style><script>function emojiFallback(img){var a=img.getAttribute('data-fallbacks')||'';var f=a.length?a.split('|'):[];if(f.length){img.src=f.shift();img.setAttribute('data-fallbacks',f.join('|'));}else{img.onerror=null;}}</script><style>img.kbd-symbol{margin:0;max-width:none;display:inline-block;vertical-align:baseline;background:transparent;}body.dark-mode img.kbd-symbol{filter:invert(1);}</style><script>MathJax = {  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },  svg: { fontCache: 'global' }};</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script><script>document.addEventListener('DOMContentLoaded', function(){});</script></head><body dir="auto"><style>
+    @import url("styles.css");
+    @import url("styles2.css");
+    img {background-color: #ddf;}
+</style>
+<header>
+<h1 id="cpusim64-directives">CPUSim64 Directives</h1>
+<p>The CPUSim64 has two types of directives: Preprocessor directives and Assembler directives.</p>
+<p>Preprocessor directives are instructions to the preprocessor. They tell the preprocessor how to modify your source <code>.asm</code> source file. The output of the preprocessor is pure CPUSim64 assembler code.</p>
+<p>Assembler directives are instructions to the Assembler. They consist mainly of directives to allocate scopes or data.</p>
+<p>Normally the <code>assemble.sh</code>, <code>run.sh</code> and <code>debug.sh</code> scripts will run the preprocessor before passing the output on to the assembler. Sometimes it is helpful to see how the preprocessor modified your code when there are errors. You can run just the preprocessor by using the <code>preprocess.sh</code> script. It will create a <code>.pp.asm</code> file that contains the output of just the preprocessor.</p>
+</header>
+<h2 id="preprocessor-directives">Preprocessor Directives</h2>
+<p>Preprocessor directives always start with a pound sign (<code>#</code>). They are written by themselves on a line. Some directives have a begin and and end directive that must be used in pairs.</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Operands</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#include</td>
+<td>&lt;systemfile.def&gt;<br>&quot;localfile.asm&quot;</td>
+<td>Includes the contents of a system file or a file in the current directory.</td>
+</tr>
+<tr>
+<td>#define</td>
+<td>IDENT literal</td>
+<td>Defines the substitution symbol IDENT as a synonym for the literal value.</td>
+</tr>
+<tr>
+<td>#undef</td>
+<td>IDENT</td>
+<td>Undefines the substitution symbol IDENT.</td>
+</tr>
+<tr>
+<td>#def_func<br>#end_func</td>
+<td>FUNC_IDENT(params)<br>none</td>
+<td>Defines a stack-based function. Params are a comma-separated list of formal argument identifiers. Since the args are on the stack they must be loaded into registers using the <code>load</code> instruction to be useful.</td>
+</tr>
+<tr>
+<td>#call</td>
+<td>FUNC_IDENT(args)</td>
+<td>Calls a stack-based function. The args are a comma separated list of values that will be passed on the stack matching the formal parameters defined for the function.</td>
+</tr>
+<tr>
+<td>#def_macro<br>#end_macro</td>
+<td>MACRO_IDENT(params)<br>none</td>
+<td>Defines a substitution macro. Params are a comma-separated list of placeholder names. Inside the body of the macro, parameters are represented using the special placeholder symbol <code>${param}</code>, where param is the name of the parameter to substitute.</td>
+</tr>
+<tr>
+<td>#macro</td>
+<td>MACRO_IDENT(args)</td>
+<td>Instantiates a substitution of the macro. The args are a comma separated list of symbols that will be substituted into the macro matching the formal parameters defined for the macro.</td>
+</tr>
+<tr>
+<td>#global</td>
+<td>label: .dc? ...</td>
+<td>Defines global read/write variables in the __DATA__ section of the program. Accessing the variables is done with <code>load</code>/<code>store</code> instructions.</td>
+</tr>
+<tr>
+<td>#export</td>
+<td>name, ... | *</td>
+<td>Makes labels of this file visible to other modules when it is assembled as a relocatable module (<code>assemble.sh -r</code>); <code>*</code> exports every label except generated ones. Ignored in normal assembly.</td>
+</tr>
+<tr>
+<td>#extern</td>
+<td>name, ...</td>
+<td>Declares labels that are defined (and exported) by other modules, for relocatable modules (<code>assemble.sh -r</code>). Not needed for labels of an <code>#include</code>d <code>.asm</code> file, which are declared automatically. Ignored in normal assembly.</td>
+</tr>
+<tr>
+<td>#svar</td>
+<td>ident_list</td>
+<td>Defines stack variables for the function. The ident_list is a comma-separated list of variable names to be created. Must be the first directive following the beginning of a <code>#def_func</code> directive. Accessing the variables is done with <code>load</code>/<code>store</code> instructions.</td>
+</tr>
+<tr>
+<td>#var</td>
+<td>ident_list</td>
+<td>Defines integer register variables for the function. The ident_list is a comma-separated list of variable names to be created. Must follow the <code>#svar</code> directive if present. Accessing the variables is done with the <code>move</code> instruction.</td>
+</tr>
+<tr>
+<td>#fvar</td>
+<td>ident_list</td>
+<td>Defines floating point register variables for the function. The ident_list is a comma-separated list of variable names to be created. Must follow the <code>#var</code> directive if present. Accessing the variables is done with the <code>move</code> instruction.</td>
+</tr>
+<tr>
+<td>#return</td>
+<td>op</td>
+<td>Moves the operand into register r0 and then returns. Causes all <code>#svar</code>, <code>#var</code> and <code>#fvar</code> variables to be deallocated.</td>
+</tr>
+<tr>
+<td>#freturn</td>
+<td>op</td>
+<td>Moves the operand into register f0 and then returns. Causes all <code>#svar</code>, <code>#var</code> and <code>#fvar</code> variables to be deallocated.</td>
+</tr>
+<tr>
+<td>#if<br>#else_if<br>#else<br>#end_if</td>
+<td>IDENT cmpOp IDENT/literal<br>IDENT cmpOp IDENT/literal<br>none<br>none</td>
+<td>Causes conditional inclusion of code lines. IDENT must be a symbol defined by a <code>#define</code> directive. The valid comparison operaters are <code>==</code>, <code>!=</code>, <code>&lt;=</code>, <code>=&gt;</code>, <code>&lt;</code>, and <code>&gt;</code>. If just an IDENT is supplied instead of an expression, the &quot;truthiness&quot; of the identifier is evaluated. O is false, everything else is true.</td>
+</tr>
+<tr>
+<td>#ifdef<br>#else<br>#end_if</td>
+<td>IDENT<br>none<br>none</td>
+<td>Causes conditional inclusion of code lines. IDENT must be a symbol defined by a <code>#define</code> directive. If the identifier is defined (doesn't matter what it is defined as) then the code will be included. If the identifier is not defined the optional else block code will be included.</td>
+</tr>
+<tr>
+<td>#ifndef<br>#else<br>#end_if</td>
+<td>IDENT<br>none<br>none</td>
+<td>Causes conditional inclusion of code lines. IDENT must be a symbol defined by a <code>#define</code> directive. If the identifier is not defined then the code will be included. If the identifier is defined (doesn't matter what it is defined as) the optional else block code will be included.</td>
+</tr>
+<tr>
+<td>#for<br>#end_for</td>
+<td>inital IDENT cmpOp IDENT/literal increment<br>none</td>
+<td>Generates assembler code for a <code>for</code> loop. The initial value is specified by initial. The loop variable is identified by IDENT. The valid comparison operaters are <code>==</code>, <code>!=</code>, <code>&lt;=</code>, <code>=&gt;</code>, <code>&lt;</code>, and <code>&gt;</code>. The final value, increment, is the amount to add to the loop variable each loop.</td>
+</tr>
+<tr>
+<td>#while<br>#end_while</td>
+<td>IDENT cmpOp IDENT/literal<br>none</td>
+<td>Generates assembler code for a <code>while</code> loop. The loop variable is identified by IDENT. The valid comparison operaters are <code>==</code>, <code>!=</code>, <code>&lt;=</code>, <code>=&gt;</code>, <code>&lt;</code>, and <code>&gt;</code>. The loop condition is evaluated at the beginning of the loop.</td>
+</tr>
+<tr>
+<td>#do_while<br>#end_do_while</td>
+<td>none<br>IDENT cmpOp IDENT/literal</td>
+<td>Generates assembler code for a <code>do/while</code> loop. The loop variable is identified by IDENT. The valid comparison operaters are <code>==</code>, <code>!=</code>, <code>&lt;=</code>, <code>=&gt;</code>, <code>&lt;</code>, and <code>&gt;</code>. The loop condition is evaluated at the end of the loop.</td>
+</tr>
+<tr>
+<td>#break</td>
+<td>none</td>
+<td>Breaks out of the innermost loop. Works within #for, #while and #do_while loops.</td>
+</tr>
+<tr>
+<td>#continue</td>
+<td>none</td>
+<td>Continues to the next iteration of the innermost loop. Works within <code>for</code>, <code>while</code> and <code>do_while</code> loops.</td>
+</tr>
+<tr>
+<td>#if_cond<br>#else_if_cond<br>#else_cond<br>#end_cond</td>
+<td>IDENT cmpOp IDENT/literal<br>IDENT cmpOp IDENT/literalnonenone</td>
+<td>Generates assembler code for an <code>if/else</code> construct.</td>
+</tr>
+<tr>
+<td>#if_cond_sr<br>#else_cond<br>#end_cond</td>
+<td>z|nz|n|p|nn|np|pe|po|o|no</td>
+<td>Generates assembler code for an <code>if/else</code> construct based on the conditions in the status register (SR)</td>
+</tr>
+<tr>
+<td>#sync<br>#end_sync</td>
+<td>IDENT<br>IDENT[OFFSET]</td>
+<td>Acquires a lock on the mutex at IDENT (or IDENT[OFFSET]) and releases it at the end of the block. Need to declare the mutex with<br><code>#macro DEFINE_MUTEX(IDENT)</code><br>and initialize it with<br><code>#call initializeMutex(IDENT)</code><br>Include <code>thread.asm</code> to get access to these macros/functions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assembler-directives">Assembler Directives</h2>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Operands</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.org</td>
+<td>literal</td>
+<td>Sets the location in memory for the next instruction.</td>
+</tr>
+<tr>
+<td>.line</td>
+<td>«filename», linenum</td>
+<td>Resets the source filename and line number</td>
+</tr>
+<tr>
+<td>.line_begin<br>.line_end</td>
+<td>«filename», linenum<br>none</td>
+<td>Resets the source filename and line number for the enclosed statements.</td>
+</tr>
+<tr>
+<td>.source<br>.source_end</td>
+<td>&quot;filename&quot;, linenum<br>none</td>
+<td>For compilers: the instructions that follow come from line <em>linenum</em> of the source file <em>filename</em> (for example a <code>.c</code> or <code>.mms</code> file), until the next <code>.source</code> or a <code>.source_end</code>. A relative <em>filename</em> is relative to the <code>.asm</code> file that contains the directive. The assembler writes these lines into the <code>.srcmap</code> file (with the file's absolute path), so the debugger shows the compiler's source lines instead of the generated assembly. Error messages still report the assembly lines. After <code>.source_end</code> the instructions map to their assembly lines again.</td>
+</tr>
+<tr>
+<td>.block_begin<br>.block_end</td>
+<td>IDENT<br>none</td>
+<td>Creates a new scope for line labels. Label names beginning with a dollar sign (<code>$</code>) will be relative to the enclosing scope.</td>
+</tr>
+<tr>
+<td>.dci</td>
+<td>int_literal</td>
+<td>Stores the specified integer in the next word of the assembled code.</td>
+</tr>
+<tr>
+<td>.dcf</td>
+<td>float_literal</td>
+<td>Stores the specified floating point value in the next word of the assembled code.</td>
+</tr>
+<tr>
+<td>.dca</td>
+<td>count</td>
+<td>Causes count + 1 words to be allocated at this point in the code. Contents are undefined. The first word will contain the word count.</td>
+</tr>
+<tr>
+<td>.dcb</td>
+<td>byte_list</td>
+<td>Causes the bytes specified by the comma separated byte_list to be allocated at this point in the code. Bytes will be packed 8 to a word (big-endian). The first word will contain the byte count (not the word count).</td>
+</tr>
+<tr>
+<td>.dcs</td>
+<td>string_literal</td>
+<td>Causes the string specified to be allocated at this point in the code. String is encoded in UTF-8 and will be packed 8 to a word (big-endian). The first word will contain the UTF-8 byte count.</td>
+</tr>
+<tr>
+<td>.dcw</td>
+<td>int_list<br>float_list<br>char_list<br>string_literal</td>
+<td>Causes the words specified by the comma separated list to be allocated at this point in the code. Initializers are placed one per word. The first word will contain the word count.</td>
+</tr>
+</tbody>
+</table>
+<p>Literals may be a decimal integer, hexadecimal integer, floating point literal, character literal or string literal.</p>
+<h4 id="examples">Examples</h4>
+<ul>
+<li>
+<p>Decimal Integer: <code>326</code>, <code>-123</code></p>
+</li>
+<li>
+<p>Hexadecimal Integer: <code>0x1a2b</code>, <code>-0X1234</code></p>
+</li>
+<li>
+<p>Floating Point: <code>3.</code>, <code>-0.123</code>, <code>3.1415e10</code>, <code>4.567E-2</code></p>
+</li>
+<li>
+<p>Character Literal: <code>'A'</code>, <code>'4'</code>, <code>'\t'</code>, <code>'\u{ab}'</code></p>
+</li>
+<li>
+<p>String Literal: <code>&quot;Héllø, World!&quot;</code>, <code>&quot;C-style escapes \t \n&quot;</code>, <code>&quot;Unicode escapes \u{00ab} \u{1234}, \u{134F}&quot;</code></p>
+</li>
+</ul>
+<p>Unicode escapes are Unicode codepoints. They may be one to six hexadecimal digits.</p>
+<footer>
+<div id="footer-links"></div>
+<!--#include virtual="footer_links.html" -->
+<!--#include virtual="social_links.html" -->
+<!--#include virtual="donate_links.html" -->
+<p>©2022-2026 <a href="http://www.lesh.cloud/">Richard Lesh</a>. All rights reserved.</p>
+</footer>
+</body></html>

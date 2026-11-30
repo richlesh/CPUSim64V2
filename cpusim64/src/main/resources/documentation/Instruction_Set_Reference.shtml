@@ -1,0 +1,1349 @@
+<!DOCTYPE html><html><head><title>Instruction_Set_Reference.md</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><style>body { font-family: 'Calibri', sans-serif; font-size: 16pt; }code, pre { font-family: 'JetBrains Mono NL', monospace; font-size: 14pt; }::selection { background: #b482ff; }</style><style>/* Preview Panel Styles */
+
+::-webkit-scrollbar {
+    width: 11px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c0c0c0;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0;
+}
+
+body {
+    padding: 10px;
+    padding-right: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    direction: auto;
+}
+
+p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th {
+    unicode-bidi: plaintext;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #333;
+}
+
+code {
+    color: #333333;
+    background: #f5eee2;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+pre {
+    color: #333333;
+    background: #f5eee2;
+    padding: 10px;
+    border-radius: 5px;
+    overflow-x: auto;
+    line-height: 1.4;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+pre code.hljs {
+    background: inherit;
+    padding: 0;
+}
+
+blockquote {
+    border-left: 4px solid #ccc;
+    margin-left: 0;
+    padding-left: 16px;
+    color: #333333;
+}
+
+table {
+    color: #333333;
+    border-collapse: collapse;
+    margin: 12px auto;
+    display: table;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    table-layout: auto;
+}
+
+th, td {
+    border: 1px solid #cbcbcb;
+    padding: 6px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+td[align=left], th[align=left] { text-align: left; }
+td[align=center], th[align=center] { text-align: center; }
+td[align=right], th[align=right] { text-align: right; }
+
+th {
+    color: #ffffff;
+    background-color: #888888;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+img {
+    max-width: 75%;
+    display: inline;
+    margin: 12px 0;
+}
+
+img[width] {
+    max-width: none;
+}
+
+figure {
+    margin: 16px 0;
+    padding: 0;
+}
+
+figure img {
+    display: inline;
+}
+
+figcaption {
+    font-style: italic;
+    color: #666666;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+a {
+    color: #0366d6;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+li p {
+    margin: 0;
+    display: inline;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+input[type=checkbox] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+li:has(> input[type=checkbox]) {
+    list-style-type: none;
+}
+
+mjx-container {
+    overflow: visible !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+mjx-container[display=true] {
+    display: block;
+    text-align: center;
+    margin: 1em 0 !important;
+}
+
+mjx-container svg {
+    overflow: visible;
+}
+
+@media print {
+    a[href^="http"]:not(.url-link)::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+}
+
+/* GitHub-style alerts / callouts (> [!NOTE] etc.) */
+.callout {
+    border-left: 4px solid #888;
+    padding: 8px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+}
+.callout > p {
+    margin: 4px 0;
+}
+.callout-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.callout-note        { border-left-color: #0969da; }
+.callout-note .callout-title        { color: #0969da; }
+.callout-tip         { border-left-color: #1a7f37; }
+.callout-tip .callout-title         { color: #1a7f37; }
+.callout-important   { border-left-color: #8250df; }
+.callout-important .callout-title   { color: #8250df; }
+.callout-warning     { border-left-color: #9a6700; }
+.callout-warning .callout-title     { color: #9a6700; }
+.callout-caution     { border-left-color: #cf222e; }
+.callout-caution .callout-title     { color: #cf222e; }
+
+</style><style>img.emoji { height: 1.2em; width: 1.2em; vertical-align: -0.2em; margin: 0 0.05em; display: inline-block; }</style><script>function emojiFallback(img){var a=img.getAttribute('data-fallbacks')||'';var f=a.length?a.split('|'):[];if(f.length){img.src=f.shift();img.setAttribute('data-fallbacks',f.join('|'));}else{img.onerror=null;}}</script><style>img.kbd-symbol{margin:0;max-width:none;display:inline-block;vertical-align:baseline;background:transparent;}body.dark-mode img.kbd-symbol{filter:invert(1);}</style><script>document.addEventListener('DOMContentLoaded', function(){});</script></head><body dir="auto"><style>
+    @import url("styles.css");
+    @import url("styles2.css");
+    img {background-color: #ddf;}
+</style>
+<header>
+<h1 id="cpusim64-instruction-set">CPUSim64 Instruction Set</h1>
+<p>The CPUSim64 instruction set has 32 instructions that operate on the 29 general purpose integer registers, 32 floating point registers, stack frame pointer, stack pointer, program counter and status register. Each instruction can have multiple numbers and types of operands as described in this document.</p>
+</header>
+<p>In the Operation columns below the description of the operation will use the operands in the same order that they appear in the Operands column. The <code>&lt;-</code> or <code>-&gt;</code> symbols show the direction of data movement. For all but the <code>STORE</code> and <code>STB</code> instructions the direction is into the first argument. If a register is listed such as <code>A</code> it means that the value in the register is used. If a register is listed in square brackets such as <code>[A]</code> it means that the value of <code>A</code> is taken as an address and the contents in that address are used. This is known as a memory reference. You will only see this in the Register Load/Store Instructions.</p>
+<p>Because some instructions operate on integer registers or floating point registers and because some instructions support integer literals of differing sizes, the following table lists the symbols used in the Operands and Operation columns</p>
+<p><strong>Register Reference Symbols</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>Integer in r0-r28</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Address in r0-r28, SF, SP or PC</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Float in f0-f31</td>
+</tr>
+<tr>
+<td>X</td>
+<td>R or F</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>A or F</td>
+</tr>
+<tr>
+<td>O</td>
+<td>R or C</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>A, F or C</td>
+</tr>
+<tr>
+<td>SF</td>
+<td>Stack Frame</td>
+</tr>
+<tr>
+<td>SP</td>
+<td>Stack Pointer</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>Program Counter</td>
+</tr>
+<tr>
+<td>SR</td>
+<td>Status Register (PZSO)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Integer Literal Symbols</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z</td>
+<td>4-bit condition code used for JUMP<br>or CALL or port number 0-255 for IN and OUT</td>
+</tr>
+<tr>
+<td>B</td>
+<td>8-bit signed integer</td>
+</tr>
+<tr>
+<td>C0</td>
+<td>12-bit signed integer</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>56-bit signed integer</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>42-bit signed integer</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>28-bit signed integer</td>
+</tr>
+<tr>
+<td>K</td>
+<td>64-bit signed integer</td>
+</tr>
+<tr>
+<td>E</td>
+<td>64-bit IEEE float</td>
+</tr>
+<tr>
+<td>P</td>
+<td>64-bit Absolute unsigned address</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Condition Codes (Status Register)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Value</th>
+<th>Description</th>
+<th>Other Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>u</td>
+<td>0</td>
+<td>Unconditional</td>
+<td>Any result</td>
+</tr>
+<tr>
+<td>z or eq</td>
+<td>1</td>
+<td>Zero</td>
+<td>Compare equivalent</td>
+</tr>
+<tr>
+<td>nz or ne</td>
+<td>2</td>
+<td>Not zero</td>
+<td>Compare not equivalent</td>
+</tr>
+<tr>
+<td>n or lt</td>
+<td>3</td>
+<td>Negative</td>
+<td>Compare less than</td>
+</tr>
+<tr>
+<td>p or gt</td>
+<td>4</td>
+<td>Positive</td>
+<td>Compare greater than</td>
+</tr>
+<tr>
+<td>nn or ge</td>
+<td>5</td>
+<td>Not negative</td>
+<td>Compare greater or equal</td>
+</tr>
+<tr>
+<td>np or le</td>
+<td>6</td>
+<td>Not positive</td>
+<td>Compare less or equal</td>
+</tr>
+<tr>
+<td>o or inf</td>
+<td>7</td>
+<td>Overflow</td>
+<td>Infinite</td>
+</tr>
+<tr>
+<td>no or ninf</td>
+<td>8</td>
+<td>No overflow</td>
+<td>Finite</td>
+</tr>
+<tr>
+<td>pe</td>
+<td>9</td>
+<td>Parity even</td>
+<td>None</td>
+</tr>
+<tr>
+<td>po</td>
+<td>10</td>
+<td>Parity odd</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h3 id="no-opdebug">No-op/Debug</h3>
+<p>Does nothing but take up a CPU cycle. If debugging is turn on for the virtual CPU, then debugging information is printed.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>NOP</td>
+<td>N</td>
+<td>Does nothing</td>
+</tr>
+<tr>
+<td>0</td>
+<td>DEBUG</td>
+<td>Y<br>YY<br>YYY<br>YYYY</td>
+<td>Prints contents of 1-4 registers if debugging is enabled.</td>
+</tr>
+<tr>
+<td>0</td>
+<td>DEBUG</td>
+<td>SR</td>
+<td>Prints contents of the status register if debugging is enabled.</td>
+</tr>
+<tr>
+<td>0</td>
+<td>DEBUG</td>
+<td>AC<br>CC</td>
+<td>Dump memory from starting address for number of words (walk heap if operand 2 is neg)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="register-loadstore-instructions">Register Load/Store Instructions</h2>
+<h3 id="clear">Clear</h3>
+<p>Used to move zero into registers.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CLEAR</td>
+<td>N<br>X<br>XX<br>XXX<br>XXXX</td>
+<td>Clear all registers or 1-4 specific registers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="move-register-to-register">Move (Register-to-Register)</h3>
+<p><code>MOVE</code> is used to move data between registers. Conditional version moves the third operand into the destination register if the condition is met otherwise it moves the fourth operand.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>MOVE</td>
+<td>YY<br>YC<br>AAR<br>AAC<br>ACA<br>ZYQQ</td>
+<td>Y<sub>1</sub> &lt;- Y<sub>2</sub><br>Y &lt;- C<br>A<sub>1</sub> &lt;- A<sub>2</sub> + R<br>A<sub>1</sub> &lt;- A<sub>2</sub> + C<br>A<sub>1</sub> &lt;- C + A<sub>2</sub><br>if Z, Y &lt;- Q<sub>1</sub> else Y &lt;- Q<sub>2</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="load-memory-to-register">Load (Memory-to-Register)</h3>
+<p><code>LOAD</code> is used to move data from memory into registers.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>LOAD</td>
+<td>YC<br>YA<br>YAC<br>YCA<br>YCC<br>YAR</td>
+<td>Y &lt;- [C]<br>Y &lt;- [A]<br>Y &lt;- [A + C]<br>Y &lt;- [C + A]<br>Y &lt;- [C + C]<br>Y &lt;- [A + R]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="store-register-to-memory">Store (Register-to-Memory)</h3>
+<p><code>STORE</code> is used to move data from registers into memory.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>STORE</td>
+<td>QC<br>QA<br>QAC<br>QCA<br>QCC<br>QAR</td>
+<td>Q -&gt; [C]<br>Q -&gt; [A]<br>Q -&gt; [A + C]<br>Q -&gt; [C + A]<br>Q -&gt; [C + C]<br>Q -&gt; [A + R]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="load-byte-memory-to-register">Load Byte (Memory-to-Register)</h3>
+<p><code>LDB</code> loads a single byte from memory into a register. It takes the same operands as <code>LOAD</code>, but the effective address is a <em>byte</em> address. The word address is the effective address shifted right (arithmetic) by 3 and the byte index is the low 3 bits of the effective address. Byte index 0 is the most significant byte of the word (big-endian packing, the same as <code>.DCS</code> and <code>.DCB</code>). The byte is zero-extended into the destination register. The first byte of a string's data is at byte address (<em>string address</em> + 1) * 8.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39</td>
+<td>LDB</td>
+<td>YC<br>YA<br>YAC<br>YCA<br>YCC<br>YAR</td>
+<td>Y &lt;- byte at EA<br>EA = C<br>EA = A<br>EA = A + C<br>EA = C + A<br>EA = C + C<br>EA = A + R<br>where the byte is bits (56 - 8 * (EA &amp; 7)) through +7 of word [EA &gt;&gt; 3], zero-extended</td>
+</tr>
+</tbody>
+</table>
+<h3 id="store-byte-register-to-memory">Store Byte (Register-to-Memory)</h3>
+<p><code>STB</code> stores the low 8 bits of a register into a single byte of memory. It takes the same operands as <code>STORE</code> and uses the same byte addressing as <code>LDB</code>. The other seven bytes of the word are left untouched. The read-modify-write of the word is atomic so threads may safely store to adjacent bytes. Like <code>STORE</code>, it fails if the word is in read-only memory or out of bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40</td>
+<td>STB</td>
+<td>QC<br>QA<br>QAC<br>QCA<br>QCC<br>QAR</td>
+<td>Low 8 bits of Q -&gt; byte at EA<br>EA = C<br>EA = A<br>EA = A + C<br>EA = C + A<br>EA = C + C<br>EA = A + R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="load-control-register">Load Control Register</h3>
+<p><code>LDCR</code> copies a control register into a general register and sets the status flags from the value, as <code>MOVE</code> does. Control register 0 holds the base address of the interrupt vector table (0 means there is no table). Reading an undefined control register is an error. See <a href="Architecture.html#interrupts">Vectored Interrupts</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>LDCR</td>
+<td>RC</td>
+<td>R &lt;- control register C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="store-control-register">Store Control Register</h3>
+<p><code>STCR</code> writes a general register to a control register. Writing control register 0 installs the interrupt vector table: the value must be 0 (no table) or a word address in heap-range memory with room for all 256 entries (<code>0 &lt;= base &lt;= heap limit - 256</code>). Writing an undefined control register is an error. There are no privilege checks.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>42</td>
+<td>STCR</td>
+<td>CR</td>
+<td>control register C &lt;- R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interrupt-return">Interrupt Return</h3>
+<p><code>IRET</code> returns from an interrupt handler entered through the vector table. It restores the stack pointer from <code>SF</code>, then pops <code>SF</code>, <code>SR</code> and <code>PC</code>, so the program resumes after the <code>INTERRUPT</code> with the flags it had before it.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>43</td>
+<td>IRET</td>
+<td>N</td>
+<td>SP = SF; SP = SP + 1; SF &lt;- [SP]; SP = SP + 1; SR &lt;- [SP]; SP = SP + 1; PC &lt;- [SP]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pop">Pop</h3>
+<p>This instruction moves the <code>SP</code> register up by one and then pulls the value now pointed to by the <code>SP</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>POP</td>
+<td>N<br>Y</td>
+<td>SP = SP + 1; discard &lt;- [SP]<br>SP = SP + 1; Y &lt;- [SP]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="push">Push</h3>
+<p>This instruction pushes the operand onto the stack at the current value of the <code>SP</code>. It then moves the <code>SP</code> down by one.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>PUSH</td>
+<td>Y<br>C</td>
+<td>Y -&gt; [SP]; SP = SP - 1<br>C -&gt; [SP]; SP = SP - 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="control-instructions">Control Instructions</h2>
+<h3 id="jump">Jump</h3>
+<p>The <code>JUMP</code> instruction branches control to the address specified by the operands. The conditional forms only branch if the <code>SR</code> condition specified is true.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>JUMP</td>
+<td>A<br>C<br>AC<br>AR<br>ZA<br>ZC<br>ZAC<br>ZCA<br>ZCC<br>ZAR</td>
+<td>PC &lt;- A<br>PC &lt;- C<br>PC &lt;- A + C<br>PC &lt;- A + R<br>if Z, PC &lt;- A<br>if Z, PC &lt;- C<br>if Z, PC &lt;- A + C<br>if Z, PC &lt;- C + A<br>if Z, PC &lt;- C + C<br>if Z, PC &lt;- A + R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="call">Call</h3>
+<p>Before the operation listed in the table, all <code>CALL</code> instructions first perform the following actions: Push SP + 1 (Return Address), Push SF (Old Stack Frame) then set SF to SP.</p>
+<pre><code>PC + 1 -&gt; [SP]; SP = SP - 1
+SF -&gt; [SP]; SP = SP - 1
+SF &lt;- SP
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>CALL</td>
+<td>A<br>C<br>AC<br>AR<br>ZA<br>ZC<br>ZAC<br>ZCA<br>ZCC<br>ZAR</td>
+<td>PC &lt;- A<br>PC &lt;- C<br>PC &lt;- A + C<br>PC &lt;- A + R<br>if Z, PC &lt;- A<br>if Z, PC &lt;- C<br>if Z, PC &lt;- A + C<br>if Z, PC &lt;- C + A<br>if Z, PC &lt;- C + C<br>if Z, PC &lt;- A + R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="return">Return</h3>
+<p>Returns from a <code>CALL</code>. <code>RETURN</code> resets the SP back to the SF which is where the SP was when the <code>CALL</code> started. Then pops the <code>SF</code> off the stack. Then pops the return address off the stack.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>RETURN</td>
+<td>N</td>
+<td>SP &lt;- SF<br>SP = SP + 1; SF &lt;- [SP]<br>SP = SP + 1; PC &lt;- [SP]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interrupt">Interrupt</h3>
+<p>The <code>INTERRUPT</code> instruction (<code>INT</code>) invokes the software interrupt specified by its integer argument and then continues with the next instruction. A negative argument <code>-n</code> always runs built-in service <code>n</code>. A positive argument <code>n</code> in the range 1 to 255 calls the handler installed in entry <code>n</code> of the interrupt vector table, or runs built-in service <code>n</code> when that entry is empty or no table is installed. Positive numbers above 255 run the built-in service of the same number. <code>INT 0</code> does nothing. Every <code>INT</code> that is not skipped by its condition leaves <code>PC</code> at the next instruction and <code>SP</code>, <code>SF</code> and <code>SR</code> as they were. See <a href="Architecture.html#interrupts">Vectored Interrupts</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>INTERRUPT</td>
+<td>R<br>C<br>ZR<br>ZC</td>
+<td>See <a href="Interrupt_Reference.html">List of Software Interrupts</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="stop">Stop</h3>
+<p><code>STOP</code> halts execution of the virtual CPU.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>STOP</td>
+<td>N</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="arithmetic-instructions">Arithmetic Instructions</h2>
+<h3 id="negate">Negate</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>NEG</td>
+<td>X</td>
+<td>X &lt;- -X</td>
+</tr>
+</tbody>
+</table>
+<h3 id="addition">Addition</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>ADD</td>
+<td>AR<br>FX<br>YC<br>AAR<br>FFX<br>AAC<br>FFC<br>ACA<br>FCF</td>
+<td>A<sub>1</sub> &lt;- A<sub>1</sub> + R<br>F<sub>1</sub> &lt;- F<sub>1</sub> + X<br>Y<sub>1</sub> &lt;- Y<sub>1</sub> + C<br>A<sub>1</sub> &lt;- A<sub>2</sub> + R<br>F<sub>1</sub> &lt;- F<sub>2</sub> + X<br>A<sub>1</sub> &lt;- A<sub>2</sub> + C<br>F<sub>1</sub> &lt;- F<sub>2</sub> + C<br>A<sub>1</sub> &lt;- C + A<sub>2</sub><br>F<sub>1</sub> &lt;- C + F<sub>2</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="subtraction">Subtraction</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14</td>
+<td>SUB</td>
+<td>AR<br>FX<br>YC<br>AAR<br>FFX<br>AAC<br>FFC<br>ACA<br>FCF</td>
+<td>A<sub>1</sub> &lt;- A<sub>1</sub> - R<br>F<sub>1</sub> &lt;- F<sub>1</sub> - X<br>Y<sub>1</sub> &lt;- Y<sub>1</sub> - C<br>A<sub>1</sub> &lt;- A<sub>2</sub> - R<br>F<sub>1</sub> &lt;- F<sub>2</sub> - X<br>A<sub>1</sub> &lt;- A<sub>2</sub> - C<br>F<sub>1</sub> &lt;- F<sub>2</sub> - C<br>A<sub>1</sub> &lt;- C - A<sub>2</sub><br>F<sub>1</sub> &lt;- C - F<sub>2</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="multiplication">Multiplication</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>MULT</td>
+<td>RR<br>FX<br>XC<br>RRR<br>FFX<br>RRC<br>FFC<br>RCR<br>FCF</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> * R<sub>2</sub><br>F<sub>1</sub> &lt;- F<sub>1</sub> * X<br>X<sub>1</sub> &lt;- X<sub>1</sub> * C<br>R<sub>1</sub> &lt;- R<sub>2</sub> * R<sub>3</sub><br>F<sub>1</sub> &lt;- F<sub>2</sub> * X<br>R<sub>1</sub> &lt;- R<sub>2</sub> * C<br>F<sub>1</sub> &lt;- F<sub>2</sub> * C<br>R<sub>1</sub> &lt;- C * R<sub>2</sub><br>F<sub>1</sub> &lt;- C * F<sub>2</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="division">Division</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>DIV</td>
+<td>RR<br>FX<br>XC<br>RRR<br>FFX<br>RRC<br>FFC<br>RCR<br>FCF<br>RRRR<br>RRRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> / R<br>F<sub>1</sub> &lt;- F<sub>1</sub> / X<br>X<sub>1</sub> &lt;- X<sub>1</sub> / C<br>R<sub>1</sub> &lt;- R<sub>2</sub> / R<br>F<sub>1</sub> &lt;- F<sub>2</sub> / X<br>R<sub>1</sub> &lt;- R<sub>2</sub> / C<br>F<sub>1</sub> &lt;- F<sub>2</sub> / C<br>R<sub>1</sub> &lt;- C / R<sub>2</sub><br>F<sub>1</sub> &lt;- C / F<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>3</sub> / R<sub>4</sub>; R<sub>2</sub> &lt;- R<sub>3</sub> % R<sub>4</sub><br>R<sub>1</sub> &lt;- R<sub>3</sub> / C; R<sub>2</sub> &lt;- R<sub>3</sub> % C</td>
+</tr>
+<tr>
+<td>16</td>
+<td>RECIP</td>
+<td>F</td>
+<td>F &lt;- 1 / F</td>
+</tr>
+</tbody>
+</table>
+<h2 id="logical-and-conditional-instructions">Logical and Conditional Instructions</h2>
+<h3 id="complement">Complement</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>COMPL</td>
+<td>R</td>
+<td>R &lt;- ~R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bitwise-and">Bitwise AND</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18</td>
+<td>AND</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &amp; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &amp; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &amp; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &amp; C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bitwise-or">Bitwise OR</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>OR</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> | R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> | C<br>R<sub>1</sub> &lt;- R<sub>2</sub> | R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> | C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bitwise-xor">Bitwise XOR</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>XOR</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> ^ R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> ^ C<br>R<sub>1</sub> &lt;- R<sub>2</sub> ^ R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> ^ C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test">Test</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>TEST</td>
+<td>X</td>
+<td>Sets SR based on X</td>
+</tr>
+</tbody>
+</table>
+<h3 id="compare">Compare</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>CMP</td>
+<td>AA<br>AC<br>FF</td>
+<td>Sets SR based on A<sub>1</sub> - A<sub>2</sub><br>Sets SR based on A - C<br>Sets SR based on F<sub>1</sub> - F<sub>2</sub></td>
+</tr>
+</tbody>
+</table>
+<h2 id="shift-instructions">Shift Instructions</h2>
+<h3 id="logical--arithmetic-left-shift">Logical &amp; Arithmetic Left Shift</h3>
+<p>Shifts the bits in the integer register to the left. Zero bit(s) is always shifted in on the right. These can be used for either logical or arithmetic left shift. Arithmetic left shift is equivalent to multiplying by powers of 2, i.e x &lt;&lt; 1 is equivalent to x * 2, x &lt;&lt; 2 is equivalent to x * 4, x &lt;&lt; 3 is equivalent to x * 8, etc.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23</td>
+<td>LSHIFT</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &lt;&lt; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &lt;&lt; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &lt;&lt; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &lt;&lt; C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logical-right-shift">Logical Right Shift</h3>
+<p>Shifts the bits in the integer register to the right. Zero bit(s) is always shifted in on the left.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>RSHIFT</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="arithmetic-right-shift">Arithmetic Right Shift</h3>
+<p>Shifts the bits in the integer register to the right. Sign bit(s) is always shifted in on the right. This results in the equivalent of dividing a signed integer by powers of 2.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>ARSHIFT</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="left-rotate">Left Rotate</h3>
+<p>Shifts the bits in the integer register to the left. The high bit that is shifted off is shifted in on the right.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>LROTATE</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &lt;&lt; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &lt;&lt; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &lt;&lt; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &lt;&lt; C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="right-rotate">Right Rotate</h3>
+<p>Shifts the bits in the integer register to the right. The low bit that is shifted off is shifted in on the left.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27</td>
+<td>RROTATE</td>
+<td>RR<br>RC<br>RRR<br>RRC</td>
+<td>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; R<sub>2</sub><br>R<sub>1</sub> &lt;- R<sub>1</sub> &gt;&gt; C<br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; R<sub>3</sub><br>R<sub>1</sub> &lt;- R<sub>2</sub> &gt;&gt; C</td>
+</tr>
+</tbody>
+</table>
+<h2 id="io-instructions">I/O Instructions</h2>
+<p>Input and output instructions read/write a specified number of bytes to a port which can be a stream to the console if <code>STDIN</code>, <code>STDOUT</code> or <code>STDERR</code> are used for the port or to a file that has been opened.</p>
+<p>I/O sizes are specified in <code>&lt;system/io.def&gt;</code> using the following symbols. The <code>CHAR</code> size is unique in that it refers to a UTF-8 sequence that encodes a single codepoint and is therefore a variable number of bytes.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHAR</td>
+<td>0</td>
+</tr>
+<tr>
+<td>BYTE</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SHORT</td>
+<td>2</td>
+</tr>
+<tr>
+<td>WORD</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SINGLE</td>
+<td>4</td>
+</tr>
+<tr>
+<td>DWORD</td>
+<td>8</td>
+</tr>
+<tr>
+<td>LONG</td>
+<td>8</td>
+</tr>
+<tr>
+<td>DOUBLE</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="input">Input</h3>
+<p>If the number of bytes requested can not be read, then status register bit for Overflow will be set.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28</td>
+<td>IN</td>
+<td>XZZ<br>XRR<br>XRZ<br>XZR</td>
+<td>X &lt;- Read Z<sub>1</sub> bytes from port Z<sub>2</sub><br>X &lt;- Read R<sub>1</sub> bytes from port R<sub>2</sub><br>X &lt;- Read R bytes from port Z<br>X &lt;- Read Z bytes from port R</td>
+</tr>
+</tbody>
+</table>
+<h3 id="output">Output</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29</td>
+<td>OUT</td>
+<td>QZZ<br>QRR<br>QRZ<br>QZR</td>
+<td>Write Z<sub>1</sub> bytes to port Z<sub>2</sub> &lt;- Q<br>Write R<sub>1</sub> bytes to port R<sub>2</sub> &lt;- Q<br>Write R bytes to port Z &lt;- Q<br>Write Z bytes to port R &lt;- Q</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pack">Pack</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>PACK</td>
+<td>RR<br>RRRR</td>
+<td>Combines two 16-bit values and stores the resulting low 32-bits into R<sub>1</sub>. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> &lt;- R<sub>1</sub>R<sub>2</sub><br>Combines four 8-bit values and stores the resulting low 32-bits into R<sub>1</sub>. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> &lt;- R<sub>1</sub>R<sub>2</sub>R<sub>3</sub>R<sub>4</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="pack64">Pack64</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td>PACK64</td>
+<td>RR<br>RRRR</td>
+<td>Combines two 32-bit values and stores the resulting 64-bits into R<sub>1</sub>. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> &lt;- R<sub>1</sub>R<sub>2</sub><br>Combines four 16-bit values and stores the resulting 64-bits into R<sub>1</sub>. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> &lt;- R<sub>1</sub>R<sub>2</sub>R<sub>3</sub>R<sub>4</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unpack">Unpack</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32</td>
+<td>UNPACK</td>
+<td>RR<br>RRRR</td>
+<td>Breaks low 32-bits of R<sub>1</sub> into two 16-bit values and stores the results across both registers. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> -&gt; R<sub>1</sub>R<sub>2</sub><br>Breaks low 32-bits of R<sub>1</sub> into four 8-bit values and stores the results across all four registers. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> -&gt; R<sub>1</sub>R<sub>2</sub>R<sub>3</sub>R<sub>4</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="unpack64">Unpack64</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33</td>
+<td>UNPACK64</td>
+<td>RR<br>RRRR</td>
+<td>Breaks R<sub>1</sub> into two 32-bit values and stores the results across both registers. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> -&gt; R<sub>1</sub>R<sub>2</sub><br>Breaks R<sub>1</sub> into four 16-bit values and stores the results across all four registers. Most significant bits are in R<sub>1</sub>.<br>R<sub>1</sub> -&gt; R<sub>1</sub>R<sub>2</sub>R<sub>3</sub>R<sub>4</sub></td>
+</tr>
+</tbody>
+</table>
+<h3 id="compare-and-set">Compare and Set</h3>
+<p>Performs atomic set of a memory location. Only if the current value of the memory location matches the old value does it then set it to the new value. Sets status register bit Overflow if successful.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>34</td>
+<td>CAS</td>
+<td>RRAO<br>CCAO<br>RCAO<br>CRAO</td>
+<td>Atomic compare and set<br>First operand is old value<br>Second operand is new value<br>Remaining arguments are address + offset.<br>Sets overflow flag if successful.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="endian-mode">Endian Mode</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35</td>
+<td>ENDIAN</td>
+<td>RR<br>RZ<br>ZR<br>ZZ</td>
+<td>Sets I/O Port endian mode to big-endian or little-endian<br>First operand is port [0-255]<br>Second operand is mode (TRUE for little-endian, FALSE for big-endian)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="protect-registersmemory">Protect Registers/Memory</h2>
+<h3 id="save-registers">Save Registers</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>Save</td>
+<td>RR<br>FF</td>
+<td>Saves registers R<sub>1</sub> through R<sub>2</sub> to the stack.<br>Saves registers F<sub>1</sub> through F<sub>2</sub> to the stack.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="restore-registers">Restore Registers</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37</td>
+<td>Restore</td>
+<td>RR<br>FF</td>
+<td>Restores registers R<sub>1</sub> through R<sub>2</sub> from the stack.<br>Restores registers F<sub>1</sub> through F<sub>2</sub> from the stack.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="protect-read-only-memory">Protect Read-Only Memory</h3>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Pneumonic</th>
+<th>Operands</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>38</td>
+<td>ReadOnly</td>
+<td>C1</td>
+<td>Protects memory addressed from SP through C1 as read-only memory. The Assembler will add a ReadOnly instruction at the beginning of your program that protects memory from 0 through <code>__DATA__</code>. Define label <code>__DATA__</code> at the beginning of your read-write data directives.</td>
+</tr>
+</tbody>
+</table>
+<footer>
+<div id="footer-links"></div>
+<!--#include virtual="footer_links.html" -->
+<!--#include virtual="social_links.html" -->
+<!--#include virtual="donate_links.html" -->
+<p>©2022-2026 <a href="http://www.lesh.cloud/">Richard Lesh</a>. All rights reserved.</p>
+</footer>
+</body></html>
