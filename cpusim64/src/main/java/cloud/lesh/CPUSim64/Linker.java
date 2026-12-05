@@ -95,7 +95,41 @@ public final class Linker {
 		String p = System.getProperty("cpusim64.cache");
 		if (p == null || p.isBlank()) p = System.getenv("CPUSIM64_CACHE");
 		if (p != null && !p.isBlank()) return Path.of(p);
-		return Path.of(System.getProperty("user.home"), ".cpusim64", "modules");
+		return configDir().resolve("modules");
+	}
+
+	/**
+	 * {@code ~/.config/glowingcat/cpusim64}. A legacy {@code ~/.cpusim64} directory is moved
+	 * there first (the same move the IDE makes), so whichever of the two programs runs first
+	 * leaves the other one's files in place.
+	 */
+	private static Path configDir() {
+		Path home = Path.of(System.getProperty("user.home"));
+		Path dir = home.resolve(".config").resolve("glowingcat").resolve("cpusim64");
+		Path legacy = home.resolve(".cpusim64");
+		try {
+			Files.createDirectories(dir.getParent());
+			restrict(dir.getParent());
+			if (!Files.exists(dir) && Files.isDirectory(legacy)) {
+				try {
+					Files.move(legacy, dir, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+				} catch (IOException e) {
+					Files.move(legacy, dir);
+				}
+				restrict(dir);
+			}
+		} catch (IOException e) {
+			// fall through: the caller fails (or creates the directory) as before
+		}
+		return dir;
+	}
+
+	private static void restrict(Path dir) {
+		try {
+			Files.setPosixFilePermissions(dir, java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"));
+		} catch (UnsupportedOperationException | IOException e) {
+			// non-POSIX file system or not the owner
+		}
 	}
 
 	// ------------------------------------------------------------------

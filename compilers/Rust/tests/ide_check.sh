@@ -8,7 +8,7 @@
 # What the IDE does (ide/.../IDEApp.java compileSource / compileWith /
 # runCompiler / assemblerArgs / assembleForSourceDebug, CompilerPlugin.java):
 #
-#  1. CompilerPlugin.discover() syncs compilers/<name> to ~/.cpusim64/compilers
+#  1. CompilerPlugin.discover() syncs compilers/<name> to ~/.config/glowingcat/cpusim64/compilers
 #     (syncBuiltIns/syncTree: not tests/, obj/, output/, hidden files).  This
 #     script calls the real CompilerPlugin.syncBuiltIns from the IDE jar.
 #  2. The translator rustc.asm is assembled when obj/rustc.o64 is missing or
@@ -53,7 +53,7 @@ JAR="$(ls "$HOME_DIR"/lib/cpusim64-*.jar 2>/dev/null | grep -v ' ' | head -1)"
 NATIVE="$HOME_DIR/bin/cpusim64_native"
 IDE_JAR="${IDE_JAR:-$(ls -t "$ROOT"/ide/target/CPUSim64IDE-*.jar 2>/dev/null | grep -v ' ' | head -1)}"
 WORK="${IDE_CHECK_WORK:-$(mktemp -d /tmp/rust_ide_check.XXXXXX)}"
-COMP="$WORK/home/.cpusim64/compilers"     # stands for ~/.cpusim64/compilers
+COMP="$WORK/home/.config/glowingcat/cpusim64/compilers"     # stands for ~/.config/glowingcat/cpusim64/compilers
 PROJ="$WORK/proj"                         # the user's project folder
 mkdir -p "$COMP" "$PROJ" "$WORK/entry"
 PROJ="$(cd "$PROJ" && pwd -P)"
@@ -136,7 +136,7 @@ EOF
 probe() { ( cd "$WORK" && to 300 java -Djava.awt.headless=true -cp "$IDE_JAR" IdeProbe.java "$@" < /dev/null ); }
 
 # ---------------------------------------------------------------- 1. plug-in sync
-echo "== 1. plug-in discovery and copy to ~/.cpusim64/compilers"
+echo "== 1. plug-in discovery and copy to ~/.config/glowingcat/cpusim64/compilers"
 if ! probe sync "$ROOT/compilers" "$COMP" "$WORK/plugins.tsv" > "$WORK/probe.log" 2>&1; then
     cat "$WORK/probe.log"; echo "FATAL: the IDE probe failed"; exit 1
 fi

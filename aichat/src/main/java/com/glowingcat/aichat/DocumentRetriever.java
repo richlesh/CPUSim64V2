@@ -279,6 +279,12 @@ public class DocumentRetriever {
                     continue;
                 }
 
+                // Markdown files: split at ## and ### headings
+                if (filename.endsWith(".md")) {
+                    chunks.addAll(chunkMarkdownBySections(filename, content));
+                    continue;
+                }
+
                 // Always keep .asm files as whole units (example programs)
                 if (filename.endsWith(".asm") || content.length() <= CHUNK_SIZE * 2) {
                     chunks.add(new DocumentChunk(filename, content));
@@ -289,6 +295,58 @@ public class DocumentRetriever {
         }
 
         return chunks;
+    }
+
+    /**
+     * Split a Markdown document into sections at level-2 (##) and level-3 (###) headings.
+     * Headings inside fenced code blocks are ignored. Each section is kept whole and labeled
+     * "file — Section" or "file — Section › Subsection". Sections with no body text of their
+     * own (a ## heading directly followed by a ###) and the "Table of Contents" are skipped.
+     */
+    private List<DocumentChunk> chunkMarkdownBySections(String filename, String md) {
+        List<DocumentChunk> chunks = new ArrayList<>();
+        Pattern headingPattern = Pattern.compile("^(#{2,3})\\s+(.+?)\\s*$");
+        StringBuilder body = new StringBuilder();
+        String label = filename;
+        String heading = null;
+        String h2 = null;
+        boolean inFence = false;
+
+        for (String line : md.split("\\R", -1)) {
+            String trimmed = line.trim();
+            if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+                inFence = !inFence;
+            }
+            Matcher m = inFence ? null : headingPattern.matcher(line);
+            if (m != null && m.matches()) {
+                addMarkdownSection(chunks, label, heading, body);
+                body.setLength(0);
+                heading = m.group(2).trim();
+                if (m.group(1).length() == 2) {
+                    h2 = heading;
+                    label = filename + " — " + heading;
+                } else {
+                    label = filename + " — " + (h2 != null ? h2 + " › " : "") + heading;
+                }
+                body.append(line).append('\n');
+            } else if (heading != null) {
+                body.append(line).append('\n');
+            }
+        }
+        addMarkdownSection(chunks, label, heading, body);
+        return chunks;
+    }
+
+    private void addMarkdownSection(List<DocumentChunk> chunks, String label, String heading, StringBuilder body) {
+        String text = body.toString().trim();
+        if (text.isEmpty() || heading == null) return;  // skip the preamble before the first heading
+        {
+            if (heading.equalsIgnoreCase("Table of Contents")) return;
+            // Skip sections that consist only of their heading line
+            String rest = text.substring(text.indexOf('\n') < 0 ? text.length() : text.indexOf('\n')).trim();
+            if (rest.isEmpty()) return;
+        }
+        chunks.add(new DocumentChunk(label, text));
     }
 
     /**

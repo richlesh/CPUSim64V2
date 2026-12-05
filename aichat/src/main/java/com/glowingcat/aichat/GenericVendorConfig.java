@@ -16,7 +16,7 @@ import java.util.regex.*;
 
 /**
  * Manages a Generic vendor YAML configuration for custom LLM API endpoints.
- * The YAML is stored at ~/.glowingcat-generic.yml and defines how to
+ * The YAML is stored at ~/.config/glowingcat/generic.yml (owner-only, 600) and defines how to
  * call a chat/prompt API and a models-listing API with configurable request
  * format, headers, and response parsing via JSONPath-like expressions.
  *
@@ -26,8 +26,13 @@ import java.util.regex.*;
  */
 public class GenericVendorConfig {
 
-    private static final String CONFIG_FILENAME = ".glowingcat-generic.yml";
-    private static final Path CONFIG_PATH = Paths.get(System.getProperty("user.home"), CONFIG_FILENAME);
+    private static final String CONFIG_FILENAME = "generic.yml";
+    private static final String LEGACY_CONFIG_FILENAME = ".glowingcat-generic.yml";
+
+    /** Location of the YAML; moves a legacy {@code ~/.glowingcat-generic.yml} there. */
+    private static Path configPath() {
+        return ConfigPaths.file(CONFIG_FILENAME, LEGACY_CONFIG_FILENAME);
+    }
 
     // Parsed config sections
     private Map<String, Object> promptConfig;
@@ -134,9 +139,10 @@ public class GenericVendorConfig {
 
     /** Load the raw YAML string from disk; returns default if file doesn't exist. */
     public static String loadYamlString() {
-        if (Files.exists(CONFIG_PATH)) {
+        Path configPath = configPath();
+        if (Files.exists(configPath)) {
             try {
-                return Files.readString(CONFIG_PATH, StandardCharsets.UTF_8);
+                return Files.readString(configPath, StandardCharsets.UTF_8);
             } catch (IOException e) {
                 return DEFAULT_YAML;
             }
@@ -147,7 +153,7 @@ public class GenericVendorConfig {
     /** Save the given YAML string to disk. */
     public static void saveYamlString(String yaml) {
         try {
-            Files.writeString(CONFIG_PATH, yaml, StandardCharsets.UTF_8);
+            ConfigPaths.writeString(configPath(), yaml);
         } catch (IOException e) {
             // Silently fail — non-critical
         }

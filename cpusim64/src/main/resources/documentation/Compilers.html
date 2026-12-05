@@ -47,15 +47,15 @@
 <p>The IDE does not run the compilers from that folder. It uses only the plug-ins in the user's folder:</p>
 <table>
 	<tr><th>Platform</th><th>Plug-in folder</th></tr>
-	<tr><td>macOS, Linux</td><td class="mono">~/.cpusim64/compilers</td></tr>
-	<tr><td>Windows</td><td class="mono">%USERPROFILE%\.cpusim64\compilers</td></tr>
+	<tr><td>macOS, Linux</td><td class="mono">~/.config/glowingcat/cpusim64/compilers</td></tr>
+	<tr><td>Windows</td><td class="mono">%USERPROFILE%\.config\glowingcat\cpusim64\compilers</td></tr>
 </table>
 <ul>
 	<li>On its first run the IDE copies the built-in plug-ins there. On later runs (after an update, for example) it copies again the files that are newer in the built-in plug-ins.</li>
 	<li>Files in the user's copy that are newer than the built-in ones (your own changes) are kept.</li>
 	<li>When a plug-in is updated, its assembled compiler in <code>obj/</code> is deleted so that it is rebuilt.</li>
 	<li><code>tests/</code>, <code>obj/</code> and <code>output/</code> folders are not copied.</li>
-	<li>The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in <code>~/.cpusim64/cache/compilers</code>.</li>
+	<li>The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in <code>~/.config/glowingcat/cpusim64/cache/compilers</code>.</li>
 </ul>
 
 <p>Every sub-folder that contains a <code>config.properties</code> file is a plug-in. The folder name is the plug-in's name: it is the menu item under File &rarr; New Compiler and the title of the window.</p>
@@ -167,7 +167,7 @@ compiler_stack: 1M</pre>
 <!-- ===================================================================== -->
 <h2 id="new">Writing a compiler of your own</h2>
 <ol>
-	<li>Create <code>~/.cpusim64/compilers/&lt;name&gt;/</code>.</li>
+	<li>Create <code>~/.config/glowingcat/cpusim64/compilers/&lt;name&gt;/</code>.</li>
 	<li>Add <code>config.properties</code> with at least <code>compiler_source</code>, and the compiler's <code>.asm</code> files. The compiler reads the file named by its first argument (see <code>iARGC</code>/<code>iARGS</code> in the <a href="Interrupt_Reference.html">Interrupt Reference</a>) and writes <code>&lt;source&gt;.asm</code>.</li>
 	<li>Optionally add <code>system_prompt.md</code> and <code>README.md</code>.</li>
 	<li>Open a new window. The plug-in is in File &rarr; New Compiler.</li>

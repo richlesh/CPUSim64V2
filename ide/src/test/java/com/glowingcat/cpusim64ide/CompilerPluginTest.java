@@ -98,7 +98,7 @@ class CompilerPluginTest {
     @Test
     void builtInPluginsAreSyncedToTheUserFolder(@TempDir Path tmp) throws Exception {
         Path builtIn = Files.createDirectories(tmp.resolve("app/compilers"));
-        Path user = tmp.resolve("home/.cpusim64/compilers");           // not there yet: the first run
+        Path user = tmp.resolve("home/.config/glowingcat/cpusim64/compilers");           // not there yet: the first run
         Path c11 = plugin(builtIn, "C11", "compiler_source: cc\nfile_extensions: c,h\n");
         Files.writeString(c11.resolve("cc.asm"), "v1");
         Files.createDirectories(c11.resolve("lib"));

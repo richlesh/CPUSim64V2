@@ -38,14 +38,14 @@ The IDE does not run the compilers from that folder. It uses only the plug-ins i
 
 | Platform     | Plug-in folder                      |
 | ------------ | ----------------------------------- |
-| macOS, Linux | \~/.cpusim64/compilers              |
-| Windows      | %USERPROFILE%\\.cpusim64\\compilers |
+| macOS, Linux | \~/.config/glowingcat/cpusim64/compilers              |
+| Windows      | %USERPROFILE%\\.config\\glowingcat\\cpusim64\\compilers |
 
 - On its first run the IDE copies the built-in plug-ins there. On later runs (after an update, for example) it copies again the files that are newer in the built-in plug-ins.
 - Files in the user's copy that are newer than the built-in ones (your own changes) are kept.
 - When a plug-in is updated, its assembled compiler in `obj/` is deleted so that it is rebuilt.
 - `tests/`, `obj/` and `output/` folders are not copied.
-- The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in `~/.cpusim64/cache/compilers`.
+- The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in `~/.config/glowingcat/cpusim64/cache/compilers`.
 
 Every sub-folder that contains a `config.properties` file is a plug-in. The folder name is the plug-in's name: it is the menu item under File → New Compiler and the title of the window.
 
@@ -157,7 +157,7 @@ The **Options** field of a compiler window holds extra compiler arguments: other
 
 ## Writing a compiler of your own
 
-1. Create `~/.cpusim64/compilers/<name>/`.
+1. Create `~/.config/glowingcat/cpusim64/compilers/<name>/`.
 2. Add `config.properties` with at least `compiler_source`, and the compiler's `.asm` files. The compiler reads the file named by its first argument (see `iARGC`/`iARGS` in the [Interrupt Reference](Interrupt_Reference.html)) and writes `<source>.asm`.
 3. Optionally add `system_prompt.md` and `README.md`.
 4. Open a new window. The plug-in is in File → New Compiler.

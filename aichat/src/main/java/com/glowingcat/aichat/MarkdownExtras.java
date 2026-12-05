@@ -23,8 +23,8 @@ import java.util.regex.Pattern;
  *   <li><b>Alerts / callouts</b> — GitHub blockquote admonitions such as
  *       {@code > [!NOTE]}. Handled in {@link #postProcessHtml} by rewriting the rendered
  *       {@code <blockquote>} whose first line is {@code [!TYPE]} into a styled callout
- *       {@code <div class="markdown-alert markdown-alert-note">…</div>}. The CSS lives in
- *       preview.css / preview_dark.css (class {@code .markdown-alert}).</li>
+ *       {@code <div class="callout callout-note">…</div>}. The CSS lives in
+ *       preview.css / preview_dark.css (class {@code .callout}).</li>
  * </ol>
  *
  * All methods are null-safe and return the input unchanged when there is nothing to do.
@@ -315,7 +315,7 @@ public final class MarkdownExtras {
      * Non-alert blockquotes are left unchanged.
      *
      * @param html rendered HTML (may be {@code null})
-     * @return HTML with alert blockquotes converted to {@code .markdown-alert} divs
+     * @return HTML with alert blockquotes converted to {@code .callout} divs
      */
     public static String postProcessHtml(String html) {
         if (html == null || html.isEmpty() || !html.contains("[!")) return html;
@@ -326,8 +326,8 @@ public final class MarkdownExtras {
             String inner = m.group(2); // remaining blockquote inner HTML up to (not incl) </blockquote>
             String title = type.charAt(0) + type.substring(1).toLowerCase(Locale.US);
             String replacement =
-                    "<div class=\"markdown-alert markdown-alert-" + type.toLowerCase(Locale.US) + "\">"
-                    + "<p class=\"markdown-alert-title\">" + title + "</p>"
+                    "<div class=\"callout callout-" + type.toLowerCase(Locale.US) + "\">"
+                    + "<p class=\"callout-title\">" + title + "</p>"
                     + "<p>" + inner
                     + "</div>";
             m.appendReplacement(sb, Matcher.quoteReplacement(replacement));

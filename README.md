@@ -49,7 +49,7 @@ The project is designed for educational use, computer architecture instruction, 
 - Find and Replace with regex/grep support and capture groups  
 - Shift Selection Left/Right (Cmd+[/]) for block indent/dedent  
 - Configurable fonts, sizes, and syntax highlighting colors for ten token types: normal, keywords, directives, comments, strings, numbers, registers, labels, conditions, and punctuation/operators (brown by default)  
-- Settings persisted to `~/.cpusim64-settings.json`  
+- Settings persisted to `~/.config/glowingcat/cpusim64-settings.json`  
 - Tab key inserts spaces to 4-character tab stops  
 - Smart backspace: deletes to previous tab stop in leading whitespace  
 - Tabs converted to spaces on file open  
@@ -65,14 +65,14 @@ The project is designed for educational use, computer architecture instruction, 
 A compiler written in CPUSim64 assembly (for example the C11 compiler in `compilers/C11`) can be added to the IDE without changing it.
 The IDE looks for a `compilers` folder next to `CPUSim64IDE.jar` (installed app) or, when run from IntelliJ IDEA or a source checkout, next to the `ide` folder (override with `-Dcpusim64.compilers=DIR`).
 Every sub-folder with a `config.properties` is a plug-in; the folder name is the menu item (File → New Compiler → *name*) and the window title.
-The IDE uses the plug-ins in the user's folder `~/.cpusim64/compilers` (on Windows `%USERPROFILE%\.cpusim64\compilers`) and only those: on its first run it copies the built-in plug-ins there, and on later runs (after an update, for example) it copies again the files that are newer in the built-in plug-ins. The built-in folder itself is never used or changed. Files of the copy that are newer than the built-in ones (your own changes) are kept, and when a plug-in is updated its assembled compiler is deleted so that it is rebuilt. Tests, `obj/` and `output/` folders are not copied.
-To add a compiler of your own, create `~/.cpusim64/compilers/<name>/` with a `config.properties` and the compiler's `.asm` files, and open a new window; it can use a built-in compiler with `translate_to` (for example `translate_to: C11` for a translator to C).
+The IDE uses the plug-ins in the user's folder `~/.config/glowingcat/cpusim64/compilers` (on Windows `%USERPROFILE%\.config\glowingcat\cpusim64\compilers`) and only those: on its first run it copies the built-in plug-ins there, and on later runs (after an update, for example) it copies again the files that are newer in the built-in plug-ins. The built-in folder itself is never used or changed. Files of the copy that are newer than the built-in ones (your own changes) are kept, and when a plug-in is updated its assembled compiler is deleted so that it is rebuilt. Tests, `obj/` and `output/` folders are not copied.
+To add a compiler of your own, create `~/.config/glowingcat/cpusim64/compilers/<name>/` with a `config.properties` and the compiler's `.asm` files, and open a new window; it can use a built-in compiler with `translate_to` (for example `translate_to: C11` for a translator to C).
 
 | Plug-in file | Purpose |
 |---|---|
 | `config.properties` | `compiler_source` – the compiler's main `.asm` file (required, `.asm` optional)<br>`syntax_language` – RSyntaxTextArea style for highlighting, e.g. `text/c`<br>`file_extensions` – optional, e.g. `c,h` (first is the Save As default)<br>`compiler_mem`, `compiler_stack` – optional run sizes (default `16M`, `256K`)<br>`main_function` – name of the entry function (default `main`): Run and Debug are enabled for a source that defines it<br>`entry_label` – instead of `main_function`: Run and Debug are enabled for a source with a line that starts with this label (MMIX: `Main`)<br>`entry_pattern` – instead of both: a Java regular expression that a runnable source must match (VB.NET)<br>`translate_to` – the name of another plug-in whose compiler runs on this compiler's output (C++14: `C11`): the compiler writes `<source>.gen.<ext>` (`ext` is the first file extension of the target), the target compiles it, and the result is used as `<source>.asm` |
 | `system_prompt.md` | system prompt for the AI chat of that window |
-| `obj/` | the assembled compiler, in the plug-in's folder in `~/.cpusim64/compilers`; rebuilt when missing or older than any `.asm`/`.def` file of the plug-in |
+| `obj/` | the assembled compiler, in the plug-in's folder in `~/.config/glowingcat/cpusim64/compilers`; rebuilt when missing or older than any `.asm`/`.def` file of the plug-in |
 
 Run in such a window saves the file, assembles the compiler if needed, runs it with the source file path as its argument (it must write `<source>.asm` next to the source and exit with 0), assembles the result into `obj/<name>.o64` and runs it with the Args from the toolbar, using the Java or native simulator as selected in Settings.
 Errors from the compiler's assembly or from the compiler are shown in the console and stop the run.
@@ -153,7 +153,7 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 - `link.sh -o prog a.ro64 b.ro64 ...` links modules into one ordinary `.o64` with merged `.sym`/`.sym1`/`.sym2`/`.srcmap` files, so the simulators and the debugger need no changes
 - `assemble.sh -o prog a b ...` assembles and links in one step (`-o` is required with more than one input)
 - `#export name, ...` / `#export *` and `#extern name, ...` control which labels modules share; all labels are private by default
-- `#include`d `.asm` libraries are linked as their own modules, which are assembled automatically (system and ADT libraries are cached in `~/.cpusim64/modules/`)
+- `#include`d `.asm` libraries are linked as their own modules, which are assembled automatically (system and ADT libraries are cached in `~/.config/glowingcat/cpusim64/modules/`)
 - Link errors for duplicate or undefined symbols, two `__MAIN__`s, and addresses that do not fit their field
 
 ### **Simulation Engine**
@@ -206,7 +206,7 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 - Generic OpenAI-compatible API vendor support via YAML configuration  
 - Configurable model and API key via dedicated AI Chat Settings dialog  
 - RAG-based context retrieval using embedding search or BM25 keyword fallback  
-- Embedding and keyword index caching in `~/.cpusim64/`  
+- Embedding and keyword index caching in `~/.config/glowingcat/cpusim64/`  
 - Context-aware: automatically provides current source code and console output to the AI  
 - AI responses with code blocks present Allow/Reject buttons for applying changes directly to the editor  
 - Auto-apply fulltext code blocks for seamless code replacement  

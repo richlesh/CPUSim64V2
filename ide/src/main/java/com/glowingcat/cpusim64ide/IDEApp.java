@@ -253,7 +253,7 @@ public class IDEApp {
     }
 
     /**
-     * Writes the error to stderr and ~/.cpusim64/startup-error.log, optionally showing a dialog.
+     * Writes the error to stderr and ~/.config/glowingcat/cpusim64/startup-error.log, optionally showing a dialog.
      */
     static void reportError(String title, Throwable e, boolean showDialog) {
         StringWriter sw = new StringWriter();
@@ -261,9 +261,9 @@ public class IDEApp {
         String trace = sw.toString();
         System.err.println(title);
         System.err.println(trace);
-        Path log = Path.of(System.getProperty("user.home"), ".cpusim64", "startup-error.log");
+        Path log = CompilerPlugin.configDir().resolve("startup-error.log");
         try {
-            Files.createDirectories(log.getParent());
+            com.glowingcat.aichat.ConfigPaths.createRestricted(log);
             Files.writeString(log, java.time.LocalDateTime.now() + "  " + title + System.lineSeparator()
                     + "java " + System.getProperty("java.version") + ", " + System.getProperty("os.name")
                     + " " + System.getProperty("os.arch") + System.lineSeparator() + trace + System.lineSeparator(),
@@ -937,7 +937,7 @@ public class IDEApp {
         splitPane.setResizeWeight(0.7);
 
         var retriever = new com.glowingcat.aichat.DocumentRetriever(
-            java.nio.file.Path.of(System.getProperty("user.home"), ".cpusim64"),
+            CompilerPlugin.configDir(),
             java.util.List.of(
                 "/documentation/examples-index.txt",
                 "/documentation/projects-index.txt"

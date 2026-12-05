@@ -839,7 +839,7 @@ public class AIChatPanel extends JPanel {
 
         // In developer mode, write the composed system prompt to a file for inspection
         if (isDeveloperMode()) {
-            writeDevFile(".glowingcat-ai-system-prompt.md", systemPrompt);
+            writeDevFile("glowingcat-ai-system-prompt.md", systemPrompt);
         }
 
         // Store only the bare user text in durable history. The ephemeral per-turn
@@ -858,7 +858,7 @@ public class AIChatPanel extends JPanel {
 
         // In developer mode, write the composed prompt to a file for inspection
         if (isDeveloperMode()) {
-            writeDevFile(".glowingcat-ai-prompt.md", fullUserMessage);
+            writeDevFile("glowingcat-ai-prompt.md", fullUserMessage);
         }
 
         // Ensure we have an LLM client
@@ -881,7 +881,7 @@ public class AIChatPanel extends JPanel {
                 messages.add(Map.of("role", "assistant", "content", historyText));
                 // In developer mode, write the AI response to a file for inspection
                 if (isDeveloperMode()) {
-                    writeDevFile(".glowingcat-ai-response.md", response);
+                    writeDevFile("glowingcat-ai-response.md", response);
                 }
                 SwingUtilities.invokeLater(() -> {
                     pulsing = false;
@@ -1492,12 +1492,13 @@ public class AIChatPanel extends JPanel {
     }
 
     /**
-     * Write content to a file in the user's home directory (developer mode only).
+     * Write content to an owner-only (600) file in ~/.config/glowingcat (developer mode only).
+     * A copy left in the home directory by older versions is moved there first.
      */
     private static void writeDevFile(String filename, String content) {
         try {
-            java.nio.file.Path path = java.nio.file.Path.of(System.getProperty("user.home"), filename);
-            java.nio.file.Files.writeString(path, content, StandardCharsets.UTF_8);
+            java.nio.file.Path path = ConfigPaths.file(filename, "." + filename);
+            ConfigPaths.writeString(path, content);
         } catch (Exception e) {
             // Non-fatal — developer convenience only
         }

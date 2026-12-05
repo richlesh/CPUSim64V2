@@ -272,14 +272,14 @@ mjx-container svg {
 }
 
 /* GitHub-style alerts / callouts (> [!NOTE] etc.) */
-.markdown-alert { border-left: 4px solid #888; padding: 8px 16px; margin: 12px 0; border-radius: 4px; }
-.markdown-alert > p { margin: 4px 0; }
-.markdown-alert-title { font-weight: 600; }
-.markdown-alert-note { border-left-color: #0969da; } .markdown-alert-note .markdown-alert-title { color: #0969da; }
-.markdown-alert-tip { border-left-color: #1a7f37; } .markdown-alert-tip .markdown-alert-title { color: #1a7f37; }
-.markdown-alert-important { border-left-color: #8250df; } .markdown-alert-important .markdown-alert-title { color: #8250df; }
-.markdown-alert-warning { border-left-color: #9a6700; } .markdown-alert-warning .markdown-alert-title { color: #9a6700; }
-.markdown-alert-caution { border-left-color: #cf222e; } .markdown-alert-caution .markdown-alert-title { color: #cf222e; }
+.callout { border-left: 4px solid #888; padding: 8px 16px; margin: 12px 0; border-radius: 4px; }
+.callout > p { margin: 4px 0; }
+.callout-title { font-weight: 600; }
+.callout-note { border-left-color: #0969da; } .callout-note .callout-title { color: #0969da; }
+.callout-tip { border-left-color: #1a7f37; } .callout-tip .callout-title { color: #1a7f37; }
+.callout-important { border-left-color: #8250df; } .callout-important .callout-title { color: #8250df; }
+.callout-warning { border-left-color: #9a6700; } .callout-warning .callout-title { color: #9a6700; }
+.callout-caution { border-left-color: #cf222e; } .callout-caution .callout-title { color: #cf222e; }
 
 /* Per-code-block copy button */
 .code-block {

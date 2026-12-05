@@ -884,7 +884,7 @@ Here `main.asm` does not include `util.asm`; both are inputs of `assemble.sh -o`
 
 ### Libraries
 
-When a file is assembled with `-r`, an `#include` of an `.asm` file is not copied into the module. The included file is still read for its `#define`s, macros and function signatures, so `#call` and `#macro` work as usual. Its labels can be used without `#extern`, but the link only succeeds for those that the included file exports. The linker links in the included file's own module. It finds that module in `obj/` next to the included file, or for the system and ADT libraries in `~/.cpusim64/modules/`. It assembles the module when it is missing or out of date. Included `.def` files are copied in as before. The system and ADT libraries export all their labels (`#export *`).
+When a file is assembled with `-r`, an `#include` of an `.asm` file is not copied into the module. The included file is still read for its `#define`s, macros and function signatures, so `#call` and `#macro` work as usual. Its labels can be used without `#extern`, but the link only succeeds for those that the included file exports. The linker links in the included file's own module. It finds that module in `obj/` next to the included file, or for the system and ADT libraries in `~/.config/glowingcat/cpusim64/modules/`. It assembles the module when it is missing or out of date. Included `.def` files are copied in as before. The system and ADT libraries export all their labels (`#export *`).
 
 ### Program layout and link errors
 

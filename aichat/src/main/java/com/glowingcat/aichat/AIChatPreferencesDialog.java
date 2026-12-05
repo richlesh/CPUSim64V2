@@ -15,7 +15,7 @@ import java.util.regex.*;
 
 /**
  * Standalone dialog for AI Chat preferences. Saves settings to
- * ~/.glowingcat-ai-settings.json via AIChatPreferences.
+ * ~/.config/glowingcat/ai-settings.json via AIChatPreferences.
  */
 public class AIChatPreferencesDialog extends JDialog {
 

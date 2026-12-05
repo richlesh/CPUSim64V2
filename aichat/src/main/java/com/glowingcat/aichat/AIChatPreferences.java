@@ -12,12 +12,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 
 /**
- * AI Chat preferences stored in ~/.glowingcat-ai-settings.json.
+ * AI Chat preferences stored in ~/.config/glowingcat/ai-settings.json (owner-only, 600).
  * This is a standalone settings class shared across all Glowing Cat apps.
  */
 public class AIChatPreferences {
 
-    private static final String SETTINGS_FILENAME = ".glowingcat-ai-settings.json";
+    private static final String SETTINGS_FILENAME = "ai-settings.json";
+    private static final String LEGACY_SETTINGS_FILENAME = ".glowingcat-ai-settings.json";
 
     /** LLM vendor name. */
     private String llmVendor = "OpenAI";
@@ -103,8 +104,13 @@ public class AIChatPreferences {
 
     // --- Load / Save ---
 
+    /** Location of the AI settings file; moves a legacy {@code ~/.glowingcat-ai-settings.json} there. */
+    public static Path settingsPath() {
+        return ConfigPaths.file(SETTINGS_FILENAME, LEGACY_SETTINGS_FILENAME);
+    }
+
     private static Path getSettingsPath() {
-        return Paths.get(System.getProperty("user.home"), SETTINGS_FILENAME);
+        return settingsPath();
     }
 
     public static AIChatPreferences load() {
@@ -126,7 +132,7 @@ public class AIChatPreferences {
     public void save() {
         Path path = getSettingsPath();
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+        try (Writer writer = ConfigPaths.newWriter(path)) {
             gson.toJson(this, writer);
         } catch (IOException e) {
             // Silently fail - preferences are non-critical

@@ -277,11 +277,11 @@ mjx-container svg {
 <tbody>
 <tr>
 <td>macOS, Linux</td>
-<td>~/.cpusim64/compilers</td>
+<td>~/.config/glowingcat/cpusim64/compilers</td>
 </tr>
 <tr>
 <td>Windows</td>
-<td>%USERPROFILE%\.cpusim64\compilers</td>
+<td>%USERPROFILE%\.config\glowingcat\cpusim64\compilers</td>
 </tr>
 </tbody>
 </table>
@@ -299,7 +299,7 @@ mjx-container svg {
 <p><code>tests/</code>, <code>obj/</code> and <code>output/</code> folders are not copied.</p>
 </li>
 <li>
-<p>The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in <code>~/.cpusim64/cache/compilers</code>.</p>
+<p>The built-in folder is never used or changed. If a plug-in's folder cannot be written to, the IDE builds a copy in <code>~/.config/glowingcat/cpusim64/cache/compilers</code>.</p>
 </li>
 </ul>
 <p>Every sub-folder that contains a <code>config.properties</code> file is a plug-in. The folder name is the plug-in's name: it is the menu item under File <img class="kbd-symbol" role="img" alt="→" aria-label="→" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2054.69%2054.69%22%3E%3Cpath%20d=%22M0.00%2029.83%20L0.00%2024.90%20L47.51%2025.10%20L43.02%2019.48%20L42.97%2012.74%20L54.69%2027.39%20L42.97%2041.94%20L42.92%2035.64%20L47.46%2030.08%20Z%22%20fill=%22black%22/%3E%3C/svg%3E" style="height:0.547em;width:0.547em;vertical-align:middle;display:inline-block"/> New Compiler and the title of the window.</p>
@@ -507,7 +507,7 @@ compiler_stack: 1M
 <h2 id="writing-a-compiler-of-your-own">Writing a compiler of your own</h2>
 <ol>
 <li>
-<p>Create <code>~/.cpusim64/compilers/&lt;name&gt;/</code>.</p>
+<p>Create <code>~/.config/glowingcat/cpusim64/compilers/&lt;name&gt;/</code>.</p>
 </li>
 <li>
 <p>Add <code>config.properties</code> with at least <code>compiler_source</code>, and the compiler's <code>.asm</code> files. The compiler reads the file named by its first argument (see <code>iARGC</code>/<code>iARGS</code> in the <a href="Interrupt_Reference.html">Interrupt Reference</a>) and writes <code>&lt;source&gt;.asm</code>.</p>

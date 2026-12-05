@@ -17,7 +17,7 @@ import java.util.stream.Stream;
  * A compiler written in CPUSim64 assembly language that the IDE can use to edit
  * and run another programming language (for example C11).
  *
- * <p>Each plugin is a folder inside the user's {@code ~/.cpusim64/compilers}
+ * <p>Each plugin is a folder inside the user's {@code ~/.config/glowingcat/cpusim64/compilers}
  * directory, and only those are used. The compilers that come with the IDE
  * (its own {@code compilers} directory) are copied there on the first run and
  * copied again when the IDE has newer files (see {@link #syncBuiltIns}); the
@@ -66,14 +66,19 @@ public final class CompilerPlugin {
 
     public static final String COMPILERS_DIR_PROPERTY = "cpusim64.compilers";
 
-    /** The plugins: {@code ~/.cpusim64/compilers}. */
+    /** The plugins: {@code ~/.config/glowingcat/cpusim64/compilers}. */
     public static Path userCompilersDir() {
-        return Path.of(System.getProperty("user.home"), ".cpusim64", "compilers");
+        return configDir().resolve("compilers");
     }
 
-    /** Where a plugin whose folder cannot be written to is copied and built: {@code ~/.cpusim64/cache/compilers}. */
+    /** Where a plugin whose folder cannot be written to is copied and built: {@code ~/.config/glowingcat/cpusim64/cache/compilers}. */
     static Path cacheDir() {
-        return Path.of(System.getProperty("user.home"), ".cpusim64", "cache", "compilers");
+        return configDir().resolve("cache").resolve("compilers");
+    }
+
+    /** {@code ~/.config/glowingcat/cpusim64} (owner-only); a legacy {@code ~/.cpusim64} is moved there. */
+    public static Path configDir() {
+        return com.glowingcat.aichat.ConfigPaths.dir("cpusim64", ".cpusim64");
     }
 
     private final String name;
@@ -244,7 +249,7 @@ public final class CompilerPlugin {
     private static boolean synced;
 
     /**
-     * All plugins of {@code ~/.cpusim64/compilers}, sorted by name. The first
+     * All plugins of {@code ~/.config/glowingcat/cpusim64/compilers}, sorted by name. The first
      * call in a run of the IDE first syncs the built-in plugins into it.
      */
     public static synchronized List<CompilerPlugin> discover() {
@@ -322,7 +327,7 @@ public final class CompilerPlugin {
     /**
      * The folder in which the compiler is assembled and run. Normally the plugin
      * folder itself; if that cannot be written to, a copy of the plugin
-     * (without tests and obj) is kept in {@code ~/.cpusim64/cache/compilers/<name>}
+     * (without tests and obj) is kept in {@code ~/.config/glowingcat/cpusim64/cache/compilers/<name>}
      * and used instead.
      */
     public Path workingRoot() throws IOException {
