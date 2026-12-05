@@ -76,6 +76,126 @@ public class AnthropicClient implements LLMClient {
         return content;
     }
 
+    @Override
+    public boolean supportsTools() {
+        return true;
+    }
+
+    @Override
+    public AgentMessage.Reply chatWithTools(String systemPrompt, List<AgentMessage> messages,
+                                            List<AgentTools.ToolSpec> tools) throws Exception {
+        com.google.gson.JsonObject body = new com.google.gson.JsonObject();
+        body.addProperty("model", model);
+        body.addProperty("max_tokens", 128000);
+        if (systemPrompt != null && !systemPrompt.isEmpty()) {
+            // Cache the large, stable system prompt (see chat()).
+            com.google.gson.JsonObject block = new com.google.gson.JsonObject();
+            block.addProperty("type", "text");
+            block.addProperty("text", systemPrompt);
+            com.google.gson.JsonObject cache = new com.google.gson.JsonObject();
+            cache.addProperty("type", "ephemeral");
+            block.add("cache_control", cache);
+            com.google.gson.JsonArray sys = new com.google.gson.JsonArray();
+            sys.add(block);
+            body.add("system", sys);
+        }
+        com.google.gson.JsonArray msgs = new com.google.gson.JsonArray();
+        com.google.gson.JsonArray pendingResults = null; // consecutive tool results go in one user message
+        for (AgentMessage m : messages) {
+            if ("tool".equals(m.role())) {
+                if (pendingResults == null) pendingResults = new com.google.gson.JsonArray();
+                com.google.gson.JsonObject r = new com.google.gson.JsonObject();
+                r.addProperty("type", "tool_result");
+                r.addProperty("tool_use_id", m.toolCallId());
+                r.addProperty("content", m.text());
+                pendingResults.add(r);
+                continue;
+            }
+            if (pendingResults != null) {
+                com.google.gson.JsonObject u = new com.google.gson.JsonObject();
+                u.addProperty("role", "user");
+                u.add("content", pendingResults);
+                msgs.add(u);
+                pendingResults = null;
+            }
+            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+            o.addProperty("role", m.role());
+            if ("assistant".equals(m.role()) && !m.toolCalls().isEmpty()) {
+                com.google.gson.JsonArray content = new com.google.gson.JsonArray();
+                if (m.text() != null && !m.text().isBlank()) {
+                    com.google.gson.JsonObject t = new com.google.gson.JsonObject();
+                    t.addProperty("type", "text");
+                    t.addProperty("text", m.text());
+                    content.add(t);
+                }
+                for (AgentMessage.ToolCall tc : m.toolCalls()) {
+                    com.google.gson.JsonObject use = new com.google.gson.JsonObject();
+                    use.addProperty("type", "tool_use");
+                    use.addProperty("id", tc.id());
+                    use.addProperty("name", tc.name());
+                    com.google.gson.JsonElement input;
+                    try { input = com.google.gson.JsonParser.parseString(tc.argumentsJson()); }
+                    catch (Exception e) { input = new com.google.gson.JsonObject(); }
+                    use.add("input", input.isJsonObject() ? input : new com.google.gson.JsonObject());
+                    content.add(use);
+                }
+                o.add("content", content);
+            } else {
+                o.addProperty("content", m.text() == null ? "" : m.text());
+            }
+            msgs.add(o);
+        }
+        if (pendingResults != null) {
+            com.google.gson.JsonObject u = new com.google.gson.JsonObject();
+            u.addProperty("role", "user");
+            u.add("content", pendingResults);
+            msgs.add(u);
+        }
+        body.add("messages", msgs);
+        com.google.gson.JsonArray toolArr = new com.google.gson.JsonArray();
+        for (AgentTools.ToolSpec t : tools) {
+            com.google.gson.JsonObject tool = new com.google.gson.JsonObject();
+            tool.addProperty("name", t.name());
+            tool.addProperty("description", t.description());
+            tool.add("input_schema", t.parameters());
+            toolArr.add(tool);
+        }
+        if (!toolArr.isEmpty()) body.add("tools", toolArr);
+
+        HttpRequest req = HttpRequest.newBuilder()
+            .uri(URI.create(baseUrl + "/messages"))
+            .header("Content-Type", "application/json")
+            .header("x-api-key", apiKey)
+            .header("anthropic-version", "2023-06-01")
+            .timeout(Duration.ofSeconds(1200))
+            .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+            .build();
+        HttpResponse<String> resp = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(30))
+            .build()
+            .send(req, HttpResponse.BodyHandlers.ofString());
+        String respBody = resp.body() == null ? "" : resp.body();
+        String snippet = respBody.substring(0, Math.min(300, respBody.length()));
+        if (resp.statusCode() != 200) throw new RuntimeException("HTTP " + resp.statusCode() + ": " + snippet);
+        com.google.gson.JsonObject root = com.google.gson.JsonParser.parseString(respBody).getAsJsonObject();
+        com.google.gson.JsonArray content = root.getAsJsonArray("content");
+        if (content == null) throw new RuntimeException("Unexpected response: " + snippet);
+        StringBuilder text = new StringBuilder();
+        List<AgentMessage.ToolCall> calls = new java.util.ArrayList<>();
+        for (com.google.gson.JsonElement el : content) {
+            com.google.gson.JsonObject block = el.getAsJsonObject();
+            String type = block.has("type") ? block.get("type").getAsString() : "";
+            if ("text".equals(type)) {
+                if (text.length() > 0) text.append("\n");
+                text.append(block.get("text").getAsString());
+            } else if ("tool_use".equals(type)) {
+                calls.add(new AgentMessage.ToolCall(block.get("id").getAsString(), block.get("name").getAsString(),
+                    block.has("input") ? block.get("input").toString() : "{}"));
+            }
+        }
+        return new AgentMessage.Reply(text.toString(), calls);
+    }
+
     private static String jsonString(String s) {
         StringBuilder sb = new StringBuilder("\"");
         for (int i = 0; i < s.length(); i++) {

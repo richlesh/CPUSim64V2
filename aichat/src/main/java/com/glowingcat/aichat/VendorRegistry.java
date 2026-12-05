@@ -17,6 +17,7 @@ public class VendorRegistry {
 
     private static final List<VendorInfo> vendors = new ArrayList<>();
     private static final Map<String, VendorInfo> vendorMap = new LinkedHashMap<>();
+    private static final List<SearchProviderInfo> searchProviders = new ArrayList<>();
 
     static {
         load();
@@ -42,6 +43,19 @@ public class VendorRegistry {
                 vendors.add(info);
                 vendorMap.put(name, info);
             }
+
+            List<Map<String, Object>> providerList = (List<Map<String, Object>>) root.get("searchProviders");
+            if (providerList != null) {
+                for (Map<String, Object> entry : providerList) {
+                    String name = String.valueOf(entry.getOrDefault("name", ""));
+                    String type = String.valueOf(entry.getOrDefault("type", ""));
+                    String endpoint = String.valueOf(entry.getOrDefault("endpoint", ""));
+                    String apiKeyUrl = String.valueOf(entry.getOrDefault("apiKeyUrl", ""));
+                    if (!name.isEmpty() && !endpoint.isEmpty()) {
+                        searchProviders.add(new SearchProviderInfo(name, type, endpoint, apiKeyUrl));
+                    }
+                }
+            }
         } catch (Exception e) {
             // Fall back to empty registry
         }
@@ -61,6 +75,23 @@ public class VendorRegistry {
     public static String[] getVendorNames() {
         return vendors.stream().map(VendorInfo::name).toArray(String[]::new);
     }
+
+    /** Web search providers from the {@code searchProviders} section, in order. */
+    public static List<SearchProviderInfo> getSearchProviders() {
+        return Collections.unmodifiableList(searchProviders);
+    }
+
+    /** Search provider by name, or null if it isn't configured. */
+    public static SearchProviderInfo getSearchProvider(String name) {
+        if (name == null) return null;
+        for (SearchProviderInfo p : searchProviders) {
+            if (p.name().equals(name)) return p;
+        }
+        return null;
+    }
+
+    /** Web search provider configuration record. */
+    public record SearchProviderInfo(String name, String type, String endpoint, String apiKeyUrl) {}
 
     /** Vendor configuration record. */
     public record VendorInfo(

@@ -32,6 +32,12 @@ public class AIChatPreferences {
     /** Custom LLM endpoint URL for Generic OpenAI API vendor. */
     private String llmEndpoint = null;
 
+    /** Web search provider name from ai_vendors.yml (searchProviders), e.g. "Brave Search". */
+    private String webSearchProvider = null;
+
+    /** Web search API keys by provider name, so switching providers keeps each key. */
+    private java.util.Map<String, String> webSearchApiKeys = null;
+
     /** Font family for the AI chat panel. */
     private String aiFontFamily = detectAIFont();
 
@@ -69,6 +75,22 @@ public class AIChatPreferences {
 
     public String getLlmEndpoint() { return llmEndpoint; }
     public void setLlmEndpoint(String llmEndpoint) { this.llmEndpoint = llmEndpoint; }
+
+    public String getWebSearchProvider() { return webSearchProvider; }
+    public void setWebSearchProvider(String webSearchProvider) { this.webSearchProvider = webSearchProvider; }
+
+    /** API key for the given search provider, or null if none is set. */
+    public String getWebSearchApiKey(String provider) {
+        return webSearchApiKeys == null || provider == null ? null : webSearchApiKeys.get(provider);
+    }
+
+    /** Sets (or, when blank, removes) the API key for the given search provider. */
+    public void setWebSearchApiKey(String provider, String key) {
+        if (provider == null) return;
+        if (webSearchApiKeys == null) webSearchApiKeys = new java.util.LinkedHashMap<>();
+        if (key == null || key.isBlank()) webSearchApiKeys.remove(provider);
+        else webSearchApiKeys.put(provider, key.trim());
+    }
 
     public String getAiFontFamily() { return aiFontFamily; }
     public void setAiFontFamily(String aiFontFamily) { this.aiFontFamily = aiFontFamily; }

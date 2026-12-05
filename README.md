@@ -222,6 +222,12 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 - Markdown table rendering in monospace for column alignment  
 - Configurable chat text colors  
 - Developer mode with prompt/response logging  
+- **Agent tools** — the AI can search the web (Brave Search or Tavily, set up in **AI Settings > Web Search** with an API key and a **Get API key...** link; providers are defined in `ai_vendors.yml`), fetch web pages, list, read and write files, and run shell commands  
+- Writing a file or running a command asks first with green **Allow**, blue **Always** (that tool, for the rest of the session) and red **Deny** buttons; each tool call is shown in the chat as a card with its arguments and result  
+- A status pane at the bottom of the AI chat shows the working folder the tools are limited to, starting with the open file's folder; **Set Directory...** chooses another for the session. Paths outside it (including through `..` or symbolic links) and `~/.config/glowingcat`, `~/.ssh`, `~/.aws`, `~/.gnupg` and keychains are refused  
+- Tools work with OpenAI-compatible vendors (including Ollama models that support tools) and Anthropic. For OpenAI, requests that may use tools go through the Responses API (`/v1/responses`), since OpenAI's reasoning models only accept tools there; another OpenAI-compatible vendor that rejects tools on Chat Completions the same way is switched to it automatically. The Generic (YAML) vendor and models without tool support answer without them. A prompt stops after 25 tool rounds  
+- If the configured embedding model isn't on the server, RAG switches to the best embedding model the same server has (e.g. `nomic-embed-text` on Ollama) instead of falling back to keyword search  
+- The chat updates messages in place, so the view doesn't flash or jump to the top while the agent works  
 
 ### **CLI Tool (`cpusim64`)**
 - Native C++ command-line interface  
@@ -253,6 +259,7 @@ CPUSim64V2/
 │   ├── pom.xml
 │   └── src/main/java/com/glowingcat/aichat/
 │       ├── AIChatPanel.java
+│       ├── AgentTools.java          (web search, file and command tools)
 │       ├── DocumentRetriever.java   (RAG retrieval)
 │       ├── EmbeddingClient.java
 │       ├── KeywordIndex.java

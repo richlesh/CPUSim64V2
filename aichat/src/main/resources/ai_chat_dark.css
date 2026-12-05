@@ -385,3 +385,32 @@ pre.change-preview-block .change-added {
     color: #ff6b6b;
     font-weight: bold;
 }
+
+/* Agent tool cards (web search, files, commands) */
+.tool-row { display: block; margin: 6px 0 6px 40px; }
+.tool-card { border: 1px solid; border-radius: 8px; padding: 8px 12px; max-width: 92%; }
+.tool-card-header { font-weight: bold; margin-bottom: 6px; }
+.tool-card-args, .tool-card-result {
+    font-family: monospace; font-size: 0.85em; border-radius: 6px; padding: 6px 8px;
+    white-space: pre-wrap; word-break: break-word; overflow-y: auto;
+}
+.tool-card-args { max-height: 160px; margin-bottom: 6px; }
+.tool-card-result { max-height: 220px; }
+.tool-card-status { font-style: italic; margin-top: 4px; }
+.tool-card-btns { margin-top: 8px; }
+.tool-card-btns button {
+    padding: 4px 14px; border-radius: 4px; border: none; cursor: pointer; margin-right: 8px; color: white;
+}
+.tool-allow-btn { background: #27ae60; }
+.tool-allow-btn:hover { background: #219a52; }
+.tool-always-btn { background: #2471a3; }
+.tool-always-btn:hover { background: #1f618d; }
+.tool-deny-btn { background: #c0392b; }
+.tool-deny-btn:hover { background: #a93226; }
+.tool-card { background: #1a2a1a; border-color: #2a4a2a; color: #ddd; }
+.tool-card.executed { background: #1a1a2a; border-color: #2a2a4a; }
+.tool-card.denied { background: #2a1a1a; border-color: #4a2a2a; }
+.tool-card-header { color: #4ade80; }
+.tool-card.executed .tool-card-header { color: #60a5fa; }
+.tool-card.denied .tool-card-header { color: #f87171; }
+.tool-card-args, .tool-card-result { background: #111; color: #ccc; }

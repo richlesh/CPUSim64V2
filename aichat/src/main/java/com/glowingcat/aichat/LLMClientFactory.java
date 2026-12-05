@@ -51,6 +51,8 @@ public class LLMClientFactory {
             ? Duration.ofSeconds(1200)
             : Duration.ofSeconds(1200);
 
-        return new OpenAIClient(baseUrl, apiKey, model, timeout);
+        // OpenAI's reasoning models only accept function tools through the Responses API
+        return new OpenAIClient(baseUrl, apiKey, model, timeout)
+            .withResponsesApi("OpenAI".equals(vendor));
     }
 }

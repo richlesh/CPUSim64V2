@@ -110,3 +110,22 @@ vendors:
     baseUrl: https://api.x.ai/v1
     clientType: openai
     embeddingModel: text-embedding-3-small
+
+# Web search providers the AI can use as a tool (AI Settings > Web Search).
+# Each entry defines:
+#   name:       Display name in the provider popup
+#   type:       Request format: "brave" (Brave Search API) or "tavily" (Tavily Search API)
+#   endpoint:   Search API URL
+#   apiKeyUrl:  Page where users get an API key (shown as the "Get API key..." link)
+# Web search is disabled for the AI unless a provider is selected and has an API key.
+
+searchProviders:
+  - name: Brave Search
+    type: brave
+    endpoint: https://api.search.brave.com/res/v1/web/search
+    apiKeyUrl: https://api-dashboard.search.brave.com/app/keys
+
+  - name: Tavily
+    type: tavily
+    endpoint: https://api.tavily.com/search
+    apiKeyUrl: https://app.tavily.com/home

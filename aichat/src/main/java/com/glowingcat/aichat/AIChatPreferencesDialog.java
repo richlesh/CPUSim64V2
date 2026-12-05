@@ -23,6 +23,12 @@ public class AIChatPreferencesDialog extends JDialog {
     private final JComboBox<String> llmModelCombo;
     private final JPasswordField llmApiKeyField;
     private final JTextField llmEndpointField;
+    private final JComboBox<String> searchProviderCombo;
+    private final JPasswordField searchApiKeyField;
+    /** Search API keys being edited, by provider, so switching providers keeps each key. */
+    private final java.util.Map<String, String> searchApiKeys = new java.util.LinkedHashMap<>();
+    /** Provider whose key is currently shown in {@link #searchApiKeyField}. */
+    private String shownSearchProvider;
     private final JComboBox<String> aiFontCombo;
     private final JComboBox<Integer> aiFontSizeCombo;
     private final JComboBox<String> aiCodeFontCombo;
@@ -62,6 +68,24 @@ public class AIChatPreferencesDialog extends JDialog {
         llmApiKeyField = new JPasswordField(prefs.getLlmApiKey() != null ? prefs.getLlmApiKey() : "", 20);
 
         llmEndpointField = new JTextField(prefs.getLlmEndpoint() != null ? prefs.getLlmEndpoint() : "", 20);
+
+        // Web search provider (from ai_vendors.yml searchProviders) and its API key
+        List<VendorRegistry.SearchProviderInfo> providers = VendorRegistry.getSearchProviders();
+        searchProviderCombo = new JComboBox<>(providers.stream().map(VendorRegistry.SearchProviderInfo::name).toArray(String[]::new));
+        for (VendorRegistry.SearchProviderInfo p : providers) {
+            String k = prefs.getWebSearchApiKey(p.name());
+            if (k != null) searchApiKeys.put(p.name(), k);
+        }
+        if (prefs.getWebSearchProvider() != null && VendorRegistry.getSearchProvider(prefs.getWebSearchProvider()) != null) {
+            searchProviderCombo.setSelectedItem(prefs.getWebSearchProvider());
+        }
+        shownSearchProvider = (String) searchProviderCombo.getSelectedItem();
+        searchApiKeyField = new JPasswordField(shownSearchProvider != null ? searchApiKeys.getOrDefault(shownSearchProvider, "") : "", 20);
+        searchProviderCombo.addActionListener(e -> {
+            rememberSearchKey();
+            shownSearchProvider = (String) searchProviderCombo.getSelectedItem();
+            searchApiKeyField.setText(shownSearchProvider != null ? searchApiKeys.getOrDefault(shownSearchProvider, "") : "");
+        });
 
         aiFontCombo = new JComboBox<>(fontFamilies);
         aiFontCombo.setSelectedItem(prefs.getAiFontFamily());
@@ -325,6 +349,51 @@ public class AIChatPreferencesDialog extends JDialog {
         panel.add(new JSeparator(), gbc);
         gbc.insets = new Insets(4, 6, 4, 6);
 
+        // Web Search (only when ai_vendors.yml lists search providers)
+        if (searchProviderCombo.getItemCount() > 0) {
+            gbc.gridy = ++row; gbc.gridx = 0; gbc.gridwidth = 2; gbc.fill = GridBagConstraints.NONE;
+            JLabel searchHeader = new JLabel(AIChatMessages.get("aichat.prefs.webSearch"));
+            searchHeader.setFont(searchHeader.getFont().deriveFont(Font.BOLD));
+            panel.add(searchHeader, gbc);
+
+            gbc.gridwidth = 1;
+            gbc.gridy = ++row; gbc.gridx = 0; gbc.fill = GridBagConstraints.NONE;
+            panel.add(new JLabel(AIChatMessages.get("aichat.prefs.searchProvider")), gbc);
+            gbc.gridx = 1; gbc.fill = GridBagConstraints.HORIZONTAL;
+            panel.add(searchProviderCombo, gbc);
+
+            gbc.gridy = ++row; gbc.gridx = 0; gbc.fill = GridBagConstraints.NONE;
+            panel.add(new JLabel(AIChatMessages.get("aichat.prefs.apiKey")), gbc);
+            gbc.gridx = 1; gbc.fill = GridBagConstraints.HORIZONTAL;
+            panel.add(searchApiKeyField, gbc);
+
+            JLabel searchKeyLink = new JLabel("<html><nobr><a href=''>" + AIChatMessages.get("aichat.prefs.getApiKey") + "</a></nobr></html>");
+            searchKeyLink.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            searchKeyLink.addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    VendorRegistry.SearchProviderInfo p =
+                        VendorRegistry.getSearchProvider((String) searchProviderCombo.getSelectedItem());
+                    if (p != null && p.apiKeyUrl() != null && !p.apiKeyUrl().isEmpty()) {
+                        try { Desktop.getDesktop().browse(URI.create(p.apiKeyUrl())); }
+                        catch (Exception ignored) {}
+                    }
+                }
+            });
+            gbc.gridy = ++row; gbc.gridx = 1; gbc.fill = GridBagConstraints.NONE;
+            panel.add(searchKeyLink, gbc);
+
+            gbc.gridy = ++row; gbc.gridx = 1; gbc.fill = GridBagConstraints.HORIZONTAL;
+            JLabel searchHint = new JLabel(AIChatMessages.get("aichat.prefs.webSearchHint"));
+            searchHint.setFont(searchHint.getFont().deriveFont(searchHint.getFont().getSize2D() - 1f));
+            searchHint.setForeground(UIManager.getColor("Label.disabledForeground"));
+            panel.add(searchHint, gbc);
+
+            gbc.gridy = ++row; gbc.gridx = 0; gbc.gridwidth = 2; gbc.fill = GridBagConstraints.HORIZONTAL;
+            gbc.insets = new Insets(10, 6, 10, 6);
+            panel.add(new JSeparator(), gbc);
+            gbc.insets = new Insets(4, 6, 4, 6);
+        }
+
         // Appearance
         gbc.gridy = ++row; gbc.gridx = 0; gbc.gridwidth = 2;
         JLabel appearHeader = new JLabel(AIChatMessages.get("aichat.prefs.appearance"));
@@ -434,6 +503,14 @@ public class AIChatPreferencesDialog extends JDialog {
 
     public boolean isConfirmed() { return confirmed; }
 
+    /** Copies the key field into the per-provider map for the provider it belongs to. */
+    private void rememberSearchKey() {
+        if (shownSearchProvider == null) return;
+        String key = new String(searchApiKeyField.getPassword()).trim();
+        if (key.isEmpty()) searchApiKeys.remove(shownSearchProvider);
+        else searchApiKeys.put(shownSearchProvider, key);
+    }
+
     public void applyTo(AIChatPreferences prefs) {
         prefs.setLlmVendor((String) llmVendorCombo.getSelectedItem());
         Object modelItem = llmModelCombo.getSelectedItem();
@@ -442,6 +519,13 @@ public class AIChatPreferencesDialog extends JDialog {
         prefs.setLlmApiKey(key.isEmpty() ? null : key);
         String endpoint = llmEndpointField.getText().trim();
         prefs.setLlmEndpoint(endpoint.isEmpty() ? null : endpoint);
+        rememberSearchKey();
+        if (searchProviderCombo.getItemCount() > 0) {
+            prefs.setWebSearchProvider((String) searchProviderCombo.getSelectedItem());
+            for (VendorRegistry.SearchProviderInfo p : VendorRegistry.getSearchProviders()) {
+                prefs.setWebSearchApiKey(p.name(), searchApiKeys.get(p.name()));
+            }
+        }
         prefs.setAiFontFamily((String) aiFontCombo.getSelectedItem());
         prefs.setAiFontSize((Integer) aiFontSizeCombo.getSelectedItem());
         prefs.setAiCodeFontFamily((String) aiCodeFontCombo.getSelectedItem());

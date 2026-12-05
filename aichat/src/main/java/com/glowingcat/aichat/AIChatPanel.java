@@ -81,6 +81,17 @@ public class AIChatPanel extends JPanel {
     private final List<ContextProvider> contextProviders;
     private final DocumentRetriever retriever;
 
+    // ---- Agent mode (tool calling) ----
+    /** Most tool-calling rounds per prompt before the agent is stopped. */
+    private static final int MAX_AGENT_STEPS = 25;
+    /** Folder chosen with Set Directory; null means follow the open document's folder. */
+    private java.nio.file.Path workingDirOverride;
+    private JLabel folderLabel;
+    /** Tools the user approved with "Always" (for the rest of this session). */
+    private final java.util.Set<String> alwaysAllowedTools = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** Set when the current model rejected tools, so later prompts skip them. */
+    private volatile boolean toolsUnsupported = false;
+
     /** Internal chat message record. */
     private static class ChatMessage {
         final String role; // "user" or "assistant"
@@ -98,6 +109,26 @@ public class AIChatPanel extends JPanel {
 
     /** A labeled supplier of additional context text for the LLM. */
     private record ContextProvider(String label, java.util.function.Supplier<String> supplier) {}
+
+    /** State of a tool call shown in the chat. */
+    private enum ToolState { PENDING, RUNNING, DONE, DENIED }
+
+    /** A tool call card in the chat: what the AI asked to run, and its result. */
+    private static class ToolCallMessage extends ChatMessage {
+        final String toolName;
+        final String argsDisplay;
+        volatile ToolState state;
+        volatile String result;
+        /** Completed with "allow", "always" or "deny" when the user clicks a button. */
+        final java.util.concurrent.CompletableFuture<String> decision = new java.util.concurrent.CompletableFuture<>();
+
+        ToolCallMessage(String toolName, String argsDisplay, ToolState state) {
+            super("tool", "");
+            this.toolName = toolName;
+            this.argsDisplay = argsDisplay;
+            this.state = state;
+        }
+    }
 
     /**
      * Create a builder for constructing an AIChatPanel.
@@ -297,9 +328,29 @@ public class AIChatPanel extends JPanel {
         };
         statusUpdater.run();
 
+        // Folder pane: the folder the AI's file tools and commands are limited to
+        folderLabel = new JLabel(" ");
+        folderLabel.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 10));
+        JButton setDirBtn = new JButton(AIChatMessages.get("aichat.folder.set"));
+        setDirBtn.setFont(setDirBtn.getFont().deriveFont(10f));
+        setDirBtn.setMargin(new Insets(1, 6, 1, 6));
+        setDirBtn.addActionListener(e -> chooseWorkingDir());
+        JPanel folderPane = new JPanel(new BorderLayout(6, 0));
+        folderPane.setBorder(BorderFactory.createEmptyBorder(0, 4, 2, 4));
+        folderPane.add(folderLabel, BorderLayout.CENTER);
+        folderPane.add(setDirBtn, BorderLayout.EAST);
+        updateFolderLabel();
+        // Follow the open document's folder (e.g. after Open or Save As) until the user sets one
+        javax.swing.Timer folderTimer = new javax.swing.Timer(1000, e -> updateFolderLabel());
+        folderTimer.start();
+
+        JPanel statusPanel = new JPanel(new BorderLayout());
+        statusPanel.add(statusBar, BorderLayout.NORTH);
+        statusPanel.add(folderPane, BorderLayout.SOUTH);
+
         JPanel southPanel = new JPanel(new BorderLayout());
         southPanel.add(inputPanel, BorderLayout.CENTER);
-        southPanel.add(statusBar, BorderLayout.SOUTH);
+        southPanel.add(statusPanel, BorderLayout.SOUTH);
 
         add(southPanel, BorderLayout.SOUTH);
 
@@ -327,6 +378,7 @@ public class AIChatPanel extends JPanel {
             Object helper = helperClass.getDeclaredConstructor(Object.class, Runnable.class)
                 .newInstance(chatBridge, (Runnable) this::renderChat);
             webViewHelper = helper;
+            helperClass.getMethod("setOnLoaded", Runnable.class).invoke(helper, (Runnable) this::onChatPageLoaded);
             java.awt.Component fxPanel = (java.awt.Component) helperClass.getField("fxPanel").get(helper);
             add(fxPanel, BorderLayout.CENTER);
             // Move Swing keyboard focus here on click so Edit > Copy targets the chat selection.
@@ -397,6 +449,10 @@ public class AIChatPanel extends JPanel {
 
         for (int i = 0; i < chatMessages.size(); i++) {
             ChatMessage msg = chatMessages.get(i);
+            if (msg instanceof ToolCallMessage tm) {
+                fallbackChatPanel.add(buildFallbackToolCard(i, tm, codeFont));
+                continue;
+            }
             JPanel row = new JPanel(new BorderLayout(6, 0));
             row.setOpaque(false);
             row.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
@@ -542,6 +598,61 @@ public class AIChatPanel extends JPanel {
         });
     }
 
+    /** Swing version of a tool card for the fallback renderer. */
+    private JPanel buildFallbackToolCard(int index, ToolCallMessage tm, Font codeFont) {
+        JPanel card = new JPanel(new BorderLayout(0, 4));
+        Color bg = switch (tm.state) {
+            case DONE -> new Color(0xE3F2FD);
+            case DENIED -> new Color(0xFDE8E8);
+            default -> new Color(0xE8F5E9);
+        };
+        card.setBackground(bg);
+        card.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createEmptyBorder(4, 34, 4, 4),
+            BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(bg.darker()),
+                BorderFactory.createEmptyBorder(6, 8, 6, 8))));
+        card.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
+        String icon = tm.state == ToolState.DONE ? "\u2713 " : tm.state == ToolState.DENIED ? "\u2717 " : "\u26A1 ";
+        JLabel header = new JLabel(icon + tm.toolName);
+        header.setFont(header.getFont().deriveFont(Font.BOLD));
+        card.add(header, BorderLayout.NORTH);
+        String body = tm.argsDisplay == null ? "" : tm.argsDisplay;
+        if (tm.state == ToolState.DONE && tm.result != null) {
+            String r = tm.result.length() > 3000 ? tm.result.substring(0, 3000) + "\n\u2026" : tm.result;
+            body += "\n\n" + r;
+        } else if (tm.state == ToolState.DENIED) {
+            body += "\n\n" + AIChatMessages.get("aichat.tool.denied");
+        } else if (tm.state == ToolState.RUNNING) {
+            body += "\n\n" + AIChatMessages.get("aichat.tool.running");
+        }
+        JTextArea text = new JTextArea(body);
+        text.setFont(codeFont);
+        text.setLineWrap(true);
+        text.setEditable(false);
+        text.setOpaque(false);
+        card.add(text, BorderLayout.CENTER);
+        if (tm.state == ToolState.PENDING) {
+            JPanel btns = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 2));
+            btns.setOpaque(false);
+            Object[][] defs = {
+                {"allow", "aichat.tool.allow", new Color(0x27AE60)},
+                {"always", "aichat.tool.always", new Color(0x2471A3)},
+                {"deny", "aichat.tool.deny", new Color(0xC0392B)}};
+            for (Object[] d : defs) {
+                JButton b = new JButton(AIChatMessages.get((String) d[1]));
+                b.setBackground((Color) d[2]);
+                b.setForeground(Color.WHITE);
+                b.setOpaque(true);
+                b.setBorderPainted(false);
+                String decision = (String) d[0];
+                b.addActionListener(e -> resolveToolDecision(index, decision));
+                btns.add(b);
+            }
+            card.add(btns, BorderLayout.SOUTH);
+        }
+        return card;
+    }
+
     private static ImageIcon loadScaledIcon(String resource, int size) {
         var url = AIChatPanel.class.getResource(resource);
         if (url != null) {
@@ -669,6 +780,11 @@ public class AIChatPanel extends JPanel {
             });
         }
 
+        /** Called when the user clicks Allow, Always or Deny on a tool card. */
+        public void toolDecision(int index, String decision) {
+            SwingUtilities.invokeLater(() -> resolveToolDecision(index, decision));
+        }
+
         /** Called when user clicks the cancel button during thinking. */
         public void cancelRequest() {
             SwingUtilities.invokeLater(() -> cancelCurrentRequest());
@@ -703,6 +819,7 @@ public class AIChatPanel extends JPanel {
      */
     public void refreshPreferences() {
         this.llmClient = null;
+        this.toolsUnsupported = false;
     }
 
     /** Set or replace the prompt nag callback at runtime. */
@@ -833,6 +950,16 @@ public class AIChatPanel extends JPanel {
             }
         }
 
+        // Ensure we have an LLM client
+        if (llmClient == null) {
+            llmClient = LLMClientFactory.create(aiPreferences);
+        }
+        final boolean useTools = llmClient.supportsTools() && !toolsUnsupported;
+        final java.nio.file.Path workDir = currentWorkingDir();
+        if (useTools) {
+            context += "\n\n" + agentNote(workDir);
+        }
+
         if (messages.isEmpty()) {
             messages.add(Map.of("role", "system", "content", systemPrompt));
         }
@@ -861,20 +988,19 @@ public class AIChatPanel extends JPanel {
             writeDevFile("glowingcat-ai-prompt.md", fullUserMessage);
         }
 
-        // Ensure we have an LLM client
-        if (llmClient == null) {
-            llmClient = LLMClientFactory.create(aiPreferences);
-        }
-
         sendBtn.setEnabled(false);
         pulsing = true;
+        scrollToBottomOnSync = true;
         renderChat();
 
         final LLMClient client = llmClient;
         final List<Map<String, String>> outboundMessages = turnMessages;
         currentThread = new Thread(() -> {
             try {
-                String response = client.chat(outboundMessages, systemPrompt);
+                String response = useTools
+                    ? runAgent(client, outboundMessages, workDir)
+                    : client.chat(outboundMessages, systemPrompt);
+                if (response == null) return; // cancelled
                 // Keep the history clean too, so the model doesn't copy a doubled fence later
                 String historyText = (!"text".equals(contentType) && !"markdown".equals(contentType))
                     ? unwrapNestedCodeFences(response.replace("\r\n", "\n").replace("\r", "\n")) : response;
@@ -904,11 +1030,177 @@ public class AIChatPanel extends JPanel {
         currentThread.start();
     }
 
+    // ---- Agent mode -------------------------------------------------------------------
+
+    /**
+     * The folder the AI's file tools and commands are limited to: the folder chosen with
+     * Set Directory, otherwise the open document's folder; null if neither exists.
+     */
+    private java.nio.file.Path currentWorkingDir() {
+        if (workingDirOverride != null && Files.isDirectory(workingDirOverride)) return workingDirOverride;
+        String fp = editor.getFilepath();
+        if (fp == null || fp.isBlank()) return null;
+        try {
+            java.nio.file.Path parent = java.nio.file.Path.of(fp).toAbsolutePath().getParent();
+            return parent != null && Files.isDirectory(parent) ? parent : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private void updateFolderLabel() {
+        if (folderLabel == null) return;
+        java.nio.file.Path dir = currentWorkingDir();
+        String text = dir != null
+            ? AIChatMessages.get("aichat.folder", dir.toString())
+            : AIChatMessages.get("aichat.folder.none");
+        if (!text.equals(folderLabel.getText())) {
+            folderLabel.setText(text);
+            folderLabel.setToolTipText(dir != null ? dir.toString() : null);
+        }
+    }
+
+    /** Lets the user pick the folder the AI may read, write and run commands in. */
+    private void chooseWorkingDir() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+        chooser.setDialogTitle(AIChatMessages.get("aichat.folder.choose"));
+        java.nio.file.Path current = currentWorkingDir();
+        if (current != null) chooser.setCurrentDirectory(current.toFile());
+        if (chooser.showOpenDialog(SwingUtilities.getWindowAncestor(this)) == JFileChooser.APPROVE_OPTION
+                && chooser.getSelectedFile() != null) {
+            workingDirOverride = chooser.getSelectedFile().toPath().toAbsolutePath();
+            updateFolderLabel();
+        }
+    }
+
+    /** Per-turn instructions describing the agent tools and the working folder. */
+    private String agentNote(java.nio.file.Path workDir) {
+        StringBuilder sb = new StringBuilder("Agent tools: you can call tools to search the web, fetch web pages");
+        if (workDir != null) {
+            sb.append(", list, read and write files, and run shell commands. File paths are relative to the working folder ")
+              .append(workDir).append(", and commands run there. Files outside this folder cannot be accessed.");
+        } else {
+            sb.append(". No working folder is set, so file and command tools are unavailable.");
+        }
+        sb.append(" The user approves each file write and command, and may deny it.")
+          .append(" To change the current document, use the change format described above instead of write_file.")
+          .append(" Use tools only when they help answer the request.");
+        return sb.toString();
+    }
+
+    /**
+     * Runs the tool-calling loop: sends the conversation with the tool definitions, runs
+     * the tools the model asks for (asking the user first for writes and commands), and
+     * repeats until the model answers without tool calls. Runs on the worker thread.
+     *
+     * @return the model's final text, or null if cancelled
+     */
+    private String runAgent(LLMClient client, List<Map<String, String>> outbound, java.nio.file.Path workDir)
+            throws Exception {
+        AgentTools tools = AgentTools.fromPreferences(aiPreferences, workDir);
+        List<AgentTools.ToolSpec> specs = tools.specs();
+        List<AgentMessage> conv = new ArrayList<>();
+        for (Map<String, String> m : outbound) {
+            String role = m.get("role");
+            if ("user".equals(role)) conv.add(AgentMessage.user(m.get("content")));
+            else if ("assistant".equals(role)) conv.add(AgentMessage.assistant(m.get("content"), List.of()));
+        }
+
+        for (int step = 0; step < MAX_AGENT_STEPS; step++) {
+            if (Thread.currentThread().isInterrupted()) return null;
+            AgentMessage.Reply reply;
+            try {
+                reply = client.chatWithTools(systemPrompt, conv, specs);
+            } catch (LLMClient.ToolsUnsupportedException e) {
+                if (step > 0) throw e;
+                // The model can't use tools: answer without them from now on.
+                toolsUnsupported = true;
+                postMessage(new ChatMessage("assistant", AIChatMessages.get("aichat.tool.unsupported")));
+                return client.chat(outbound, systemPrompt);
+            }
+            if (Thread.currentThread().isInterrupted()) return null;
+            if (!reply.hasToolCalls()) return reply.text() == null ? "" : reply.text();
+
+            conv.add(AgentMessage.assistant(reply.text(), reply.toolCalls()));
+            if (reply.text() != null && !reply.text().isBlank()) {
+                postMessage(new ChatMessage("assistant", reply.text()));
+            }
+            for (AgentMessage.ToolCall call : reply.toolCalls()) {
+                if (Thread.currentThread().isInterrupted()) return null;
+                boolean ask = AgentTools.needsApproval(call.name()) && !alwaysAllowedTools.contains(call.name());
+                ToolCallMessage card = new ToolCallMessage(call.name(),
+                    AgentTools.describeArguments(call.name(), call.argumentsJson()),
+                    ask ? ToolState.PENDING : ToolState.RUNNING);
+                pulsing = !ask;
+                postMessage(card);
+
+                boolean approved = true;
+                if (ask) {
+                    String decision;
+                    try {
+                        decision = card.decision.get();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return null;
+                    }
+                    if ("always".equals(decision)) alwaysAllowedTools.add(call.name());
+                    approved = !"deny".equals(decision);
+                    pulsing = true;
+                }
+
+                String result;
+                if (approved) {
+                    card.state = ToolState.RUNNING;
+                    refreshChatLater();
+                    result = tools.execute(call.name(), call.argumentsJson());
+                    if (Thread.currentThread().isInterrupted()) return null;
+                    card.result = result;
+                    card.state = ToolState.DONE;
+                } else {
+                    result = "The user denied this tool call.";
+                    card.state = ToolState.DENIED;
+                }
+                refreshChatLater();
+                conv.add(AgentMessage.toolResult(call.id(), result));
+            }
+        }
+        return AIChatMessages.get("aichat.tool.maxSteps", MAX_AGENT_STEPS);
+    }
+
+    /** Adds a message to the chat from the worker thread. */
+    private void postMessage(ChatMessage msg) {
+        SwingUtilities.invokeLater(() -> {
+            chatMessages.add(msg);
+            renderChat();
+        });
+    }
+
+    private void refreshChatLater() {
+        SwingUtilities.invokeLater(this::renderChat);
+    }
+
+    /** Completes a pending tool approval with "allow", "always" or "deny". Runs on the EDT. */
+    private void resolveToolDecision(int index, String decision) {
+        if (index < 0 || index >= chatMessages.size()) return;
+        if (!(chatMessages.get(index) instanceof ToolCallMessage tm) || tm.state != ToolState.PENDING) return;
+        String d = "allow".equals(decision) || "always".equals(decision) ? decision : "deny";
+        tm.state = "deny".equals(d) ? ToolState.DENIED : ToolState.RUNNING;
+        tm.decision.complete(d);
+        renderChat();
+    }
+
     /** Cancel the in-flight LLM request, reset the thinking indicator, and re-enable input. */
     private void cancelCurrentRequest() {
         Thread t = currentThread;
         if (t != null) {
             t.interrupt();
+        }
+        for (ChatMessage m : chatMessages) {
+            if (m instanceof ToolCallMessage tm && tm.state == ToolState.PENDING) {
+                tm.state = ToolState.DENIED;
+                tm.decision.complete("deny");
+            }
         }
         pulsing = false;
         if (thinkingTimer != null) { thinkingTimer.stop(); thinkingTimer = null; }
@@ -1158,16 +1450,147 @@ public class AIChatPanel extends JPanel {
         }
     }
 
-    /** Render the full chat as HTML and load into WebView or fallback. */
+    /** Styles of the page currently loaded in the WebView; a change needs a full reload. */
+    private String loadedShellKey;
+    /** Set when the chat changed while the WebView was still loading the page. */
+    private boolean renderPending;
+    /** Set when the user sends a prompt, so the next update scrolls to the bottom. */
+    private boolean scrollToBottomOnSync;
+    private static final com.google.gson.Gson GSON = new com.google.gson.Gson();
+
+    /**
+     * Render the chat. The first render (and any change of theme, fonts or colors) loads
+     * the full page; after that only the messages that changed are updated in place, so the
+     * view doesn't flash or scroll to the top. Falls back to the Swing renderer without WebView.
+     */
     private void renderChat() {
-        String html = buildChatHtml();
         if (useWebView && webViewHelper != null) {
             try {
-                webViewHelper.getClass().getMethod("loadContent", String.class).invoke(webViewHelper, html);
+                Class<?> hc = webViewHelper.getClass();
+                String key = shellKey();
+                if (key.equals(loadedShellKey)) {
+                    if ((boolean) hc.getMethod("isLoaded").invoke(webViewHelper)) {
+                        hc.getMethod("runScript", String.class).invoke(webViewHelper, buildSyncScript());
+                    } else {
+                        renderPending = true; // applied when the load finishes
+                    }
+                    return;
+                }
+                // Before the WebView exists the load is refused; onReady renders again later.
+                if ((boolean) hc.getMethod("loadContent", String.class).invoke(webViewHelper, buildChatHtml())) {
+                    loadedShellKey = key;
+                    renderPending = false;
+                }
             } catch (Exception ignored) {}
         } else if (fallbackChatPanel != null) {
             renderFallbackChat();
         }
+    }
+
+    /** Called (on the EDT) when the WebView finishes loading a page. */
+    private void onChatPageLoaded() {
+        // Always bring the page up to date: messages may have changed while it loaded.
+        renderPending = false;
+        if (loadedShellKey != null && loadedShellKey.equals(shellKey())) {
+            try {
+                webViewHelper.getClass().getMethod("runScript", String.class).invoke(webViewHelper, buildSyncScript());
+            } catch (Exception ignored) {}
+        }
+    }
+
+    /** Everything that affects the page's styles rather than its messages. */
+    private String shellKey() {
+        return darkMode + "|" + aiPreferences.getAiFontFamily() + "|" + aiPreferences.getAiFontSize()
+            + "|" + aiPreferences.getAiCodeFontFamily() + "|" + aiPreferences.getAiCodeFontSize()
+            + "|" + (chatColors != null
+                ? chatColors.getUserPromptColor() + chatColors.getUserTextColor()
+                    + chatColors.getAiResponseColor() + chatColors.getAiTextColor()
+                : aiPreferences.getUserPromptColor() + aiPreferences.getUserTextColor()
+                    + aiPreferences.getAiResponseColor() + aiPreferences.getAiTextColor());
+    }
+
+    /** JavaScript call that brings the loaded page up to date with the current messages. */
+    private String buildSyncScript() {
+        com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
+        for (int i = 0; i < chatMessages.size(); i++) {
+            String row = buildRowHtml(i, chatMessages.get(i));
+            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+            o.addProperty("h", rowHash(row));
+            o.addProperty("html", row);
+            rows.add(o);
+        }
+        boolean force = scrollToBottomOnSync;
+        scrollToBottomOnSync = false;
+        return "syncChat(" + GSON.toJson(rows) + "," + GSON.toJson(buildThinkingHtml()) + "," + force + ");";
+    }
+
+    /** HTML for one chat message (a single root element). */
+    private String buildRowHtml(int i, ChatMessage msg) {
+        StringBuilder h = new StringBuilder();
+        if (msg instanceof ToolCallMessage tm) {
+            h.append(buildToolCardHtml(i, tm));
+        } else if ("user".equals(msg.role)) {
+            h.append("<div class=\"bubble-row\">");
+            h.append("<img class=\"bubble-icon\" src=\"").append(humanIconSrc()).append("\">");
+            h.append("<div class=\"bubble user-bubble bubble-content\">");
+            h.append(EmojiReplacer.replaceEmoji(escapeHtml(msg.markdown)));
+            h.append("</div></div>");
+        } else {
+            // AI message — render markdown as HTML
+            String renderedContent;
+            if (msg instanceof ApprovalMessage am) {
+                String explanationMd = am.explanation.isEmpty()
+                    ? AIChatMessages.get("aichat.updatedDocument")
+                    : am.explanation;
+                renderedContent = renderMarkdownToHtml(explanationMd);
+                // When the change is a diff, append an HTML preview of each
+                // change. Added lines are emphasized (bold red) and context
+                // lines are muted, so the actual changes clearly stand out.
+                // Built as HTML (not markdown) so highlight.js does not recolor it.
+                if (am.diff != null) {
+                    renderedContent += buildChangePreviewHtml(am.diff);
+                }
+            } else {
+                renderedContent = renderMarkdownToHtml(msg.markdown);
+            }
+
+            h.append("<div class=\"bubble-row\">");
+            h.append("<img class=\"bubble-icon\" src=\"").append(aiIconSrc()).append("\">");
+            h.append("<div class=\"bubble ai-bubble bubble-content\">");
+            h.append("<button class=\"copy-btn\" onclick=\"copyMarkdown(").append(i).append(")\" title=\"Copy markdown\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"/><path d=\"M3 11V2.5A1.5 1.5 0 0 1 4.5 1H11\"/></svg></button>");
+            h.append(renderedContent);
+
+            // Approval buttons
+            if (msg.isApproval) {
+                if (msg.accepted) {
+                    h.append("<div class=\"status-label\">✓ Changes accepted.</div>");
+                } else if (msg.rejected) {
+                    h.append("<div class=\"status-label\">✗ Changes rejected.</div>");
+                } else {
+                    h.append("<div class=\"approval-btns\">");
+                    h.append("<button class=\"accept-btn\" onclick=\"acceptChanges(").append(i).append(")\">Accept</button>");
+                    h.append("<button class=\"reject-btn\" onclick=\"rejectChanges(").append(i).append(")\">Reject</button>");
+                    h.append("</div>");
+                }
+            }
+
+            h.append("</div></div>");
+        }
+        return h.toString();
+    }
+
+    /** HTML for the pulsing "Thinking..." indicator, or empty when idle. */
+    private String buildThinkingHtml() {
+        if (!pulsing) return "";
+        return "<div class=\"thinking\"><img class=\"bubble-icon\" src=\"" + aiIconSrc() + "\">"
+            + AIChatMessages.get("aichat.thinking")
+            + "<button class=\"cancel-btn\" onclick=\"cancelRequest()\" title=\""
+            + AIChatMessages.get("aichat.cancel") + "\">\u2715</button></div>";
+    }
+
+    /** Short fingerprint of a row's HTML, so the page only replaces rows that changed. */
+    private static String rowHash(String rowHtml) {
+        return Integer.toHexString(rowHtml.hashCode()) + "-" + rowHtml.length();
     }
 
     private String buildChatHtml() {
@@ -1226,6 +1649,39 @@ public class AIChatPanel extends JPanel {
         html.append("function acceptChanges(idx) { if(window.chatBridge) window.chatBridge.acceptChanges(idx); }");
         html.append("function rejectChanges(idx) { if(window.chatBridge) window.chatBridge.rejectChanges(idx); }");
         html.append("function cancelRequest() { if(window.chatBridge) window.chatBridge.cancelRequest(); }");
+        html.append("function toolDecision(idx, d) { if(window.chatBridge) window.chatBridge.toolDecision(idx, d); }");
+        // In-place updates: Java calls syncChat() with every row's HTML and fingerprint, and
+        // only rows whose fingerprint changed are replaced. The page isn't reloaded, so it
+        // doesn't flash or jump to the top, and older messages keep their rendering.
+        html.append("function decorateRow(el) {");
+        html.append("  if(window.mermaid){ var nodes=[]; el.querySelectorAll('pre code.language-mermaid').forEach(function(c){");
+        html.append("    var pre=c.parentElement; var div=document.createElement('div'); div.className='mermaid'; div.textContent=c.textContent;");
+        html.append("    pre.parentElement.replaceChild(div,pre); nodes.push(div); });");
+        html.append("    if(nodes.length){ try { mermaid.run({nodes: nodes}); } catch(e) {} } }");
+        html.append("  if(window.hljs){ el.querySelectorAll('pre code').forEach(function(c){ try { hljs.highlightElement(c); } catch(e) {} }); }");
+        html.append("  if(window.MathJax && MathJax.typesetPromise){ try { MathJax.typesetPromise([el]); } catch(e) {} }");
+        html.append("  if(typeof addCodeCopyButtons==='function') addCodeCopyButtons();");
+        html.append("}");
+        html.append("function syncChat(rows, thinking, force) {");
+        html.append("  var chat=document.getElementById('chat'); if(!chat) return;");
+        html.append("  var doc=document.documentElement;");
+        html.append("  var nearBottom=(window.innerHeight+window.pageYOffset)>=(doc.scrollHeight-60);");
+        html.append("  for(var i=0;i<rows.length;i++){");
+        html.append("    var el=chat.children[i];");
+        html.append("    if(el && el.getAttribute('data-h')===rows[i].h) continue;");
+        html.append("    var nu=document.createElement('div'); nu.className='chat-item'; nu.setAttribute('data-h', rows[i].h); nu.innerHTML=rows[i].html;");
+        html.append("    if(el) chat.replaceChild(nu, el); else chat.appendChild(nu);");
+        html.append("    decorateRow(nu);");
+        html.append("  }");
+        html.append("  while(chat.children.length>rows.length) chat.removeChild(chat.lastElementChild);");
+        html.append("  var th=document.getElementById('thinking');");
+        html.append("  if(th && th.getAttribute('data-t')!==thinking){ th.innerHTML=thinking; th.setAttribute('data-t', thinking); }");
+        // Follow new output only when already at the bottom (or the user just sent a prompt),
+        // so scrolling up to read earlier messages isn't interrupted.
+        html.append("  if(nearBottom||force){ window.scrollTo(0, doc.scrollHeight);");
+        // Diagrams and math finish rendering a moment later and can make the page taller.
+        html.append("    setTimeout(function(){ window.scrollTo(0, document.documentElement.scrollHeight); }, 400); }");
+        html.append("}");
         html.append("function copyMarkdown(idx) {");
         html.append("  if(window.chatBridge) window.chatBridge.copyMarkdown(idx);");
         html.append("  var btn = event.currentTarget;");
@@ -1248,6 +1704,7 @@ public class AIChatPanel extends JPanel {
         html.append("  if(!wrap) return;");
         html.append("  var collapsed = wrap.classList.toggle('collapsed');");
         html.append("  btn.textContent = collapsed ? CODE_SHOW : CODE_HIDE;");
+        html.append("  codeBlockState[wrap.getAttribute('data-key')] = !collapsed;");
         html.append("  if(window.chatBridge) window.chatBridge.setCodeBlockExpanded(wrap.getAttribute('data-key'), !collapsed);");
         html.append("}");
         // Identify a code block by its message and its position inside that message.
@@ -1306,65 +1763,15 @@ public class AIChatPanel extends JPanel {
         html.append("<script>").append(WebResources.lightboxJs()).append("</script>");
         html.append("</head><body dir=\"auto\"").append(darkMode ? " class=\"dark-mode\"" : "").append(">");
 
-        // Render all chat messages
+        // Render all chat messages; each is wrapped so later updates can replace it in place
+        html.append("<div id=\"chat\">");
         for (int i = 0; i < chatMessages.size(); i++) {
-            ChatMessage msg = chatMessages.get(i);
-            if ("user".equals(msg.role)) {
-                html.append("<div class=\"bubble-row\">");
-                html.append("<img class=\"bubble-icon\" src=\"").append(humanIconSrc()).append("\">");
-                html.append("<div class=\"bubble user-bubble bubble-content\">");
-                html.append(EmojiReplacer.replaceEmoji(escapeHtml(msg.markdown)));
-                html.append("</div></div>");
-            } else {
-                // AI message — render markdown as HTML
-                String renderedContent;
-                if (msg instanceof ApprovalMessage am) {
-                    String explanationMd = am.explanation.isEmpty()
-                        ? AIChatMessages.get("aichat.updatedDocument")
-                        : am.explanation;
-                    renderedContent = renderMarkdownToHtml(explanationMd);
-                    // When the change is a diff, append an HTML preview of each
-                    // change. Added lines are emphasized (bold red) and context
-                    // lines are muted, so the actual changes clearly stand out.
-                    // Built as HTML (not markdown) so highlight.js does not recolor it.
-                    if (am.diff != null) {
-                        renderedContent += buildChangePreviewHtml(am.diff);
-                    }
-                } else {
-                    renderedContent = renderMarkdownToHtml(msg.markdown);
-                }
-
-                html.append("<div class=\"bubble-row\">");
-                html.append("<img class=\"bubble-icon\" src=\"").append(aiIconSrc()).append("\">");
-                html.append("<div class=\"bubble ai-bubble bubble-content\">");
-                html.append("<button class=\"copy-btn\" onclick=\"copyMarkdown(").append(i).append(")\" title=\"Copy markdown\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.5\"/><path d=\"M3 11V2.5A1.5 1.5 0 0 1 4.5 1H11\"/></svg></button>");
-                html.append(renderedContent);
-
-                // Approval buttons
-                if (msg.isApproval) {
-                    if (msg.accepted) {
-                        html.append("<div class=\"status-label\">✓ Changes accepted.</div>");
-                    } else if (msg.rejected) {
-                        html.append("<div class=\"status-label\">✗ Changes rejected.</div>");
-                    } else {
-                        html.append("<div class=\"approval-btns\">");
-                        html.append("<button class=\"accept-btn\" onclick=\"acceptChanges(").append(i).append(")\">Accept</button>");
-                        html.append("<button class=\"reject-btn\" onclick=\"rejectChanges(").append(i).append(")\">Reject</button>");
-                        html.append("</div>");
-                    }
-                }
-
-                html.append("</div></div>");
-            }
+            String row = buildRowHtml(i, chatMessages.get(i));
+            html.append("<div class=\"chat-item\" data-h=\"").append(rowHash(row)).append("\">").append(row).append("</div>");
         }
-
+        html.append("</div>");
         // Pulsing "thinking" indicator
-        if (pulsing) {
-            html.append("<div class=\"thinking\"><img class=\"bubble-icon\" src=\"").append(aiIconSrc()).append("\">");
-            html.append(AIChatMessages.get("aichat.thinking"));
-            html.append("<button class=\"cancel-btn\" onclick=\"cancelRequest()\" title=\"").append(AIChatMessages.get("aichat.cancel")).append("\">\u2715</button>");
-            html.append("</div>");
-        }
+        html.append("<div id=\"thinking\">").append(buildThinkingHtml()).append("</div>");
 
         // Auto-scroll to bottom
         html.append("<script>window.onload = function() { window.scrollTo(0, document.body.scrollHeight); ");
@@ -1382,6 +1789,50 @@ public class AIChatPanel extends JPanel {
     }
 
     /** The Show/Hide state of code blocks as a JavaScript object literal, such as {"3:0":true}. */
+    /** HTML for one tool call card, with Allow / Always / Deny while it awaits approval. */
+    private static String buildToolCardHtml(int index, ToolCallMessage tm) {
+        String cls = switch (tm.state) {
+            case DONE -> " executed";
+            case DENIED -> " denied";
+            default -> "";
+        };
+        String icon = switch (tm.state) {
+            case DONE -> "\u2713";
+            case DENIED -> "\u2717";
+            default -> "\u26A1";
+        };
+        StringBuilder h = new StringBuilder();
+        h.append("<div class=\"tool-row\"><div class=\"tool-card").append(cls).append("\">");
+        h.append("<div class=\"tool-card-header\">").append(icon).append(' ').append(escapeHtml(tm.toolName)).append("</div>");
+        if (tm.argsDisplay != null && !tm.argsDisplay.isEmpty()) {
+            h.append("<div class=\"tool-card-args\">").append(escapeHtml(tm.argsDisplay)).append("</div>");
+        }
+        switch (tm.state) {
+            case PENDING -> {
+                h.append("<div class=\"tool-card-btns\">");
+                h.append("<button class=\"tool-allow-btn\" onclick=\"toolDecision(").append(index).append(",'allow')\">")
+                 .append(escapeHtml(AIChatMessages.get("aichat.tool.allow"))).append("</button>");
+                h.append("<button class=\"tool-always-btn\" onclick=\"toolDecision(").append(index).append(",'always')\" title=\"")
+                 .append(escapeHtml(AIChatMessages.get("aichat.tool.alwaysTip"))).append("\">")
+                 .append(escapeHtml(AIChatMessages.get("aichat.tool.always"))).append("</button>");
+                h.append("<button class=\"tool-deny-btn\" onclick=\"toolDecision(").append(index).append(",'deny')\">")
+                 .append(escapeHtml(AIChatMessages.get("aichat.tool.deny"))).append("</button>");
+                h.append("</div>");
+            }
+            case RUNNING -> h.append("<div class=\"tool-card-status\">")
+                .append(escapeHtml(AIChatMessages.get("aichat.tool.running"))).append("</div>");
+            case DONE -> {
+                String r = tm.result == null ? "" : tm.result;
+                if (r.length() > 3000) r = r.substring(0, 3000) + "\n\u2026";
+                h.append("<div class=\"tool-card-result\">").append(escapeHtml(r)).append("</div>");
+            }
+            case DENIED -> h.append("<div class=\"tool-card-status\">")
+                .append(escapeHtml(AIChatMessages.get("aichat.tool.denied"))).append("</div>");
+        }
+        h.append("</div></div>");
+        return h.toString();
+    }
+
     private String codeBlockStateJson() {
         StringBuilder sb = new StringBuilder("{");
         boolean first = true;

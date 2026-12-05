@@ -21,4 +21,31 @@ public interface LLMClient {
      * @throws Exception if the request fails
      */
     String chat(List<Map<String, String>> messages, String systemPrompt) throws Exception;
+
+    /** Whether this client can send tool definitions and return tool calls. */
+    default boolean supportsTools() {
+        return false;
+    }
+
+    /**
+     * Send one agent step: the conversation so far plus the available tools. The reply
+     * contains the model's text and any tool calls it wants run.
+     *
+     * @param systemPrompt the system prompt text
+     * @param messages     the conversation (user, assistant and tool messages)
+     * @param tools        tool definitions
+     * @throws ToolsUnsupportedException if the model or server doesn't support tools
+     * @throws Exception if the request fails
+     */
+    default AgentMessage.Reply chatWithTools(String systemPrompt, List<AgentMessage> messages,
+                                             List<AgentTools.ToolSpec> tools) throws Exception {
+        throw new ToolsUnsupportedException("This AI vendor does not support tools.");
+    }
+
+    /** Thrown when the model or server rejects a request because it doesn't support tools. */
+    class ToolsUnsupportedException extends Exception {
+        public ToolsUnsupportedException(String message) {
+            super(message);
+        }
+    }
 }
