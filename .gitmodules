@@ -1,0 +1,3 @@
+[submodule "aichat"]
+	path = aichat
+	url = https://github.com/richlesh/AIChat.git

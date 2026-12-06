@@ -36,7 +36,7 @@
         <dependency>
             <groupId>com.glowingcat</groupId>
             <artifactId>aichat</artifactId>
-            <version>1.13.1</version>
+            <version>1.13.2</version>
         </dependency>
         <!-- Native Rust simulator module (pom packaging): declared so the reactor
              builds cpusim64_native before this module, guaranteeing the native
