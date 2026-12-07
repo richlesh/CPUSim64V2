@@ -5,7 +5,7 @@ target/
 !cpusim64/src/test/**/target/
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 
 .metals
 
