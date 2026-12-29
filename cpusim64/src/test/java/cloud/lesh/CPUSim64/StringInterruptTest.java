@@ -133,6 +133,31 @@ public class StringInterruptTest extends BaseTest {
 	}
 
 	@Test
+	void testFormatCenterAndStringPrecision() {
+		String src = """
+			START:
+				#include <system/string.def>
+				move	r2, "abcdefgh"
+				move	r3, 42
+				load	f1, 3.14159
+				#call	format("[{0:.4s}][{0:8.4s}][{0:>8.4}][{0:^8.3s}][{0:^6}][{0:.20}]", r2)
+				move	r28, r0
+				#call	format("[{0:^7d}][{0:^+,8d}][{0:^07d}][{0:>06d}][{1:^10.2f}][{0:^1d}]", r3, f1)
+				move	r27, r0
+				STOP
+				#def_func	format(fmt, values)
+				 	int		iFORMAT
+				 #end_func format
+				STOP
+				STOP
+			FINIS:
+			""";
+		var sim = runProgram(src).getMiddle();
+		assertEquals("[abcd][    abcd][    abcd][  abc   ][abcdefgh][abcdefgh]", sim.convertString(sim.getR(28)));
+		assertEquals("[  42   ][  +42   ][  42   ][000042][   3.14   ][42]", sim.convertString(sim.getR(27)));
+	}
+
+	@Test
 	void testConvertCase() {
 		String src = """
 			START:

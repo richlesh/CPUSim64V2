@@ -1360,9 +1360,11 @@ public class StdInterruptHandler extends InterruptHandler
 	}
 
 	// Placeholders: {}, {N}, {:spec}, {N:spec}. Without a spec the arg is a string.
-	// spec = [<|>][+| ][0][,][width][.precision][d|f|x|X|s]
+	// spec = [<|>|^][+| ][0][,][width][.precision][d|f|x|X|s]
 	// d, x, X read an integer arg; f reads a floating point arg; s reads a string.
-	private static final Pattern FORMAT_RX = Pattern.compile("\\{([0-9]*)(?::([<>]?)([+ ]?)(0?)(,?)(\\d*)(?:\\.(\\d+))?([dfxXs]?))?\\}");
+	// < aligns left, > right and ^ centers (extra space on the right); 0 fill is not used with < or ^.
+	// The precision is the number of decimals for f and the most characters shown for s.
+	private static final Pattern FORMAT_RX = Pattern.compile("\\{([0-9]*)(?::([<>^]?)([+ ]?)(0?)(,?)(\\d*)(?:\\.(\\d+))?([dfxXs]?))?\\}");
 
 	public String format(int msgOffset) throws Simulator.CPUException {
 		long sf = cpu.getR(Simulator.R_SF);
@@ -1387,14 +1389,17 @@ public class StdInterruptHandler extends InterruptHandler
 			}
 			if (type.isEmpty())
 				type = "s";
+			String align = m.group(2);
+			boolean center = "^".equals(align);
 			StringBuilder spec = new StringBuilder("%");
-			if ("<".equals(m.group(2)))
+			if ("<".equals(align))
 				spec.append('-');
 			spec.append(m.group(3));
-			if (!"s".equals(type) && "0".equals(m.group(4)) && !"<".equals(m.group(2)))
+			if (!"s".equals(type) && "0".equals(m.group(4)) && !"<".equals(align) && !center)
 				spec.append('0');
 			spec.append(m.group(5));
-			spec.append(width);
+			if (!center)
+				spec.append(width);
 			Object arg;
 			switch (type) {
 				case "d":
@@ -1413,7 +1418,13 @@ public class StdInterruptHandler extends InterruptHandler
 					break;
 			}
 			spec.append(type);
-			out.append(String.format(spec.toString(), arg));
+			String field = String.format(spec.toString(), arg);
+			if (center && !width.isEmpty()) {
+				int pad = Integer.parseInt(width) - field.codePointCount(0, field.length());
+				if (pad > 0)
+					field = " ".repeat(pad / 2) + field + " ".repeat(pad - pad / 2);
+			}
+			out.append(field);
 		}
 		out.append(fmt, last, fmt.length());
 		return out.toString();

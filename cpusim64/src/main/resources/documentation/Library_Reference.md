@@ -304,7 +304,7 @@ These are the string functions defined for CPUSim64.
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | freeStrArray | `freeStrArray(addArg)`<br>Frees the heap allocated array containing heap allocated strings.                                                                          |
 | sprintf      | `sprintf(fmt, values...)`<br>Returns a heap allocated string with the `values` applied to the format string `fmt`. Format specifiers include: %s, %c, %d, %x and %f. |
-| format       | `format(fmt, values...)`<br>Returns a heap allocated string with the `values` applied to the format string `fmt`. Format specifiers include: {}, {0}, {1}, etc.      |
+| format       | `format(fmt, values...)`<br>Returns a heap allocated string with the `values` applied to the format string `fmt`. Format specifiers include: {}, {0}, {1}, etc. A field can have a spec, as in `{1:>8.2f}`: `[<>^][+ ][0][,][width][.precision][dfxXs]`. `<` aligns left, `>` right and `^` centers; `d`, `x` and `X` show an integer, `f` a floating point value and `s` a string. The precision is the number of decimals for `f` and the most characters shown for `s`.      |
 
 ### \<system/system.def>
 

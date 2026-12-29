@@ -902,15 +902,16 @@ impl Simulator {
         Ok(java_printf(&fmt, &args))
     }
 
-    /// Ports `format(msgOffset)`: Python-style fields `{n}` and `{n:[<>][+ ][0][,][width][.prec][dfxXs]}`.
+    /// Ports `format(msgOffset)`: Python-style fields `{n}` and `{n:[<>^][+ ][0][,][width][.prec][dfxXs]}`.
     /// A field with no type, width or precision reads a string; `d`, `x` and `X` read an integer, `f` reads a
-    /// floating point value and `s` a string. The field is shown with the matching Java `%` conversion.
+    /// floating point value and `s` a string. The field is shown with the matching Java `%` conversion; `^`
+    /// centers it (extra space on the right), and the precision of `s` is the most characters shown.
     fn format_msg(&mut self, msg_offset: i64) -> CpuResult<String> {
         let sf = self.get_r(R_SF);
         let fmt_ptr = self.mem_read(sf + msg_offset)?;
         let fmt = self.convert_string(fmt_ptr)?;
         let rx = Regex::new(
-            r"\{([0-9]*)(?::([<>]?)([+ ]?)(0?)(,?)(\d*)(?:\.(\d+))?([dfxXs]?))?\}",
+            r"\{([0-9]*)(?::([<>^]?)([+ ]?)(0?)(,?)(\d*)(?:\.(\d+))?([dfxXs]?))?\}",
         )
         .unwrap();
         let mut out = String::new();
@@ -942,16 +943,19 @@ impl Simulator {
                 ty = "s";
             }
             let left = text(2) == Some("<");
+            let center = text(2) == Some("^");
             let mut spec = String::from("%");
             if left {
                 spec.push('-');
             }
             spec.push_str(text(3).unwrap_or(""));
-            if ty != "s" && text(4) == Some("0") && !left {
+            if ty != "s" && text(4) == Some("0") && !left && !center {
                 spec.push('0');
             }
             spec.push_str(text(5).unwrap_or(""));
-            spec.push_str(width);
+            if !center {
+                spec.push_str(width);
+            }
             let arg = match ty {
                 "d" | "x" | "X" => Arg::Int(raw),
                 "f" => {
@@ -968,7 +972,12 @@ impl Simulator {
                 }
             };
             spec.push_str(ty);
-            out.push_str(&java_printf(&spec, &[arg]));
+            let mut field = java_printf(&spec, &[arg]);
+            if center {
+                let pad = width.parse::<usize>().unwrap_or(0).saturating_sub(field.chars().count());
+                field = format!("{}{}{}", " ".repeat(pad / 2), field, " ".repeat(pad - pad / 2));
+            }
+            out.push_str(&field);
         }
         out.push_str(&fmt[last..]);
         Ok(out)

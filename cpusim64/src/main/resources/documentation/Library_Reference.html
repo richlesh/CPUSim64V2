@@ -370,7 +370,7 @@ Renders one frame of a bouncing "Cylon-eye" activity indicator drawn as <code>[ 
 	<tbody>
 		<tr><td>freeStrArray</td><td><code>freeStrArray(addArg)</code><br>Frees the heap allocated array containing heap allocated strings.</td></tr>
 		<tr><td>sprintf</td><td><code>sprintf(fmt, values...)</code><br>Returns a heap allocated string with the <code>values</code> applied to the format string <code>fmt</code>. Format specifiers include: %s, %c, %d, %x and %f.</td></tr>
-		<tr><td>format</td><td><code>format(fmt, values...)</code><br>Returns a heap allocated string with the <code>values</code> applied to the format string <code>fmt</code>. Format specifiers include: {}, {0}, {1}, etc.</td></tr>
+		<tr><td>format</td><td><code>format(fmt, values...)</code><br>Returns a heap allocated string with the <code>values</code> applied to the format string <code>fmt</code>. Format specifiers include: {}, {0}, {1}, etc. A field can have a spec, as in <code>{1:>8.2f}</code>: <code>[<>^][+ ][0][,][width][.precision][dfxXs]</code>. <code><</code> aligns left, <code>></code> right and <code>^</code> centers; <code>d</code>, <code>x</code> and <code>X</code> show an integer, <code>f</code> a floating point value and <code>s</code> a string. The precision is the number of decimals for <code>f</code> and the most characters shown for <code>s</code>.</td></tr>
 	</tbody>
 </table>
 
