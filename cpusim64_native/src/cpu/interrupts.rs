@@ -4,7 +4,7 @@
 //! the concurrency methods.
 
 use super::{CpuException, CpuResult, Simulator, R_SF};
-use crate::javacompat::format::{java_printf, message_format, number_placeholders, Arg};
+use crate::javacompat::format::{java_printf, Arg};
 use crate::javacompat::{regexadapter, string_compare_to, string_compare_to_ignore_case, string_hash_code};
 use crate::util;
 use regex::Regex;
@@ -902,31 +902,76 @@ impl Simulator {
         Ok(java_printf(&fmt, &args))
     }
 
-    /// Ports `format(msgOffset)` (MessageFormat `{}`), all args strings.
+    /// Ports `format(msgOffset)`: Python-style fields `{n}` and `{n:[<>][+ ][0][,][width][.prec][dfxXs]}`.
+    /// A field with no type, width or precision reads a string; `d`, `x` and `X` read an integer, `f` reads a
+    /// floating point value and `s` a string. The field is shown with the matching Java `%` conversion.
     fn format_msg(&mut self, msg_offset: i64) -> CpuResult<String> {
         let sf = self.get_r(R_SF);
         let fmt_ptr = self.mem_read(sf + msg_offset)?;
         let fmt = self.convert_string(fmt_ptr)?;
-        let rx = Regex::new(r"\{([0-9]*)\}").unwrap();
-        let mut num_args = 0i64;
-        let mut max_args = 0i64;
+        let rx = Regex::new(
+            r"\{([0-9]*)(?::([<>]?)([+ ]?)(0?)(,?)(\d*)(?:\.(\d+))?([dfxXs]?))?\}",
+        )
+        .unwrap();
+        let mut out = String::new();
+        let mut last = 0usize;
+        let mut next = 0i64;
         for cap in rx.captures_iter(&fmt) {
-            let g = cap.get(1).unwrap().as_str();
-            if g.is_empty() {
-                num_args += 1;
+            let whole = cap.get(0).unwrap();
+            out.push_str(&fmt[last..whole.start()]);
+            last = whole.end();
+            let g1 = cap.get(1).unwrap().as_str();
+            let idx = if g1.is_empty() {
+                let i = next;
+                next += 1;
+                i
             } else {
-                let i: i64 = g.parse().unwrap_or(0);
-                max_args = max_args.max(i + 1);
+                g1.parse().unwrap_or(0)
+            };
+            let raw = self.mem_read(sf + idx + msg_offset + 1)?;
+            let text = |n: usize| cap.get(n).map(|g| g.as_str());
+            let mut ty = text(8).unwrap_or("");
+            let prec = text(7);
+            let width = text(6).unwrap_or("");
+            // no type, width or precision: the argument is a string
+            if ty.is_empty() && width.is_empty() && prec.is_none() {
+                out.push_str(&self.convert_string(raw)?);
+                continue;
             }
+            if ty.is_empty() {
+                ty = "s";
+            }
+            let left = text(2) == Some("<");
+            let mut spec = String::from("%");
+            if left {
+                spec.push('-');
+            }
+            spec.push_str(text(3).unwrap_or(""));
+            if ty != "s" && text(4) == Some("0") && !left {
+                spec.push('0');
+            }
+            spec.push_str(text(5).unwrap_or(""));
+            spec.push_str(width);
+            let arg = match ty {
+                "d" | "x" | "X" => Arg::Int(raw),
+                "f" => {
+                    spec.push('.');
+                    spec.push_str(prec.unwrap_or("6"));
+                    Arg::Float(f64::from_bits(raw as u64))
+                }
+                _ => {
+                    if let Some(p) = prec {
+                        spec.push('.');
+                        spec.push_str(p);
+                    }
+                    Arg::Str(self.convert_string(raw)?)
+                }
+            };
+            spec.push_str(ty);
+            out.push_str(&java_printf(&spec, &[arg]));
         }
-        num_args = num_args.max(max_args);
-        let mut args: Vec<String> = Vec::new();
-        for i in 0..num_args {
-            let ptr = self.mem_read(sf + i + msg_offset + 1)?;
-            args.push(self.convert_string(ptr)?);
-        }
-        let _ = number_placeholders(&fmt); // (message_format numbers internally)
-        Ok(message_format(&fmt, &args))
+        out.push_str(&fmt[last..]);
+        Ok(out)
     }
 
     /// iSYSTEM: r1 = command line; r0 = its exit code (ports the Java

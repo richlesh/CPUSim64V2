@@ -22,7 +22,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
-import java.text.MessageFormat;
 import java.util.Vector;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -1360,43 +1359,63 @@ public class StdInterruptHandler extends InterruptHandler
 		return s;
 	}
 
-	// Args must all be strings.
-	public String format(int msgOffset) throws Simulator.CPUException {
-		String s;
-		String fmt = cpu.convertString(cpu.memRead(cpu.getR(Simulator.R_SF) + msgOffset));
-		Vector<Object> args = new Vector<>();
-		Pattern rx = Pattern.compile("\\{([0-9]*)\\}", Pattern.CASE_INSENSITIVE);
-		Matcher m = rx.matcher(fmt);
-		int numArgs = 0;
-		int maxArgs = 0;
-		while (m.find()) {
-			if (m.group(1).isEmpty()) {
-				++numArgs;
-			} else {
-				int i = Integer.parseInt(m.group(1));
-				maxArgs = Math.max(maxArgs, i + 1);
-			}
-		}
-		numArgs = Math.max(numArgs, maxArgs);
-		for (int i = 0; i < numArgs; ++i) {
-			args.add(cpu.convertString(cpu.memRead(cpu.getR(Simulator.R_SF) + i + msgOffset + 1)));
-		}
-		s = MessageFormat.format(numberPlaceholders(fmt), args.toArray());
-		return s;
-	}
+	// Placeholders: {}, {N}, {:spec}, {N:spec}. Without a spec the arg is a string.
+	// spec = [<|>][+| ][0][,][width][.precision][d|f|x|X|s]
+	// d, x, X read an integer arg; f reads a floating point arg; s reads a string.
+	private static final Pattern FORMAT_RX = Pattern.compile("\\{([0-9]*)(?::([<>]?)([+ ]?)(0?)(,?)(\\d*)(?:\\.(\\d+))?([dfxXs]?))?\\}");
 
-	public static String numberPlaceholders(String template) {
-		StringBuilder result = new StringBuilder();
-		int count = 0;
-		for (int i = 0; i < template.length(); i++) {
-			char c = template.charAt(i);
-			if (c == '{' && i + 1 < template.length() && template.charAt(i + 1) == '}') {
-				result.append('{').append(count++).append('}');
-				i++; // skip the '}'
-			} else {
-				result.append(c);
+	public String format(int msgOffset) throws Simulator.CPUException {
+		long sf = cpu.getR(Simulator.R_SF);
+		String fmt = cpu.convertString(cpu.memRead(sf + msgOffset));
+		Matcher m = FORMAT_RX.matcher(fmt);
+		StringBuilder out = new StringBuilder();
+		int last = 0;
+		int next = 0;
+		while (m.find()) {
+			out.append(fmt, last, m.start());
+			last = m.end();
+			int idx = m.group(1).isEmpty() ? next++ : Integer.parseInt(m.group(1));
+			long raw = cpu.memRead(sf + idx + msgOffset + 1);
+			String type = m.group(8) == null ? "" : m.group(8);
+			String prec = m.group(7);
+			String width = m.group(6) == null ? "" : m.group(6);
+			if (m.group(8) == null || (type.isEmpty() && width.isEmpty() && prec == null)) {
+				if (type.isEmpty()) {
+					out.append(cpu.convertString(raw));
+					continue;
+				}
 			}
+			if (type.isEmpty())
+				type = "s";
+			StringBuilder spec = new StringBuilder("%");
+			if ("<".equals(m.group(2)))
+				spec.append('-');
+			spec.append(m.group(3));
+			if (!"s".equals(type) && "0".equals(m.group(4)) && !"<".equals(m.group(2)))
+				spec.append('0');
+			spec.append(m.group(5));
+			spec.append(width);
+			Object arg;
+			switch (type) {
+				case "d":
+				case "x":
+				case "X":
+					arg = raw;
+					break;
+				case "f":
+					arg = Double.longBitsToDouble(raw);
+					spec.append('.').append(prec == null ? "6" : prec);
+					break;
+				default:
+					arg = cpu.convertString(raw);
+					if (prec != null)
+						spec.append('.').append(prec);
+					break;
+			}
+			spec.append(type);
+			out.append(String.format(spec.toString(), arg));
 		}
-		return result.toString();
+		out.append(fmt, last, fmt.length());
+		return out.toString();
 	}
 }

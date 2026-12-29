@@ -387,7 +387,7 @@ Heap Blocks:
 		var result = tuple.getLeft();
 		var sim = tuple.getMiddle();
 		var diff = tuple.getRight();
-		assertEquals(8, diff.size());
+		assertEquals(7, diff.size());		// r1 ends as FALSE (0): the last index was out of range
 		diff.assertDiff(27, 0);
 		diff.assertDiff(26, 1);
 		diff.assertDiff(25, 2);
@@ -608,5 +608,80 @@ Heap Blocks:
 		var diff = tuple.getRight();
 //		assertEquals(7, diff.size());
 		assertEquals(expected, output);
+	}
+
+	@Test
+	void testStatusInR1() {
+		String src = """
+			START:
+			#include <adt/vector.asm>
+			#call	newVector(4)
+			move	r28, r0
+			#call	vectorAdd(r28, 5)
+			#call	vectorAdd(r28, 6)
+			#call	getVectorAt(r28, 1)
+			move	r27, r1
+			#call	getVectorAt(r28, 2)
+			move	r26, r1
+			#call	setVectorAt(r28, 0, 7)
+			move	r25, r1
+			#call	setVectorAt(r28, 5, 7)
+			move	r24, r1
+			#call	vectorAddAt(r28, 3, 7)
+			move	r23, r1
+			#call	vectorRemoveAt(r28, 0)
+			move	r22, r0
+			move	r21, r1
+			#call	vectorRemoveAtEnd(r28)
+			move	r20, r0
+			#call	vectorRemoveAtEnd(r28)
+			move	r19, r1
+			#call	vectorFirst(r28)
+			move	r18, r1
+			STOP
+			STOP
+			FINIS:
+			""";
+		var tuple = runProgram(src, new String[] {"--DEBUG"});
+		var diff = tuple.getRight();
+		diff.assertDiff(27, -1);		// TRUE: index 1 is in range
+		diff.assertDiff(25, -1);
+		diff.assertDiff(22, 7);			// the removed element
+		diff.assertDiff(21, -1);
+		diff.assertDiff(20, 6);
+		for (int reg : new int[] {26, 24, 23, 19, 18})
+			assertEquals(0, diff.getReg(reg), "r" + reg + " should be FALSE");
+	}
+
+	@Test
+	void testRemoveAtMovesOnlyTheTail() {
+		String src = """
+			START:
+			#include <adt/vector.asm>
+			#call	newVector(4)
+			move	r28, r0
+			#call	vectorAdd(r28, 1)
+			#call	vectorAdd(r28, 2)
+			#call	vectorAdd(r28, 3)
+			#call	vectorAdd(r28, 4)
+			#call	vectorRemoveAt(r28, 1)
+			#call	getVectorAt(r28, 0)
+			move	r27, r0
+			#call	getVectorAt(r28, 1)
+			move	r26, r0
+			#call	getVectorAt(r28, 2)
+			move	r25, r0
+			#call	vectorSize(r28)
+			move	r24, r0
+			STOP
+			STOP
+			FINIS:
+			""";
+		var tuple = runProgram(src, new String[] {"--DEBUG"});
+		var diff = tuple.getRight();
+		diff.assertDiff(27, 1);
+		diff.assertDiff(26, 3);
+		diff.assertDiff(25, 4);
+		diff.assertDiff(24, 3);
 	}
 }

@@ -24,6 +24,9 @@
 ///////////////////////////////////////////////////////////////////////////////
 // Vector
 // Implements a growable list of integers.  Is thread safe.
+// The functions that take an index, and those that read or remove an element,
+// also return a status in r1: TRUE if the index was in range (or the vector
+// was not empty), FALSE if not, in which case nothing was changed.
 // Vector Data is a heap allocated block with the following structure:
 //-1:	int		total capacity + 1 + HEAP_BLOCK_HEADER_SIZE (number of elements allocated)
 // 0:	int		current length (number of elements used)
@@ -188,11 +191,12 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 ///////////////////////////////////////////////////////////////////////////////
 // getVectorAt(vector, index)
 // Returns the integer element at index.  Returns 0 if index is out of bounds.
+// r1 is TRUE if the index was in range, FALSE if not.
 // vector	vector to operate on.
 // index	element index into the vector. [0, len - 1]
 ///////////////////////////////////////////////////////////////////////////////
 #def_func getVectorAt(vector, index)
-	#var	v, i, data, len, value
+	#var	v, i, data, len, value, ok
 	load	v, vector
 //	#sync	v[_VECTOR_MUTEX]
 		load	i, index
@@ -201,22 +205,25 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 		load	len, data[0]
 		move	value, 0
 		#macro	COMPARE_RANGE(1, le, i, le, len)
+		move	ok, r0
 		#if_cond_sr	nz
 			load	value, data[i]
 		#end_cond_sr
 //	#end_sync
+	move	r1, ok
 	#return	value
 #end_func
 
 ///////////////////////////////////////////////////////////////////////////////
 // setVectorAt(vector, index, value)
 // Sets the integer element at index.  Does nothing if index is out of bounds.
+// r1 is TRUE if the index was in range, FALSE if not.
 // vector	vector to operate on.
 // index	element index into the vector. [0, len - 1]
 // value	new value to store.
 ///////////////////////////////////////////////////////////////////////////////
 #def_func setVectorAt(vector, index, value)
-	#var	v, i, data, len, val
+	#var	v, i, data, len, val, ok
 	load	v, vector
 	#sync	v[_VECTOR_MUTEX]
 		load	val, value
@@ -225,10 +232,12 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 		load	data, v[_VECTOR_DATA]
 		load	len, data[0]
 		#macro	COMPARE_RANGE(1, le, i, le, len)
+		move	ok, r0
 		#if_cond_sr	nz
 			store	val, data[i]
 		#end_cond
 	#end_sync
+	move	r1, ok
 #end_func
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -296,38 +305,46 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 ///////////////////////////////////////////////////////////////////////////////
 // vectorFirst(vector)
 // Returns the first integer value in the vector.  Returns 0 if vector is empty.
+// r1 is TRUE if the vector was not empty, FALSE if it was.
 // vector	vector to operate on.
 ///////////////////////////////////////////////////////////////////////////////
 #def_func vectorFirst(vector)
-	#var	v, data, len, value
+	#var	v, data, len, value, ok
 	load	v, vector
 //	#sync	v[_VECTOR_MUTEX]
 		load	data, v[_VECTOR_DATA]
 		load	len, data[0]
+		#macro	TO_BOOLEAN(len)
+		move	ok, r0
 		move	value, 0
 		#if_cond	len != 0
 			load	value, data[1]
 		#end_cond
 //	#end_sync
+	move	r1, ok
 	#return	value
 #end_func
 
 ///////////////////////////////////////////////////////////////////////////////
 // vectorLast(vector)
 // Returns the last integer value in the vector.  Returns 0 if vector is empty.
+// r1 is TRUE if the vector was not empty, FALSE if it was.
 // vector	vector to operate on.
 ///////////////////////////////////////////////////////////////////////////////
 #def_func vectorLast(vector)
-	#var	v, data, len, value
+	#var	v, data, len, value, ok
 	load	v, vector
 //	#sync	v[_VECTOR_MUTEX]
 		load	data, v[_VECTOR_DATA]
 		load	len, data[0]
+		#macro	TO_BOOLEAN(len)
+		move	ok, r0
 		move	value, 0
 		#if_cond	len != 0
 			load	value, data[len]
 		#end_cond
 //	#end_sync
+	move	r1, ok
 	#return	value
 #end_func
 
@@ -359,13 +376,14 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 
 ///////////////////////////////////////////////////////////////////////////////
 // vectorAddAt(vector, index, value)
-// Adds the integer value into the vector at index.
+// Adds the integer value into the vector at index.  r1 is TRUE if the index
+// was in range [0, len], FALSE if not.
 // vector	vector to operate on.
 // index	element index into the vector. [0, len - 1]
 // value	new value to store.
 ///////////////////////////////////////////////////////////////////////////////
 #def_func vectorAddAt(vector, index, value)
-	#var	v, i, val, len, data, size, newSize, src, dest, moveLen
+	#var	v, i, val, len, data, size, newSize, src, dest, moveLen, ok
 	load	v, vector
 	#sync	v[_VECTOR_MUTEX]
 		load	val, value
@@ -378,6 +396,7 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 		sub		size, 1
 		sub		size, HEAP_BLOCK_HEADER_SIZE
 		#macro	COMPARE_RANGE(1, le, i, le, len)
+		move	ok, r0
 		#if_cond_sr	nz
 			#if_cond	len > size
 				#call	resizeVector(v, len)
@@ -392,20 +411,24 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 			store	len, data[0]
 		#end_cond_sr
 	#end_sync
+	move	r1, ok
 #end_func
 
 ///////////////////////////////////////////////////////////////////////////////
 // vectorRemoveAtEnd(vector)
 // Removes the last integer value in the vector and returns it in R0.
-// Returns 0 if vector is empty.
+// Returns 0 if vector is empty.  r1 is TRUE if the vector was not empty,
+// FALSE if it was.
 // vector	vector to operate on.
 ///////////////////////////////////////////////////////////////////////////////
 #def_func vectorRemoveAtEnd(vector)
-	#var	v, size, len, data, value
+	#var	v, size, len, data, value, ok
 	load	v, vector
 	#sync	v[_VECTOR_MUTEX]
 		load	data, v[_VECTOR_DATA]
 		load	len, data[0]
+		#macro	TO_BOOLEAN(len)
+		move	ok, r0
 		move	value, 0
 		#if_cond	len != 0
 			load	value, data[len]
@@ -413,18 +436,19 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 			store	len, data[0]
 		#end_cond
 	#end_sync
+	move	r1, ok
 	#return	value
 #end_func
 
 ///////////////////////////////////////////////////////////////////////////////
 // vectorRemoveAt(vector, index)
 // Removes the integer value from the vector at index.  Returns the value
-// removed in r0.
+// removed in r0.  r1 is TRUE if the index was in range, FALSE if not.
 // vector	vector to operate on.
 // index	element index into the vector. [0, len - 1]
 ///////////////////////////////////////////////////////////////////////////////
 #def_func vectorRemoveAt(vector, index)
-	#var	v, i, len, data, value, src, dest, moveLen
+	#var	v, i, len, data, value, src, dest, moveLen, ok
 	load	v, vector
 	#sync	v[_VECTOR_MUTEX]
 		load	i, index
@@ -433,17 +457,19 @@ _VECTOR_SIZE_FACTOR: 	.dcf	1.2		// Ratio to increase data block size.
 		load	len, data[0]
 		move	value, 0
 		#macro	COMPARE_RANGE(1, le, i, le, len)
+		move	ok, r0
 		#if_cond_sr	nz
 			load	value, data[i]
 			// Move the data at i one to the left
 			add		dest, data, i
 			add		src, dest, 1
 			sub		moveLen, len, i
-			#call	MEMMOVE(dest, src, len)
+			#call	MEMMOVE(dest, src, moveLen)
 			sub		len, 1
 			store	len, data[0]
 		#end_cond_sr
 	#end_sync
+	move	r1, ok
 	#return	value
 #end_func
 

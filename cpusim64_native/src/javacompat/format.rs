@@ -299,7 +299,7 @@ pub enum Arg {
 }
 
 /// Java `Formatter`/`String.format` for the conversion subset used by the
-/// interpreter: `%[flags][width][.precision][cdxefgs]` plus `%%`/`%n`.
+/// interpreter: `%[flags][width][.precision][cdxefgs]` plus `%%`/`%n`. The flags are `-`, `+`, `0`, space and `,`.
 pub fn java_printf(fmt: &str, args: &[Arg]) -> String {
     let bytes: Vec<char> = fmt.chars().collect();
     let mut out = String::new();
@@ -327,12 +327,14 @@ pub fn java_printf(fmt: &str, args: &[Arg]) -> String {
         let mut plus = false;
         let mut zero = false;
         let mut space = false;
+        let mut group = false;
         while i < bytes.len() {
             match bytes[i] {
                 '-' => left = true,
                 '+' => plus = true,
                 '0' => zero = true,
                 ' ' => space = true,
+                ',' => group = true,
                 _ => break,
             }
             i += 1;
@@ -359,10 +361,28 @@ pub fn java_printf(fmt: &str, args: &[Arg]) -> String {
         i += 1;
         let arg = args.get(arg_idx).cloned();
         arg_idx += 1;
-        let body = render_conv(conv, &arg, precision, plus, space);
+        let mut body = render_conv(conv, &arg, precision, plus, space);
+        if group && (conv == 'd' || conv == 'f') {
+            body = group_digits(&body);
+        }
         out.push_str(&pad(&body, width, left, zero && !left));
     }
     out
+}
+
+/// Java's `,` flag: puts a comma between each group of three digits in the whole number part.
+fn group_digits(body: &str) -> String {
+    let start = body.find(|c: char| c.is_ascii_digit()).unwrap_or(body.len());
+    let end = body[start..].find(|c: char| !c.is_ascii_digit()).map_or(body.len(), |e| start + e);
+    let digits = &body[start..end];
+    let mut grouped = String::new();
+    for (k, ch) in digits.chars().enumerate() {
+        if k > 0 && (digits.len() - k) % 3 == 0 {
+            grouped.push(',');
+        }
+        grouped.push(ch);
+    }
+    format!("{}{}{}", &body[..start], grouped, &body[end..])
 }
 
 fn render_conv(
@@ -588,6 +608,14 @@ mod tests {
             "Hi!"
         );
         assert_eq!(java_printf("%g", &[Arg::Float(3.14159)]), "3.14159");
+    }
+
+    #[test]
+    fn comma_flag_groups_digits() {
+        assert_eq!(java_printf("%,d", &[Arg::Int(1234567)]), "1,234,567");
+        assert_eq!(java_printf("%,d", &[Arg::Int(-999)]), "-999");
+        assert_eq!(java_printf("%,.2f", &[Arg::Float(9876.543)]), "9,876.54");
+        assert_eq!(java_printf("%+,10d|", &[Arg::Int(1000)]), "    +1,000|");
     }
 
     #[test]
