@@ -202,7 +202,8 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 
 ### **Agentic AI Assistant**
 - Built-in AI chat panel in the IDE for writing and debugging CPUSim64 assembly  
-- Supports multiple LLM vendors: OpenAI, Anthropic, Google, DeepSeek, Alibaba, and local Ollama  
+- Supports many LLM vendors: OpenAI, Anthropic, Google, Amazon Bedrock, Microsoft Azure, DeepSeek, Alibaba, Mistral, Groq, xAI, Perplexity, Meta, IBM watsonx, local Ollama, and **Kiro CLI**  
+- **Kiro CLI support** — the *Kiro CLI* vendor runs the [Kiro CLI](https://kiro.dev/docs/cli/) installed on your computer for each message (sign in once with `kiro-cli login`, or enter a Kiro API key). Kiro works in the chat's working folder with its own tools, limited to the list in **AI Settings > Tools Kiro may use without asking** (`read_file,grep_search` by default, so it can read and search files but not change them or run commands); follow-up messages continue the same Kiro session. The model list comes from `kiro-cli`, and the `kiro-cli` path can be set in AI Settings  
 - Generic OpenAI-compatible API vendor support via YAML configuration  
 - Configurable model and API key via dedicated AI Chat Settings dialog  
 - RAG-based context retrieval using embedding search or BM25 keyword fallback  
@@ -225,7 +226,7 @@ Compiles Visual Basic .NET programs (File → New Compiler → VBNET) to CPUSim6
 - **Agent tools** — the AI can search the web (Brave Search or Tavily, set up in **AI Settings > Web Search** with an API key and a **Get API key...** link; providers are defined in `ai_vendors.yml`), fetch web pages, list, read and write files, and run shell commands  
 - Writing a file or running a command asks first with green **Allow**, blue **Always** (that tool, for the rest of the session) and red **Deny** buttons; each tool call is shown in the chat as a card with its arguments and result  
 - A status pane at the bottom of the AI chat shows the working folder the tools are limited to, starting with the open file's folder; **Set Directory...** chooses another for the session. Paths outside it (including through `..` or symbolic links) and `~/.config/glowingcat`, `~/.ssh`, `~/.aws`, `~/.gnupg` and keychains are refused  
-- Tools work with OpenAI-compatible vendors (including Ollama models that support tools) and Anthropic. For OpenAI, requests that may use tools go through the Responses API (`/v1/responses`), since OpenAI's reasoning models only accept tools there; another OpenAI-compatible vendor that rejects tools on Chat Completions the same way is switched to it automatically. The Generic (YAML) vendor and models without tool support answer without them. A prompt stops after 25 tool rounds  
+- The built-in tools work with OpenAI-compatible vendors (including Ollama models that support tools) and Anthropic; Kiro CLI uses its own tools instead. For OpenAI, requests that may use tools go through the Responses API (`/v1/responses`), since OpenAI's reasoning models only accept tools there; another OpenAI-compatible vendor that rejects tools on Chat Completions the same way is switched to it automatically. The Generic (YAML) vendor and models without tool support answer without them. A prompt stops after 25 tool rounds  
 - If the configured embedding model isn't on the server, RAG switches to the best embedding model the same server has (e.g. `nomic-embed-text` on Ollama) instead of falling back to keyword search  
 - The chat updates messages in place, so the view doesn't flash or jump to the top while the agent works  
 
@@ -260,6 +261,7 @@ CPUSim64V2/
 │   └── src/main/java/com/glowingcat/aichat/
 │       ├── AIChatPanel.java
 │       ├── AgentTools.java          (web search, file and command tools)
+│       ├── KiroCliClient.java       (Kiro CLI vendor)
 │       ├── DocumentRetriever.java   (RAG retrieval)
 │       ├── EmbeddingClient.java
 │       ├── KeywordIndex.java
